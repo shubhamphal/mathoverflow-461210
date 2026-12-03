@@ -11,6 +11,8 @@ public import Mathlib.Topology.ExtremallyDisconnected
 
 @[expose] public section
 
+set_option maxSynthPendingDepth 3
+
 open Filter Function MeasureTheory Set Topology
 open scoped BoundedContinuousFunction ComplexConjugate ENNReal NNReal ZeroAtInfty
 

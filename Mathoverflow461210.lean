@@ -10,6 +10,7 @@ public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 public import Mathlib.Topology.ExtremallyDisconnected
 import Mathlib.Analysis.CStarAlgebra.GelfandDuality
 import Mathlib.Analysis.Normed.Lp.lpSpace
+import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
@@ -371,11 +372,12 @@ private def projRepSet (X F : Type u) [NormedAddCommGroup X] [NormedSpace ℂ X]
 private lemma projRepSet_nonempty (X F : Type u) [NormedAddCommGroup X] [NormedSpace ℂ X]
     [NormedAddCommGroup F] [NormedSpace ℂ F] (t : TensorProduct ℂ X F) :
     (projRepSet X F t).Nonempty := by
-  refine TensorProduct.induction_on t ?_ ?_ ?_
-  · exact ⟨0, 0, Fin.elim0, Fin.elim0, by simp, by simp⟩
-  · intro x z
+  induction t using TensorProduct.induction_on with
+  | zero => exact ⟨0, 0, Fin.elim0, Fin.elim0, by simp, by simp⟩
+  | tmul x z =>
     exact ⟨‖x‖ * ‖z‖, 1, fun _ => x, fun _ => z, by simp, by simp⟩
-  · rintro t₁ t₂ ⟨r₁, n₁, x₁, z₁, ht₁, hr₁⟩ ⟨r₂, n₂, x₂, z₂, ht₂, hr₂⟩
+  | add t₁ t₂ h₁ h₂ =>
+    rcases h₁, h₂ with ⟨⟨r₁, n₁, x₁, z₁, ht₁, hr₁⟩, ⟨r₂, n₂, x₂, z₂, ht₂, hr₂⟩⟩
     refine ⟨r₁ + r₂, n₁ + n₂, Fin.addCases x₁ x₂, Fin.addCases z₁ z₂, ?_, ?_⟩
     · simp [Fin.sum_univ_add, ht₁, ht₂]
     · simp [Fin.sum_univ_add, hr₁, hr₂]
@@ -907,9 +909,9 @@ theorem exists_moduleProjectiveTensor_and_operator {A F : Type u} [NonUnitalNorm
   obtain ⟨op, hop, htmul, _⟩ := lift_op_on_tensors hξ hTX hTY
   refine ⟨op, htmul, fun op' hop' => ?_⟩
   have hall : ∀ t, op' (ιX t) = op (ιX t) := fun t => by
-    refine TensorProduct.induction_on t (by simp) (fun x z => (hop' x z).trans (htmul x z).symm) ?_
-    intro s₁ s₂ h₁ h₂
-    simp only [map_add, h₁, h₂]
+    induction t using TensorProduct.induction_on with
+    | zero => simp | tmul x z => exact (hop' x z).trans (htmul x z).symm
+    | add s₁ s₂ h₁ h₂ => simp only [map_add, h₁, h₂]
   exact ContinuousLinearMap.ext fun u =>
     hTX.2.1.induction_on u (isClosed_eq op'.continuous op.continuous) hall
 
@@ -932,8 +934,8 @@ private lemma isStrictlyFlat_iff_algebraic {A F : Type u} [NonUnitalNormedRing A
     refine ⟨c, hc, fun t => ?_⟩
     have hop_t : op (canonicalModProjInclusion actX actF t) =
         canonicalModProjInclusion actY actF (LinearMap.rTensor F ξ.toLinearMap t) := by
-      refine TensorProduct.induction_on t (by simp) htmul fun s₁ s₂ h₁ h₂ => ?_
-      simp only [map_add, h₁, h₂]
+      induction t using TensorProduct.induction_on with
+      | zero => simp | tmul x z => exact htmul x z | add _ _ h₁ h₂ => simp only [map_add, h₁, h₂]
     have h := hbound (canonicalModProjInclusion actX actF t)
     rw [hop_t, (canonical_isModuleProjectiveTensor actX actF).2.2,
       (canonical_isModuleProjectiveTensor actY actF).2.2] at h
@@ -987,8 +989,8 @@ private lemma isMetricallyFlat_iff_algebraic {A F : Type u} [NonUnitalNormedRing
       _ (canonicalModProjInclusion actY actF) (canonical_isModuleProjectiveTensor actY actF)
     have hop_t : op (canonicalModProjInclusion actX actF t) =
         canonicalModProjInclusion actY actF (LinearMap.rTensor F ξ.toLinearMap t) := by
-      refine TensorProduct.induction_on t (by simp) htmul fun s₁ s₂ h₁ h₂ => ?_
-      simp only [map_add, h₁, h₂]
+      induction t using TensorProduct.induction_on with
+      | zero => simp | tmul x z => exact htmul x z | add _ _ h₁ h₂ => simp only [map_add, h₁, h₂]
     have h : ‖op (canonicalModProjInclusion actX actF t)‖ =
         ‖canonicalModProjInclusion actX actF t‖ := hop_iso.norm_map_of_map_zero (map_zero op) _
     rw [hop_t, (canonical_isModuleProjectiveTensor actX actF).2.2,
@@ -1124,10 +1126,10 @@ private lemma exists_normOne_morphism_attaining {A X F : Type u} [NonUnitalNorme
   have hnorm : ‖φ‖ ≤ 1 := LinearMap.mkContinuous_norm_le _ zero_le_one _
   have hpair : ∀ s : TensorProduct ℂ X F, pairMorphism φ s = Λ ⟨Submodule.Quotient.mk s⟩ := by
     intro s
-    refine TensorProduct.induction_on s (by
-      rw [map_zero]; exact (map_zero Λ).symm) (fun _ _ => rfl) fun s₁ s₂ h₁ h₂ => ?_
-    rw [map_add, h₁, h₂]
-    exact (map_add Λ ⟨Submodule.Quotient.mk s₁⟩ ⟨Submodule.Quotient.mk s₂⟩).symm
+    induction s using TensorProduct.induction_on with
+    | zero => rw [map_zero]; exact (map_zero Λ).symm | tmul _ _ => rfl | add s₁ s₂ h₁ h₂ =>
+      rw [map_add, h₁, h₂]
+      exact (map_add Λ ⟨Submodule.Quotient.mk s₁⟩ ⟨Submodule.Quotient.mk s₂⟩).symm
   exact ⟨φ, hmorph, hnorm, (hpair t).trans hΛq⟩
 
 private lemma exists_dual_extension_of_isometry {X Y : Type u} [NormedAddCommGroup X]
@@ -1524,10 +1526,10 @@ private lemma isStrictlyInjectiveWith_dual_iff {A F : Type u} [NonUnitalNormedRi
     obtain ⟨φ, hφm, hφn, hφt⟩ := exists_normOne_morphism_attaining actX hF t
     obtain ⟨ψ, hψm, hψc, hψn⟩ := hinj X actX hX Y actY hY ξ hξ hiso φ hφm
     have hpair : pairMorphism ψ (LinearMap.rTensor F ξ.toLinearMap t) = pairMorphism φ t := by
-      refine TensorProduct.induction_on t (by simp) (fun x z => ?_) fun s₁ s₂ h₁ h₂ => by
-        simp only [map_add, h₁, h₂]
-      change ψ (ξ x) z = φ x z
-      rw [← hψc]; rfl
+      induction t using TensorProduct.induction_on with
+      | zero => simp | add _ _ h₁ h₂ => simp only [map_add, h₁, h₂]
+      | tmul x z =>
+        change ψ (ξ x) z = φ x z; rw [← hψc]; rfl
     calc modProjTensorNorm actX actF t
         = ‖(modProjTensorNorm actX actF t : ℂ)‖ := by
           rw [Complex.norm_real, Real.norm_of_nonneg (modProjTensorNorm_nonneg actX actF t)]
@@ -1977,7 +1979,8 @@ private lemma exists_continuous_L1_approx_bounded {X : Type u} [TopologicalSpace
       filter_upwards [ContinuousMap.coeFn_toLp (p := 1) (𝕜 := ℂ) σ f₀,
         hmem.coeFn_toLp] with x hx₁ hx₂
       exact congrArg₂ (· - ·) hx₁ hx₂
-    rw [eLpNorm_congr_ae hae, eLpNorm_one_eq_lintegral_enorm,
+    have hasm := f₀.continuous.aestronglyMeasurable.sub hg.aestronglyMeasurable
+    rw [eLpNorm_congr_ae hae, eLpNorm_one_eq_lintegral_enorm hasm,
       integral_eq_lintegral_of_nonneg_ae (Eventually.of_forall fun _ => norm_nonneg _)
         hint0.aestronglyMeasurable]
     congr 1
@@ -4809,9 +4812,9 @@ private lemma c0Pullback_tensor_lower_bound {S Ω X Y : Type u} [TopologicalSpac
         Set.one_le_encard_iff_nonempty.mpr ⟨ω, rfl⟩
       exact absurd (h1.trans hle) (by simp)⟩
     have hsub : ∀ h : C(Ω, ℂ), h = 0 := fun h => by ext ω; exact hemp.elim ω
-    have ht0 : t = 0 := TensorProduct.induction_on t rfl
-      (fun x h => by rw [hsub h, TensorProduct.tmul_zero])
-      (fun _ _ h₁ h₂ => by rw [h₁, h₂, add_zero])
+    have ht0 : t = 0 := by
+      induction t using TensorProduct.induction_on with
+      | zero => rfl | tmul x h => simp [hsub h] | add _ _ h₁ h₂ => rw [h₁, h₂, add_zero]
     rw [ht0, modProjTensorNorm_zero]
     exact mul_nonneg hMnn (modProjTensorNorm_nonneg _ _ _)
   · refine le_of_forall_pos_le_add fun ε hε => ?_
@@ -5115,10 +5118,10 @@ private lemma c0Pullback_tensor_lower_bound {S Ω X Y : Type u} [TopologicalSpac
           (fun h => absurd (Finset.mem_univ j₀) h), indicator_of_mem hj₀]
       rw [hpart, rieszBorelExt_continuous]
     have hpair_eq : pairMorphism ψ (LinearMap.rTensor C(Ω₀, ℂ) ξ.toLinearMap t₀) =
-        pairMorphism φ t₀ :=
-      TensorProduct.induction_on t₀ (by simp)
-        (fun x₀ H => by change ψ (ξ x₀) H = φ x₀ H; rw [hψ_comp x₀])
-        (fun _ _ e₁ e₂ => by simp [map_add, e₁, e₂])
+        pairMorphism φ t₀ := by
+      induction t₀ using TensorProduct.induction_on with
+      | zero => simp | tmul x₀ H => change ψ (ξ x₀) H = φ x₀ H; rw [hψ_comp x₀]
+      | add _ _ e₁ e₂ => simp [map_add, e₁, e₂]
     have ht₀_le : modProjTensorNorm actX (c0PullbackAction π₀) t₀ ≤ M * (r + δ) := by
       calc modProjTensorNorm actX (c0PullbackAction π₀) t₀
           = ‖pairMorphism φ t₀‖ := by
@@ -5421,10 +5424,10 @@ private lemma leftModule_isometry_transfer {A F₁ F₂ : Type u} [NonUnitalNorm
     (by
       have h := hnorm_le act₂ act₁ e.symm he_symm actX (LinearMap.lTensor _ e.toLinearMap t)
       have hid : LinearMap.lTensor _ e.symm.toLinearMap
-          (LinearMap.lTensor _ e.toLinearMap t) = t :=
-        TensorProduct.induction_on t (by simp)
-          (fun x z => by simp [LinearMap.lTensor_tmul])
-          (fun _ _ e₁ e₂ => by rw [map_add, map_add, e₁, e₂])
+          (LinearMap.lTensor _ e.toLinearMap t) = t := by
+        induction t using TensorProduct.induction_on with
+        | zero => simp | tmul x z => simp [LinearMap.lTensor_tmul]
+        | add _ _ e₁ e₂ => rw [map_add, map_add, e₁, e₂]
       rwa [hid] at h)
   have hcomm : ∀ {X Y : Type u} [NormedAddCommGroup X] [NormedSpace ℂ X]
       [NormedAddCommGroup Y] [NormedSpace ℂ Y] (f : X →ₗ[ℂ] Y) {G₁ G₂ : Type u}
@@ -5433,8 +5436,8 @@ private lemma leftModule_isometry_transfer {A F₁ F₂ : Type u} [NonUnitalNorm
       LinearMap.rTensor G₂ f (LinearMap.lTensor X g t) =
         LinearMap.lTensor Y g (LinearMap.rTensor G₁ f t) := by
     intro X Y _ _ _ _ f G₁ G₂ _ _ _ _ g t
-    exact TensorProduct.induction_on t (by rw [map_zero, map_zero, map_zero, map_zero])
-      (fun _ _ => rfl) (fun _ _ h₁ h₂ => by rw [map_add, map_add, map_add, map_add, h₁, h₂])
+    induction t using TensorProduct.induction_on with
+    | zero => simp | tmul _ _ => rfl | add _ _ h₁ h₂ => simp only [map_add, h₁, h₂]
   have hwith : ∀ C : ℝ,
       IsStrictlyInjectiveWith (dualAct hF₁) C ↔ IsStrictlyInjectiveWith (dualAct hF₂) C := by
     intro C
@@ -5443,12 +5446,12 @@ private lemma leftModule_isometry_transfer {A F₁ F₂ : Type u} [NonUnitalNorm
       constructor
       · intro h X _ _ _ actX hX Y _ _ _ actY hY ξ hξ hiso t
         have ht : ∀ u : TensorProduct ℂ X F₂,
-            LinearMap.lTensor X e.toLinearMap (LinearMap.lTensor X e.symm.toLinearMap u) = u :=
-          fun u => TensorProduct.induction_on u (by rw [map_zero, map_zero])
-            (fun x z => by
-              rw [LinearMap.lTensor_tmul, LinearMap.lTensor_tmul]
-              exact congrArg (TensorProduct.tmul ℂ x) (e.apply_symm_apply z))
-            (fun _ _ h₁ h₂ => by rw [map_add, map_add, h₁, h₂])
+            LinearMap.lTensor X e.toLinearMap (LinearMap.lTensor X e.symm.toLinearMap u) = u := by
+          intro u; induction u using TensorProduct.induction_on with
+          | zero => simp | add _ _ h₁ h₂ => rw [map_add, map_add, h₁, h₂]
+          | tmul x z =>
+            rw [LinearMap.lTensor_tmul, LinearMap.lTensor_tmul]
+            exact congrArg (TensorProduct.tmul ℂ x) (e.apply_symm_apply z)
         let t₁ := LinearMap.lTensor X e.symm.toLinearMap t
         rw [← ht t, hcomm, hnorm_eq, hnorm_eq]
         exact h X actX hX Y actY hY ξ hξ hiso t₁
@@ -5510,19 +5513,20 @@ private lemma leftModule_isometry_transfer {A F₁ F₂ : Type u} [NonUnitalNorm
           (continuous_norm.comp op.continuous)) fun t => ?_⟩
       let t₂ := LinearMap.lTensor X ι.toLinearMap t
       have hop2 : op₂ (canonicalModProjInclusion actX a₂ t₂) =
-          canonicalModProjInclusion actY a₂ (LinearMap.rTensor G₂ ξ.toLinearMap t₂) :=
-        TensorProduct.induction_on t₂ (by simp) htmul₂ (fun _ _ e₁ e₂ => by simp [map_add, e₁, e₂])
+          canonicalModProjInclusion actY a₂ (LinearMap.rTensor G₂ ξ.toLinearMap t₂) := by
+        induction t₂ using TensorProduct.induction_on with | zero => simp
+        | tmul x z => exact htmul₂ x z | add _ _ e₁ e₂ => simp [map_add, e₁, e₂]
       have h := hlow₂ (canonicalModProjInclusion actX a₂ t₂)
       rw [hop2, (canonical_isModuleProjectiveTensor actX a₂).2.2,
         (canonical_isModuleProjectiveTensor actY a₂).2.2, hcomm, hne, hne] at h
       rwa [hop1, hTX.2.2, hTY.2.2]
     refine ⟨hdir e.symm (fun actX t => ?_), hdir e (fun actX t => hnorm_eq actX t)⟩
     have hid : LinearMap.lTensor _ e.toLinearMap (LinearMap.lTensor _ e.symm.toLinearMap t) = t :=
-      TensorProduct.induction_on t (by rw [map_zero, map_zero])
-        (fun x z => by
-          rw [LinearMap.lTensor_tmul, LinearMap.lTensor_tmul]
-          exact congrArg (TensorProduct.tmul ℂ x) (e.apply_symm_apply z))
-        (fun _ _ h₁ h₂ => by rw [map_add, map_add, h₁, h₂])
+      by induction t using TensorProduct.induction_on with
+         | zero => simp | add _ _ h₁ h₂ => rw [map_add, map_add, h₁, h₂]
+         | tmul x z =>
+           rw [LinearMap.lTensor_tmul, LinearMap.lTensor_tmul]
+           exact congrArg (TensorProduct.tmul ℂ x) (e.apply_symm_apply z)
     have h0 := hnorm_eq actX (LinearMap.lTensor _ e.symm.toLinearMap t)
     rw [hid] at h0; exact h0.symm
   exact ⟨hsf, hsfb, hmf,
@@ -6908,9 +6912,9 @@ theorem mathoverflow_461210 {S : Type u} [TopologicalSpace S] [T2Space S]
     have hnorm0 : ∀ {X : Type u} [NormedAddCommGroup X] [NormedSpace ℂ X]
         (actX : X → C₀(S, ℂ) → X) (t : TensorProduct ℂ X (Lp ℂ ∞ (0 : Measure S))),
         modProjTensorNorm actX (c0LinftyAction 0) t = 0 := fun actX t => by
-      have ht0 : t = 0 := TensorProduct.induction_on t rfl
-        (fun x g => by rw [hzero g, TensorProduct.tmul_zero])
-        (fun _ _ e₁ e₂ => by rw [e₁, e₂, add_zero])
+      have ht0 : t = 0 := by
+        induction t using TensorProduct.induction_on with
+        | zero => rfl | tmul x g => simp [hzero g] | add _ _ e₁ e₂ => rw [e₁, e₂, add_zero]
       rw [ht0]
       refine le_antisymm ?_ (modProjTensorNorm_nonneg _ _ _)
       exact (csInf_le (modProjSet_bddBelow _ _ _) ⟨0, Submodule.zero_mem _, rfl⟩).trans
@@ -8252,9 +8256,9 @@ theorem strictlyFlat_iff_finite_support_of_firstCountable {S : Type u} [Topologi
       have hnorm0 : ∀ {Z : Type u} [NormedAddCommGroup Z] [NormedSpace ℂ Z]
           (actZ : Z → C₀(S, ℂ) → Z) (t : TensorProduct ℂ Z (Lp ℂ ∞ (0 : Measure S))),
           modProjTensorNorm actZ (c0LinftyAction 0) t = 0 := fun actZ t => by
-        have ht0 : t = 0 := TensorProduct.induction_on t rfl
-          (fun z g => by rw [hzero g, TensorProduct.tmul_zero])
-          (fun _ _ e₁ e₂ => by rw [e₁, e₂, add_zero])
+        have ht0 : t = 0 := by
+          induction t using TensorProduct.induction_on with
+          | zero => rfl | tmul z g => simp [hzero g] | add _ _ e₁ e₂ => rw [e₁, e₂, add_zero]
         rw [ht0]
         exact le_antisymm
           ((csInf_le (modProjSet_bddBelow _ _ _) ⟨0, Submodule.zero_mem _, rfl⟩).trans
