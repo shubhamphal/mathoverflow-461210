@@ -1526,7 +1526,7 @@ private lemma isStrictlyInjectiveWith_dual_iff {A F : Type u} [NonUnitalNormedRi
     obtain ⟨φ, hφm, hφn, hφt⟩ := exists_normOne_morphism_attaining actX hF t
     obtain ⟨ψ, hψm, hψc, hψn⟩ := hinj X actX hX Y actY hY ξ hξ hiso φ hφm
     have hpair : pairMorphism ψ (LinearMap.rTensor F ξ.toLinearMap t) = pairMorphism φ t := by
-      induction t using TensorProduct.induction_on with
+      clear * - hψc; induction t using TensorProduct.induction_on with
       | zero => simp | add _ _ h₁ h₂ => simp only [map_add, h₁, h₂]
       | tmul x z =>
         change ψ (ξ x) z = φ x z; rw [← hψc]; rfl
@@ -1979,7 +1979,8 @@ private lemma exists_continuous_L1_approx_bounded {X : Type u} [TopologicalSpace
       filter_upwards [ContinuousMap.coeFn_toLp (p := 1) (𝕜 := ℂ) σ f₀,
         hmem.coeFn_toLp] with x hx₁ hx₂
       exact congrArg₂ (· - ·) hx₁ hx₂
-    have hasm := f₀.continuous.aestronglyMeasurable.sub hg.aestronglyMeasurable
+    have hasm : AEStronglyMeasurable (fun x => f₀ x - g x) σ :=
+      f₀.continuous.aestronglyMeasurable.sub hg.aestronglyMeasurable
     rw [eLpNorm_congr_ae hae, eLpNorm_one_eq_lintegral_enorm hasm,
       integral_eq_lintegral_of_nonneg_ae (Eventually.of_forall fun _ => norm_nonneg _)
         hint0.aestronglyMeasurable]
@@ -3220,11 +3221,11 @@ private lemma rutovitzConst_le_of_scalar_l1_retract {S J : Type u} [TopologicalS
          exact mul_le_mul_of_nonneg_left (heval_le a) (norm_nonneg x)⟩
     let ξlin : (Fin n → ℂ) →ₗ[ℂ] Y :=
       { toFun := fun c => ULift.up fun α => ∑ j, ζ M (α j).val * c j
-        map_add' := fun c d => ULift.ext _ _ (funext fun α => by
+        map_add' := fun c d => ULift.ext (funext fun α => by
           change (∑ j, ζ M (α j).val * (c j + d j)) =
             (∑ j, ζ M (α j).val * c j) + (∑ j, ζ M (α j).val * d j)
           simp [mul_add, Finset.sum_add_distrib])
-        map_smul' := fun r c => ULift.ext _ _ (funext fun α => by
+        map_smul' := fun r c => ULift.ext (funext fun α => by
           change (∑ j, ζ M (α j).val * (r * c j)) = r * ∑ j, ζ M (α j).val * c j
           rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ => by ring) }
     have hξ_lower : ∀ c : Fin n → ℂ,
@@ -5367,7 +5368,7 @@ theorem continuousMap_pointwiseFinite_not_strictlyFlat :
   refine ⟨Sset, Ωset, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
     inferInstance, π, hno_inf, hfin, hunbdd, fun hflat => ?_⟩
   obtain ⟨N, hN⟩ :=
-    ((continuousMap_strictlyFlat_iff_boundedFibers π).1.out 0 3).mp hflat
+    ((continuousMap_strictlyFlat_iff_boundedFibers π).1.out 1 4).mp hflat
   obtain ⟨s, hs⟩ := hunbdd (N + 1)
   have hle : ((N + 1 : ℕ) : ℕ∞) ≤ (N : ℕ∞) := hs.trans (hN (s : OnePoint Sset))
   exact absurd (by exact_mod_cast hle : N + 1 ≤ N) (by omega)
@@ -5425,7 +5426,7 @@ private lemma leftModule_isometry_transfer {A F₁ F₂ : Type u} [NonUnitalNorm
       have h := hnorm_le act₂ act₁ e.symm he_symm actX (LinearMap.lTensor _ e.toLinearMap t)
       have hid : LinearMap.lTensor _ e.symm.toLinearMap
           (LinearMap.lTensor _ e.toLinearMap t) = t := by
-        induction t using TensorProduct.induction_on with
+        clear * -; induction t using TensorProduct.induction_on with
         | zero => simp | tmul x z => simp [LinearMap.lTensor_tmul]
         | add _ _ e₁ e₂ => rw [map_add, map_add, e₁, e₂]
       rwa [hid] at h)
@@ -5514,15 +5515,15 @@ private lemma leftModule_isometry_transfer {A F₁ F₂ : Type u} [NonUnitalNorm
       let t₂ := LinearMap.lTensor X ι.toLinearMap t
       have hop2 : op₂ (canonicalModProjInclusion actX a₂ t₂) =
           canonicalModProjInclusion actY a₂ (LinearMap.rTensor G₂ ξ.toLinearMap t₂) := by
-        induction t₂ using TensorProduct.induction_on with | zero => simp
-        | tmul x z => exact htmul₂ x z | add _ _ e₁ e₂ => simp [map_add, e₁, e₂]
+        generalize t₂ = u; clear * - htmul₂; induction u using TensorProduct.induction_on with
+        | zero => simp | tmul x z => exact htmul₂ x z | add _ _ e₁ e₂ => simp [map_add, e₁, e₂]
       have h := hlow₂ (canonicalModProjInclusion actX a₂ t₂)
       rw [hop2, (canonical_isModuleProjectiveTensor actX a₂).2.2,
         (canonical_isModuleProjectiveTensor actY a₂).2.2, hcomm, hne, hne] at h
       rwa [hop1, hTX.2.2, hTY.2.2]
     refine ⟨hdir e.symm (fun actX t => ?_), hdir e (fun actX t => hnorm_eq actX t)⟩
     have hid : LinearMap.lTensor _ e.toLinearMap (LinearMap.lTensor _ e.symm.toLinearMap t) = t :=
-      by induction t using TensorProduct.induction_on with
+      by clear * -; induction t using TensorProduct.induction_on with
          | zero => simp | add _ _ h₁ h₂ => rw [map_add, map_add, h₁, h₂]
          | tmul x z =>
            rw [LinearMap.lTensor_tmul, LinearMap.lTensor_tmul]
@@ -6905,7 +6906,7 @@ theorem mathoverflow_461210 {S : Type u} [TopologicalSpace S] [T2Space S]
   have h45 : ((∀ s : S, essentialMultiplicity μ s < ⊤) ∧ essentialMultiplicityAtInfty μ < ⊤) ↔
       ∃ N : ℕ, (∀ s : S, essentialMultiplicity μ s ≤ (N : ℕ∞)) ∧
         essentialMultiplicityAtInfty μ ≤ (N : ℕ∞) :=
-    (essentialMultiplicity_automatic_uniform_bound μ).out 0 1
+    (essentialMultiplicity_automatic_uniform_bound μ).out 1 2
   rcases eq_or_ne μ 0 with rfl | hμ
   · have hzero : ∀ g : Lp ℂ ∞ (0 : Measure S), g = 0 := fun g =>
       Lp.ext_iff.mpr (by rw [Filter.EventuallyEq, ae_iff]; simp)
@@ -6913,7 +6914,7 @@ theorem mathoverflow_461210 {S : Type u} [TopologicalSpace S] [T2Space S]
         (actX : X → C₀(S, ℂ) → X) (t : TensorProduct ℂ X (Lp ℂ ∞ (0 : Measure S))),
         modProjTensorNorm actX (c0LinftyAction 0) t = 0 := fun actX t => by
       have ht0 : t = 0 := by
-        induction t using TensorProduct.induction_on with
+        clear * - hzero; induction t using TensorProduct.induction_on with
         | zero => rfl | tmul x g => simp [hzero g] | add _ _ e₁ e₂ => rw [e₁, e₂, add_zero]
       rw [ht0]
       refine le_antisymm ?_ (modProjTensorNorm_nonneg _ _ _)
@@ -6964,9 +6965,9 @@ theorem mathoverflow_461210 {S : Type u} [TopologicalSpace S] [T2Space S]
     have h7' : (∃ N : ℕ, ∀ p : OnePoint S, (gelfandProj μ ⁻¹' {p}).encard ≤ (N : ℕ∞)) ↔
         ∃ N : ℕ, ∀ p : OnePoint S, (linftyGelfandFiber μ p).encard ≤ (N : ℕ∞) := by
       simp_rw [gelfandFiber_encard_eq μ]
-    tfae_have 1 ↔ 2 := htr.1.trans ((hcm.out 0 1).trans htr.2.1.symm)
-    tfae_have 1 ↔ 3 := htr.1.trans ((hcm.out 0 2).trans htr.2.2.2.1.symm)
-    tfae_have 1 ↔ 7 := htr.1.trans ((hcm.out 0 3).trans h7')
+    tfae_have 1 ↔ 2 := htr.1.trans ((hcm.out 1 2).trans htr.2.1.symm)
+    tfae_have 1 ↔ 3 := htr.1.trans ((hcm.out 1 3).trans htr.2.2.2.1.symm)
+    tfae_have 1 ↔ 7 := htr.1.trans ((hcm.out 1 4).trans h7')
     tfae_have 5 ↔ 7 := h57
     tfae_have 4 ↔ 5 := h45
     tfae_have 4 ↔ 6 := h46
@@ -6981,7 +6982,7 @@ theorem linfty_strictlyFlat_iff {S : Type u} [TopologicalSpace S] [T2Space S]
     (μ : Measure S) [IsFiniteMeasure μ] [μ.Regular] :
     IsStrictlyFlat (c0LinftyAction μ) ↔
       (∀ s : S, essentialMultiplicity μ s < ⊤) ∧ essentialMultiplicityAtInfty μ < ⊤ :=
-  (mathoverflow_461210 μ).out 0 3
+  (mathoverflow_461210 μ).out 1 4
 
 /-- **Theorem 11 (Sharp quantitative strict-injectivity constant bounds for `L_∞(S, μ)*`).**
 If `N = max(sup_{s ∈ S} m_μ(s), m_μ(∞))` satisfies `1 ≤ N < ∞`, then
@@ -7028,7 +7029,7 @@ theorem linfty_strictInjectivityConst_bounds {S : Type u} [TopologicalSpace S] [
     | infty => rw [← hmi]; exact hupper.2
     | coe s => rw [← hms s]; exact hupper.1 s
   have hflat : IsStrictlyFlat (c0PullbackAction (gelfandProj μ)) :=
-    (hcm.1.out 0 3).mpr (by exact ⟨N, hfib⟩)
+    (hcm.1.out 1 4).mpr (by exact ⟨N, hfib⟩)
   have hexp : ∃ p : OnePoint S, (N : ℕ∞) ≤ (gelfandProj μ ⁻¹' {p}).encard := by
     rcases hattain with ⟨s, hs⟩ | hi
     · exact ⟨s, by rwa [gelfandFiber_encard_eq μ s, ← hms s]⟩
@@ -7090,7 +7091,7 @@ theorem linfty_metricallyFlat_iff {S : Type u} [TopologicalSpace S] [T2Space S]
         fun X _ _ _ aX hX Y _ _ _ aY hY ξ hξ hi φ hφ =>
           let ⟨ψ, hm, hc, _⟩ := hminj.2 X aX hX Y aY hY ξ hξ hi φ hφ; ⟨ψ, hm, hc⟩⟩
     have hflatπ : IsStrictlyFlat (c0PullbackAction (gelfandProj μ)) :=
-      htr.1.mp (((mathoverflow_461210 μ).out 0 2).mpr hsid)
+      htr.1.mp (((mathoverflow_461210 μ).out 1 3).mpr hsid)
     rw [htr.2.2.2.2.2] at hcle1
     refine ⟨?_, fun s => ?_⟩
     · by_contra hnK
@@ -7132,7 +7133,7 @@ theorem linfty_metricallyFlat_iff {S : Type u} [TopologicalSpace S] [T2Space S]
           (LinearMap.rTensor (Lp ℂ ∞ μ) ξ.toLinearMap t) = 0
       · have hne_set : {C : ℝ | IsStrictlyInjectiveWith (dualAct hF) C}.Nonempty := by
           have hflat : IsStrictlyFlat (c0LinftyAction μ) :=
-            ((mathoverflow_461210 μ).out 0 4).mpr
+            ((mathoverflow_461210 μ).out 1 5).mpr
               (by exact ⟨1, hle1, by rw [hinf0.mpr hK]; exact bot_le⟩)
           obtain ⟨actR, hd, _, hC⟩ := (strictlyFlat_iff_dual_strictlyInjective hF).2 hflat
           rw [← dualAct_unique (dualAct_isDual hF) hd] at hC
@@ -7149,7 +7150,7 @@ theorem linfty_metricallyFlat_iff {S : Type u} [TopologicalSpace S] [T2Space S]
         have hδ : 0 < δ := div_pos hε hrpos
         have hne_set : {C : ℝ | IsStrictlyInjectiveWith (dualAct hF) C}.Nonempty := by
           have hflat : IsStrictlyFlat (c0LinftyAction μ) :=
-            ((mathoverflow_461210 μ).out 0 4).mpr
+            ((mathoverflow_461210 μ).out 1 5).mpr
               (by exact ⟨1, hle1, by rw [hinf0.mpr hK]; exact bot_le⟩)
           obtain ⟨actR, hd, _, hC⟩ := (strictlyFlat_iff_dual_strictlyInjective hF).2 hflat
           rw [← dualAct_unique (dualAct_isDual hF) hd] at hC
@@ -7647,7 +7648,7 @@ theorem punctured_stoneCech_strictlyFlat_noncompact_support (r : ℕ) (hr : 1 �
        by rw [hminf]; exact ENat.natCast_lt_top r⟩
   have hμne : μ ≠ 0 := IsProbabilityMeasure.ne_zero μ
   have hnot_mf : ¬ IsMetricallyFlat (c0LinftyAction μ) := fun hmf => by
-    have hm := ((linfty_metricallyFlat_iff μ hμne).out 0 2).mp hmf
+    have hm := ((linfty_metricallyFlat_iff μ hμne).out 1 3).mp hmf
     exact hncomp hm.1
   have hbds := linfty_strictInjectivityConst_bounds μ hr
     ⟨fun s => by rw [hms1 s]; exact_mod_cast hr, le_of_eq hminf⟩
@@ -7755,7 +7756,7 @@ theorem compact_support_of_strictlyFlat_sigmaCompact {S : Type u} [TopologicalSp
     have hMq : M ≤ idx q := (Nat.right_le_pair j M).trans (hidx_ge q)
     refine (hRpos q).trans_le (measure_mono fun s hs =>
       ⟨Set.mem_iUnion.mpr ⟨M, hs⟩, fun hsL => hs.1.2 (hKmono hMq (hLsub ⟨hsL, hs.2⟩))⟩)
-  have hno := ((essentialMultiplicity_automatic_uniform_bound μ).out 0 2).mp
+  have hno := ((essentialMultiplicity_automatic_uniform_bound μ).out 1 3).mp
     ((linfty_strictlyFlat_iff μ).mp hflat)
   exact hno ⟨D, hDm, hDd, Or.inr hesc⟩
 
@@ -8220,9 +8221,9 @@ theorem collapsed_stoneCech_strictlyFlat_not_cstarIso (N : ℕ) (hN : 2 ≤ N) :
       · rw [hms_other s hs]; exact_mod_cast (by omega : 1 ≤ N),
      by rw [hminf]; exact bot_le⟩
   have hflat : IsStrictlyFlat (c0LinftyAction μ) :=
-    ((mathoverflow_461210 μ).out 0 4).mpr (by exact ⟨N, hupper⟩)
+    ((mathoverflow_461210 μ).out 1 5).mpr (by exact ⟨N, hupper⟩)
   have hnot_mf : ¬ IsMetricallyFlat (c0LinftyAction μ) := fun hmf => by
-    have hm := ((linfty_metricallyFlat_iff μ (IsProbabilityMeasure.ne_zero μ)).out 0 2).mp hmf
+    have hm := ((linfty_metricallyFlat_iff μ (IsProbabilityMeasure.ne_zero μ)).out 1 3).mp hmf
     have hle1 := hm.2 s0
     rw [hms0_eq] at hle1
     have : N ≤ 1 := by exact_mod_cast hle1
@@ -8257,7 +8258,7 @@ theorem strictlyFlat_iff_finite_support_of_firstCountable {S : Type u} [Topologi
           (actZ : Z → C₀(S, ℂ) → Z) (t : TensorProduct ℂ Z (Lp ℂ ∞ (0 : Measure S))),
           modProjTensorNorm actZ (c0LinftyAction 0) t = 0 := fun actZ t => by
         have ht0 : t = 0 := by
-          induction t using TensorProduct.induction_on with
+          clear * - hzero; induction t using TensorProduct.induction_on with
           | zero => rfl | tmul z g => simp [hzero g] | add _ _ e₁ e₂ => rw [e₁, e₂, add_zero]
         rw [ht0]
         exact le_antisymm
@@ -8295,10 +8296,10 @@ theorem strictlyFlat_iff_finite_support_of_firstCountable {S : Type u} [Topologi
         exact (hEpos 1 U hUo hsU).ne' (measure_mono_null hsub hnull)
       · have hsub : E 0 ∩ U ⊆ U \ {s} := fun y ⟨hy0, hyU⟩ => ⟨hyU, fun h => hs0 (h ▸ hy0)⟩
         exact (hEpos 0 U hUo hsU).ne' (measure_mono_null hsub hnull)⟩
-      exact ((linfty_metricallyFlat_iff μ hμ).out 0 2).mpr hcrit
+      exact ((linfty_metricallyFlat_iff μ hμ).out 1 3).mpr hcrit
   tfae_have 1 → 3 := fun hflat => by
     by_contra hinf
-    have hno := ((essentialMultiplicity_automatic_uniform_bound μ).out 0 2).mp
+    have hno := ((essentialMultiplicity_automatic_uniform_bound μ).out 1 3).mp
       ((linfty_strictlyFlat_iff μ).mp hflat)
     have hinf' : μ.support.Infinite := hinf
     by_cases hacc : ∃ s0 ∈ μ.support, ∀ U : Set S, IsOpen U → s0 ∈ U →
@@ -8495,7 +8496,7 @@ theorem classical_measures_not_strictlyFlat :
           exact_mod_cast (by linarith : (m : ℝ) = (n : ℝ)))
         hmem
     exact ⟨μI, rfl, hprob, hreg, fun hf =>
-      hsupp_inf (((strictlyFlat_iff_finite_support_of_firstCountable μI).out 0 2).mp hf)⟩
+      hsupp_inf (((strictlyFlat_iff_finite_support_of_firstCountable μI).out 1 3).mp hf)⟩
   · let _ : MeasurableSpace (OnePoint ℕ) := borel (OnePoint ℕ)
     have _ : BorelSpace (OnePoint ℕ) := ⟨rfl⟩
     let x (n : ℕ) : OnePoint ℕ := (n : OnePoint ℕ)
@@ -8503,7 +8504,7 @@ theorem classical_measures_not_strictlyFlat :
     have _ : IsProbabilityMeasure μ := atomicProb_isProb x
     have _ : μ.Regular := atomicProb_regular x
     refine ⟨inferInstance, inferInstance, μ, inferInstance, inferInstance, fun hf => ?_⟩
-    have hno := ((essentialMultiplicity_automatic_uniform_bound μ).out 0 2).mp
+    have hno := ((essentialMultiplicity_automatic_uniform_bound μ).out 1 3).mp
       ((linfty_strictlyFlat_iff μ).mp hf)
     let D (j : ℕ) : Set (OnePoint ℕ) := ⋃ m : ℕ, {x (Nat.pair j m)}
     refine hno ⟨D, fun _ => MeasurableSet.iUnion fun _ => isClosed_singleton.measurableSet,
@@ -8528,7 +8529,7 @@ theorem classical_measures_not_strictlyFlat :
     refine ⟨μ, inferInstance, inferInstance, fun hf => ?_⟩
     have hsupp : μ.support = Set.univ :=
       atomicProb_support_univ Function.surjective_id.denseRange
-    have hfin := ((strictlyFlat_iff_finite_support_of_firstCountable μ).out 0 2).mp hf
+    have hfin := ((strictlyFlat_iff_finite_support_of_firstCountable μ).out 1 3).mp hf
     exact Set.infinite_univ (hsupp ▸ hfin)
 
 end Mathoverflow461210
