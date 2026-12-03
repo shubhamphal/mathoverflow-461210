@@ -5576,7 +5576,8 @@ private lemma c0Linfty_isLeftBanachModule {S : Type u} [TopologicalSpace S] [Mea
     calc eLpNorm ((BoundedContinuousFunction.memLp_top (μ := μ) a.toBCF).toLp a.toBCF) ∞ μ
         = eLpNorm (a.toBCF : S → ℂ) ∞ μ :=
           eLpNorm_congr_ae (BoundedContinuousFunction.memLp_top (μ := μ) a.toBCF).coeFn_toLp
-      _ ≤ ENNReal.ofReal ‖a‖ := eLpNormEssSup_le_of_ae_bound
+      _ ≤ ENNReal.ofReal ‖a‖ := (eLpNorm_exponent_top a.continuous.aestronglyMeasurable).trans_le <|
+          eLpNormEssSup_le_of_ae_bound
           (Eventually.of_forall fun s => a.toBCF.norm_coe_le_norm s)
 
 private structure LinftyAlg {S : Type u} [MeasurableSpace S] (μ : Measure S) : Type u where
@@ -5592,7 +5593,8 @@ private lemma linftyOne_ae {S : Type u} [MeasurableSpace S] (μ : Measure S) :
 
 private lemma lp_top_ae_norm_le {S : Type u} [MeasurableSpace S] (μ : Measure S)
     (g : Lp ℂ ∞ μ) : ∀ᵐ s ∂μ, ‖g s‖ ≤ ‖g‖ := by
-  have h : ∀ᵐ s ∂μ, ‖g s‖ₑ ≤ eLpNorm g ∞ μ := ae_le_eLpNormEssSup
+  have h : ∀ᵐ s ∂μ, ‖g s‖ₑ ≤ eLpNorm g ∞ μ :=
+    ae_le_eLpNormEssSup.mono fun _ hs => hs.trans eLpNormEssSup_le_eLpNorm_top
   filter_upwards [h] with s hs
   rw [Lp.norm_def]
   have hfin : eLpNorm g ∞ μ ≠ ⊤ := Lp.eLpNorm_ne_top g
@@ -5746,7 +5748,8 @@ private noncomputable instance {S : Type u} [MeasurableSpace S] (μ : Measure S)
     have hle : ‖a.val‖ ≤ c := by
       rw [Lp.norm_def]
       exact ENNReal.toReal_le_of_le_ofReal (Real.sqrt_nonneg _)
-        (eLpNormEssSup_le_of_ae_bound hae)
+        ((eLpNorm_exponent_top (Lp.aestronglyMeasurable _)).trans_le <|
+          eLpNormEssSup_le_of_ae_bound hae)
     linarith
   smul c a := ⟨c • a.val⟩
   algebraMap :=
@@ -5787,7 +5790,7 @@ private instance {S : Type u} [MeasurableSpace S] (μ : Measure S) [NeZero μ] :
   norm_one := by
     change ‖linftyOne μ‖ = 1
     rw [Lp.norm_def, eLpNorm_congr_ae (linftyOne_ae μ)]
-    change (eLpNormEssSup (fun _ : S => (1 : ℂ)) μ).toReal = 1
+    rw [eLpNorm_exponent_top aestronglyMeasurable_const]
     rw [eLpNormEssSup_const (1 : ℂ) (NeZero.ne μ)]
     simp
 
@@ -7332,7 +7335,7 @@ theorem linfty_metricallyFlat_iff {S : Type u} [TopologicalSpace S] [T2Space S]
     have hgnorm_le : ‖g‖ ≤ ‖f‖ := by
       rw [Lp.norm_def]
       refine ENNReal.toReal_le_of_le_ofReal (norm_nonneg f) ?_
-      rw [← eLpNorm_congr_ae hae]
+      rw [← eLpNorm_congr_ae hae, eLpNorm_exponent_top f.continuous.aestronglyMeasurable]
       exact eLpNormEssSup_le_of_ae_bound (Eventually.of_forall fun s => f.toBCF.norm_coe_le_norm s)
     exact ⟨f, le_antisymm hfnorm_le hgnorm_le, hae⟩
   tfae_have 4 → 3 := by
