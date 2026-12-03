@@ -7335,7 +7335,7 @@ theorem linfty_metricallyFlat_iff {S : Type u} [TopologicalSpace S] [T2Space S]
     have hgnorm_le : ‖g‖ ≤ ‖f‖ := by
       rw [Lp.norm_def]
       refine ENNReal.toReal_le_of_le_ofReal (norm_nonneg f) ?_
-      rw [← eLpNorm_congr_ae hae, eLpNorm_exponent_top f.continuous.aestronglyMeasurable]
+      rw [← eLpNorm_congr_ae hae, eLpNorm_exponent_top (map_continuous f).aestronglyMeasurable]
       exact eLpNormEssSup_le_of_ae_bound (Eventually.of_forall fun s => f.toBCF.norm_coe_le_norm s)
     exact ⟨f, le_antisymm hfnorm_le hgnorm_le, hae⟩
   tfae_have 4 → 3 := by
