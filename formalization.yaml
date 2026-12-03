@@ -1,0 +1,216 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Strict and Metric Flatness of the Banach Module L_infty(S, mu) over C_0(S) (MathOverflow 461210)"
+  description: >-
+    Complete, self-contained, universe-polymorphic Lean 4 resolution of
+    MathOverflow question 461210 (posed by Norbert on December 28, 2023),
+    together with the companion open topological-flatness and metric-flatness
+    classification problems for L_infty(S, mu) over C_0(S) in Section 3.3
+    (Tables 1 and 2) of N. T. Nemesh (arXiv:2203.09765v1, 2022) and the AMS
+    LaTeX paper in paper/mathoverflow_461210.tex. For an arbitrary (not
+    necessarily metrizable or sigma-compact) locally compact Hausdorff space S
+    and a finite regular Borel measure mu on S, we prove that the left Banach
+    C_0(S)-module L_infty(S, mu) is strictly flat if and only if the local
+    essential multiplicity m_mu(s) is finite at every s in S and the essential
+    multiplicity at infinity m_mu(infty) is finite, prove automatic upgrade of
+    pointwise finiteness to a uniform bound N and equality with Gelfand fiber
+    cardinalities over S_infty, establish the non-metrizable bounded-fiber
+    theorem for general pullback modules C(Omega) over C_0(S) with quantitative
+    Steinhaus-Rutovitz strict-injectivity bounds gamma_C(N) <= inj <= 3 * N
+    (sharpened to <= N when supp(mu) is compact and >= max(2, gamma_C(N)) when
+    supp(mu) is non-compact), characterize metric flatness for mu != 0 via
+    compact support and m_mu(s) <= 1 (equivalently norm-preserving continuous
+    C_0(S)-liftability), construct punctured Stone-Cech spaces refuting
+    compact-support necessity while restoring it under sigma-compactness,
+    construct finite-fiber Stone-Cech quotients realizing every N >= 2 without
+    algebra isomorphism to C_0(K_N), and prove equivalence of strict flatness,
+    metric flatness, and finite support on first-countable spaces.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.FA", "math.OA"]
+  msc2020: ["46M10", "46H25", "46J10", "28A60", "46B25", "54D35"]
+
+sources:
+  - title: "Strict and Metric Flatness of the Banach Module L_infty(S, mu) over C_0(S)"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_461210.tex"
+    relationship: "other"
+    note: "Original complete measure-theoretic and Gelfand-theoretic characterization of strict flatness and metric flatness of the left Banach C_0(S)-module L_infty(S, mu), together with the general non-metrizable bounded-fiber theorem for C(Omega) over C_0(S), quantitative Steinhaus-Rutovitz dual strict-injectivity bounds, punctured and collapsed Stone-Cech constructions, and first-countable collapse; formalized in Mathoverflow461210.lean with AMS paper paper/mathoverflow_461210.{tex,pdf}."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Flatness of C_0(S)-module L_infty(S,mu)"
+    authors:
+      - "Norbert"
+    type: "website"
+    location: "https://mathoverflow.net/questions/461210"
+    relationship: "background"
+    note: "Source MathOverflow question 461210 (asked December 28, 2023, edited December 28, 2023), asking for a criterion in terms of a locally compact Hausdorff space S and a finite regular Borel measure mu on S for strict flatness of the left Banach C_0(S)-module L_infty(S, mu) (equivalently strict injectivity of the dual right C_0(S)-module L_infty(S, mu)*), and stating compact-support necessity as Observation 1 and C*-isomorphism with C_0(S) as Observation 2."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+  - title: "Metric and topological homology. Projectivity, injectivity and flatness"
+    authors:
+      - "N. T. Nemesh"
+    type: "preprint"
+    location: "https://arxiv.org/abs/2203.09765v1"
+    relationship: "background"
+    note: "Background monograph (submitted March 18, 2022) whose Section 3.3 (Tables 1 and 2) records the metric-flatness and topological-flatness classification problems for L_infty(S, mu) over C_0(S) as open."
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Complete, self-contained, universe-polymorphic proof over 17 selective
+    Mathlib imports of all 17 exported theorems: module projective tensor
+    product existence and functoriality, strict and metric flatness-injectivity
+    duality, exact values and Khintchine-Holder bounds for the complex
+    Steinhaus-Rutovitz constant gamma_C(n), the general non-metrizable 4-way
+    bounded-fiber theorem and quantitative injectivity bounds for C(Omega) over
+    C_0(S), failure of automatic uniform boundedness for pointwise-finite-fiber
+    C(Omega), the Gelfand-fiber equality m_mu(p) = |F_mu(p)| and automatic
+    uniform boundedness of essential multiplicity on S_infty, the 7-way strict
+    flatness characterization mathoverflow_461210, the concise multiplicity
+    criterion linfty_strictlyFlat_iff, two-sided strict injectivity constant
+    bounds, the 4-way metric flatness characterization linfty_metricallyFlat_iff,
+    punctured Stone-Cech non-compact-support counterexamples for every r >= 1,
+    restoration of compact support under sigma-compactness, collapsed Stone-Cech
+    examples for every N >= 2 without algebra isomorphism to C_0(K_N),
+    equivalence with finite support on first-countable spaces, and non-flatness
+    for classical Lebesgue and countable atomic measures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization, independent referee and comparator verification, and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 2 hours end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 461210 (Norbert, December 2023); formalized directly over 17 selective Mathlib imports without sorry, decide tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents developed the local and at-infinity essential-multiplicity characterization, the non-metrizable separable Borel fiber stratification proof, the quantitative Steinhaus-Rutovitz injectivity bounds, the metric flatness characterization, and the punctured and collapsed Stone-Cech constructions in Mathoverflow461210.lean together with paper/mathoverflow_461210.tex."
+
+fidelity:
+  divergences: >-
+    None. IsStrictlyFlat formalizes verbatim Definition 1 of MathOverflow
+    question 461210 (boundedness below of the completed A-module projective
+    tensor operator xi hat-otimes_A 1_F for every isometric morphism xi : X -> Y
+    of right Banach A-modules, with equivalence between contractive and general
+    bounded right Banach C_0(S)-modules included in mathoverflow_461210 and
+    duality with Definition 2 strict injectivity proved in
+    strictlyFlat_iff_dual_strictlyInjective); S is any universe-polymorphic
+    locally compact Hausdorff space with a finite regular Borel measure mu;
+    C_0(S) is ZeroAtInftyContinuousMap S C and L_infty(S, mu) is
+    MeasureTheory.Lp C top mu with canonical pointwise multiplication
+    c0LinftyAction mu; and mathoverflow_461210 and linfty_strictlyFlat_iff
+    characterize strict flatness purely in terms of (S, mu) for all finite
+    regular Borel measures mu (including mu = 0).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and comparator across all 17 exported theorems (zero sorry, zero decide tactic or native_decide, zero maxHeartbeats overrides, strictly standard axioms propext, Classical.choice, and Quot.sound), verbatim fidelity audit against MathOverflow question 461210 and arXiv:2203.09765v1 Section 3.3, independent numerical verification of Steinhaus-Rutovitz constants and Holder bounds, and programmatic declaration-level alignment check against paper/mathoverflow_461210.tex."
+
+alignment:
+  namespace: "Mathoverflow461210"
+  statements:
+    - source: "Theorem 1.1(a) (paper/mathoverflow_461210.tex); existence and functoriality of the completed module projective tensor product"
+      lean: "Mathoverflow461210.exists_moduleProjectiveTensor_and_operator"
+      module: "Mathoverflow461210"
+      status: "proved"
+      note: "Constructs X hat-otimes_A F and proves unique functorial operator extension of norm at most ||xi||."
+    - source: "Theorem 1.1(b) (paper/mathoverflow_461210.tex); quantitative equivalence of strict flatness and dual strict injectivity"
+      lean: "Mathoverflow461210.strictlyFlat_iff_dual_strictlyInjective"
+      module: "Mathoverflow461210"
+      status: "proved"
+      note: "Proves F is strictly flat iff F* is strictly injective, with automatic uniform injectivity and lower-bound constant C."
+    - source: "Theorem 1.1(c) (paper/mathoverflow_461210.tex); equivalence of metric flatness and dual metric injectivity"
+      lean: "Mathoverflow461210.metricallyFlat_iff_dual_metricallyInjective"
+      module: "Mathoverflow461210"
+      status: "proved"
+      note: "Proves F is metrically flat iff F* is metrically injective (constant 1)."
+    - source: "Theorem 1.1(d) (paper/mathoverflow_461210.tex); exact values and Khintchine-Holder bounds for gamma_C(n)"
+      lean: "Mathoverflow461210.rutovitzConst_values_and_bounds"
+      module: "Mathoverflow461210"
+      status: "proved"
+      note: "Proves gamma_C(0) = 0, gamma_C(1) = 1, gamma_C(2) = 4 / pi > 1, and sqrt(n / 2) < sqrt(n^2 / (2 * n - 1)) <= gamma_C(n) <= sqrt(n) for n >= 1."
+    - source: "Theorem 1.2 (paper/mathoverflow_461210.tex); general non-metrizable bounded-fiber theorem and injectivity bounds for C(Omega) over C_0(S)"
+      lean: "Mathoverflow461210.continuousMap_strictlyFlat_iff_boundedFibers"
+      module: "Mathoverflow461210"
+      status: "proved"
+      note: "Proves 4-way TFAE characterizing strict flatness of pullback C(Omega) over C_0(S) via uniform fiber bound over S_infty, with bounds gamma_C(n) <= inj <= 3 * N (<= N if infty not in im(pi), >= 2 if infty in im(pi) and S nonempty)."
+    - source: "Proposition 1.5 (paper/mathoverflow_461210.tex); failure of automatic uniform boundedness for general C(Omega)"
+      lean: "Mathoverflow461210.continuousMap_pointwiseFinite_not_strictlyFlat"
+      module: "Mathoverflow461210"
+      status: "proved"
+      note: "Constructs compact metrizable S, Omega and continuous pi : Omega -> S_infty with all fibers finite such that C(Omega) is not strictly flat over C_0(S)."
+    - source: "Theorem 1.3(a) (paper/mathoverflow_461210.tex); equality of essential multiplicities and Gelfand fiber cardinalities"
+      lean: "Mathoverflow461210.essentialMultiplicity_eq_gelfandFiber_encard"
+      module: "Mathoverflow461210"
+      status: "proved"
+      note: "Proves m_mu(s) = |F_mu(s)|, m_mu(infty) = |F_mu(infty)|, m_mu(s) = 0 iff s not in supp(mu), and m_mu(infty) = 0 iff supp(mu) is compact."
+    - source: "Theorem 1.3(b) (paper/mathoverflow_461210.tex); automatic uniform boundedness of essential multiplicity"
+      lean: "Mathoverflow461210.essentialMultiplicity_automatic_uniform_bound"
+      module: "Mathoverflow461210"
+      status: "proved"
+      note: "Proves 3-way TFAE equating pointwise finiteness of m_mu on S_infty, uniform boundedness of m_mu on S_infty, and absence of infinite accumulating disjoint Borel families."
+    - source: "Theorem 1.4 (paper/mathoverflow_461210.tex); main 7-way characterization of strict flatness of L_infty(S, mu) over C_0(S)"
+      lean: "Mathoverflow461210.mathoverflow_461210"
+      module: "Mathoverflow461210"
+      status: "proved"
+      note: "Proves 7-way TFAE resolving MathOverflow question 461210 and the open topological-flatness problem in arXiv:2203.09765v1 Section 3.3 Table 2."
+    - source: "Theorem 1.4 (multiplicity criterion, paper/mathoverflow_461210.tex); direct measure-theoretic iff for strict flatness"
+      lean: "Mathoverflow461210.linfty_strictlyFlat_iff"
+      module: "Mathoverflow461210"
+      status: "proved"
+      note: "Proves L_infty(S, mu) is strictly flat over C_0(S) iff m_mu(s) < infty for all s in S and m_mu(infty) < infty."
+    - source: "Theorem 1.4 (quantitative bounds, paper/mathoverflow_461210.tex); two-sided bounds on dual strict injectivity constant"
+      lean: "Mathoverflow461210.linfty_strictInjectivityConst_bounds"
+      module: "Mathoverflow461210"
+      status: "proved"
+      note: "Proves sqrt(N / 2) < sqrt(N^2 / (2 * N - 1)) <= gamma_C(N) <= inj <= 3 * N, sharpened to inj <= N for compact supp(mu) and max(2, gamma_C(N)) <= inj <= 3 * N for non-compact supp(mu)."
+    - source: "Theorem 1.6 (paper/mathoverflow_461210.tex); 4-way characterization of metric flatness of L_infty(S, mu) over C_0(S)"
+      lean: "Mathoverflow461210.linfty_metricallyFlat_iff"
+      module: "Mathoverflow461210"
+      status: "proved"
+      note: "Proves for mu != 0 that metric flatness, dual metric injectivity, compact supp(mu) with m_mu(s) <= 1, and compact supp(mu) with norm-preserving continuous C_0(S)-lifts are equivalent."
+    - source: "Theorem 1.7(a) (paper/mathoverflow_461210.tex); punctured Stone-Cech non-compact-support counterexamples"
+      lean: "Mathoverflow461210.punctured_stoneCech_strictlyFlat_noncompact_support"
+      module: "Mathoverflow461210"
+      status: "proved"
+      note: "Constructs for every r >= 1 a locally compact Hausdorff space S_r and full-support regular Borel probability measure mu_r with non-compact support, m_{mu_r} = 1 on S_r, m_{mu_r}(infty) = r, and strictly flat (non-metrically flat) L_infty(S_r, mu_r), refuting Observation 1 of MathOverflow question 461210."
+    - source: "Theorem 1.7(b) (paper/mathoverflow_461210.tex); restoration of compact support under sigma-compactness"
+      lean: "Mathoverflow461210.compact_support_of_strictlyFlat_sigmaCompact"
+      module: "Mathoverflow461210"
+      status: "proved"
+      note: "Proves supp(mu) is compact whenever supp(mu) is sigma-compact and L_infty(S, mu) is strictly flat over C_0(S)."
+    - source: "Theorem 1.7(c) (paper/mathoverflow_461210.tex); collapsed Stone-Cech strictly flat examples not algebra-isomorphic to C_0(K_N)"
+      lean: "Mathoverflow461210.collapsed_stoneCech_strictlyFlat_not_cstarIso"
+      module: "Mathoverflow461210"
+      status: "proved"
+      note: "Constructs for every N >= 2 a non-extremally-disconnected compact Hausdorff space K_N and regular Borel probability measure nu_N attaining multiplicity N with L_infty(K_N, nu_N) strictly flat, not metrically flat, and not complex-algebra isomorphic to C_0(K_N)."
+    - source: "Theorem 1.8(a) (paper/mathoverflow_461210.tex); collapse to finite support on first-countable spaces"
+      lean: "Mathoverflow461210.strictlyFlat_iff_finite_support_of_firstCountable"
+      module: "Mathoverflow461210"
+      status: "proved"
+      note: "Proves equivalence of strict flatness, metric flatness, and finiteness of supp(mu) when S is first-countable."
+    - source: "Theorem 1.8(b) (paper/mathoverflow_461210.tex); non-flatness for classical Lebesgue and countable atomic measures"
+      lean: "Mathoverflow461210.classical_measures_not_strictlyFlat"
+      module: "Mathoverflow461210"
+      status: "proved"
+      note: "Proves L_infty(S, mu) is not strictly flat over C_0(S) for restricted Lebesgue measure on [0, 1] and full-support atomic probability measures on OnePoint N and discrete N."

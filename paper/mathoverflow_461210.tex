@@ -1,0 +1,1013 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\setlength{\textwidth}{6.1in}
+\setlength{\textheight}{8.6in}
+\setlength{\oddsidemargin}{0.2in}
+\setlength{\evensidemargin}{0.2in}
+\setlength{\topmargin}{0.0in}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\leandecl}[1]{\texttt{\detokenize{#1}}}
+
+\title[Strict and Metric Flatness of $L_\infty(S, \mu)$ over $C_0(S)$]{Strict and Metric Flatness of the Banach Module \texorpdfstring{$L_\infty(S, \mu)$}{L-infty(S, mu)} over \texorpdfstring{$C_0(S)$}{C0(S)}}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 46M10, 46H25; Secondary 46J10, 28A60, 46B25, 54D35.}
+\keywords{Banach module, strict flatness, metric flatness, topological injectivity, module projective tensor product, Gelfand transform, essential multiplicity, Stone--\v{C}ech compactification, projection constant}
+
+\begin{document}
+
+\begin{abstract}
+Let $S$ be a locally compact Hausdorff space, let $\mu$ be a finite regular Borel measure on $S$, and regard the complex Banach space $L_\infty(S, \mu)$ as a contractive left Banach module over the commutative Banach algebra $C_0(S)$ of continuous complex-valued functions vanishing at infinity under pointwise multiplication. Define the local essential multiplicity $m_\mu(s) \in \mathbb{N} \cup \{\infty\}$ of $\mu$ at $s \in S$ to be the supremum of all $n \in \mathbb{N}$ for which there exist $n$ pairwise disjoint Borel sets $E_1, \dots, E_n \subseteq S$ satisfying $\mu(E_j \cap U) > 0$ for every open neighborhood $U$ of $s$ and every $1 \le j \le n$, and define the essential multiplicity at infinity $m_\mu(\infty) \in \mathbb{N} \cup \{\infty\}$ analogously using the condition $\mu(E_j \setminus L) > 0$ for every compact set $L \subseteq S$. We prove that the left Banach $C_0(S)$-module $L_\infty(S, \mu)$ is strictly flat (equivalently, topologically flat in the sense of Banach homology, meaning that $\xi \mathbin{\widehat{\otimes}}_{C0(S)} \mathrm{id}_{L_\infty(S, \mu)}$ is bounded below for every isometric morphism $\xi : X \to Y$ of right Banach $C_0(S)$-modules) if and only if $m_\mu(s) < \infty$ for every $s \in S$ and $m_\mu(\infty) < \infty$. A compactness and diagonalization argument on the one-point compactification $S_\infty = S \cup \{\infty\}$ shows that pointwise finiteness of $m_\mu$ on $S_\infty$ automatically implies the existence of a uniform finite upper bound $N \in \mathbb{N}$, whereas this automatic uniform boundedness fails for general pullback modules $C(\Omega)$ over $C_0(S)$ even when $S$ and $\Omega$ are compact metrizable. Under the Gelfand representation $L_\infty(S, \mu) \cong C(\Omega_\mu)$ for $\mu \neq 0$, the quantities $m_\mu(s)$ and $m_\mu(\infty)$ coincide with the cardinalities of the fibers of the canonical restriction map $\pi_\mu : \Omega_\mu \to S_\infty$. For an arbitrary continuous map $\pi : \Omega \to S_\infty$ from a not necessarily metrizable compact Hausdorff space $\Omega$, we prove via finite-dimensional tensor reduction, separable Borel stratification with continuous sections, and the complex Riesz--Markov--Kakutani extension that $C(\Omega)$ is strictly flat over $C_0(S)$ if and only if $\sup_{p \in S_\infty} |\pi^{-1}(\{p\})| < \infty$, and we establish the sharp quantitative strict injectivity bounds $\sqrt{N^2 / (2N - 1)} \le \gamma_{\mathbb{C}}(N) \le \mathrm{inj}_{C_0(S)^{\mathrm{op}}}(L_\infty(S, \mu)^*) \le 3N$, sharpened to $\mathrm{inj}_{C_0(S)^{\mathrm{op}}}(L_\infty(S, \mu)^*) \le N$ when $\mathrm{supp}(\mu)$ is compact and to $\mathrm{inj}_{C_0(S)^{\mathrm{op}}}(L_\infty(S, \mu)^*) \ge \max(2, \gamma_{\mathbb{C}}(N))$ when $\mathrm{supp}(\mu)$ is non-compact, where $\gamma_{\mathbb{C}}(N)$ is the complex Steinhaus--Rutovitz projection constant of $\ell_1^N(\mathbb{C})$. Using $\gamma_{\mathbb{C}}(2) = 4 / \pi > 1$ and the lower bound $2$ at infinity together with Tietze extension on $S_\infty$, we deduce that for $\mu \neq 0$ the module $L_\infty(S, \mu)$ is metrically flat over $C_0(S)$ if and only if $\mathrm{supp}(\mu)$ is compact and $m_\mu(s) \le 1$ for all $s \in S$, which in turn holds if and only if $\mathrm{supp}(\mu)$ is compact and every class in $L_\infty(S, \mu)$ admits a norm-preserving continuous representative in $C_0(S)$. Finally, we show that punctured Stone--\v{C}ech spaces $S_r = \beta\mathbb{N} \setminus \{\omega_1, \dots, \omega_r\}$ ($r \ge 1$) carry full-support regular Borel probability measures with non-compact support for which $L_\infty(S_r, \mu_r)$ is strictly flat with $m_{\mu_r}(\infty) = r$, that compactness of $\mathrm{supp}(\mu)$ is restored whenever $\mathrm{supp}(\mu)$ is $\sigma$-compact, that finite-fiber quotients $K_N$ of $\beta\mathbb{N}$ ($N \ge 2$) realize every maximum multiplicity $N$ on compact non-extremally-disconnected spaces with $L_\infty(K_N, \nu_N) \not\cong C_0(K_N)$ as algebras, and that when $S$ is first-countable, strict flatness, metric flatness, and finiteness of $\mathrm{supp}(\mu)$ are all equivalent.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:1}
+
+\subsection{Context and problem statement}
+
+In the homology theory of Banach algebras developed by Helemskii \cite{ref03}, a left Banach module $F$ over a complex Banach algebra $A$ is called flat (or topologically flat in the strict homological sense) if the completed module projective tensor functor $- \mathbin{\widehat{\otimes}}_A F$ preserves admissible short exact sequences of right Banach $A$-modules. By the classical characterization of Helemskii \cite[Chapter VII, Section~1]{ref03}, flatness with respect to all short exact sequences of right Banach $A$-modules is governed by preservation of topological injections (operators bounded below), and passes under Banach-space duality to injectivity of the dual right Banach $A$-module $F^*$. Alongside the classical category in which morphisms are bounded module operators and injections are operators bounded below, the metric category of contractive Banach modules and isometric embeddings plays a central role in harmonic analysis and operator algebras; see White \cite{ref16}, Dales and Polyakov \cite{ref01}, Ramsden \cite{ref14}, and the systematic comparative study of metric and topological projectivity, injectivity, and flatness by N. T. Nemesh \cite{ref05,ref06,ref07,ref08,ref09,ref10,ref11,ref12}. Following N. T. Nemesh \cite{ref06,ref07,ref08,ref10}, a contractive left Banach $A$-module $F$ is called strictly flat (or topologically flat) if for every isometric morphism $\xi : X \to Y$ of contractive right Banach $A$-modules the induced operator $\xi \mathbin{\widehat{\otimes}}_A \mathrm{id}_F : X \mathbin{\widehat{\otimes}}_A F \to Y \mathbin{\widehat{\otimes}}_A F$ is bounded below, and metrically flat if $\xi \mathbin{\widehat{\otimes}}_A \mathrm{id}_F$ is always an isometry.
+
+For modules of functions and measures over $C_0(S)$, where $S$ is a locally compact Hausdorff space and $\mu$ is a positive regular Borel measure on $S$, relative projectivity, injectivity, and flatness have been investigated extensively: see in particular N. T. Nemesh \cite{ref05} for topologically injective $C^*$-algebras, N. T. Nemesh \cite{ref06} for the characterization of topological flatness of pullback modules $C_0(\Omega)$ over $C_0(S)$ in the metrizable setting and its relation to the complex projection constants of Gr\"unbaum \cite{ref02} and Rutovitz \cite{ref15}, N. T. Nemesh \cite{ref09} for relatively injective $C_0(S)$-modules $C_0(S)$, N. T. Nemesh \cite{ref11} for relative projectivity of $L_p$-modules, and N. T. Nemesh \cite{ref12} for failure of metric projectivity, injectivity, and flatness of $L_p$-modules ($1 \le p < \infty$). In the survey of metric and topological homology of classical modules over $C_0(S)$ in N. T. Nemesh \cite[Section~3.3, Tables 1 and 2]{ref10}, the $p = \infty$ entries for the left $C_0(S)$-module $L_\infty(S, \mu)$ are explicitly left open for both metric flatness (Table 1) and topological flatness (Table 2), where it is remarked that flatness of $L_\infty(S, \mu)$ is presumed to require compact support of $\mu$ and finiteness of the fibers of the induced map from the Gelfand spectrum of $L_\infty(S, \mu)$ to $S$, without an explicit measure-theoretic criterion in terms of $(S, \mu)$.
+
+In MathOverflow Question 461210, Norbert \cite{ref13} posed the problem of finding a full characterization of strict flatness of the left Banach $C_0(S)$-module $L_\infty(S, \mu)$ for a locally compact Hausdorff space $S$ and a finite regular Borel measure $\mu$ on $S$, recording two initial observations: Observation 1 claims that strict flatness of $L_\infty(S, \mu)$ forces $\mathrm{supp}(\mu)$ to be compact (by analogy with the fact that $C_b(S)$ is strictly flat over $C_0(S)$ only when $S$ is compact), and Observation 2 notes that when $\mathrm{supp}(\mu)$ is compact and every class in $L_\infty(S, \mu)$ is $\mu$-almost everywhere equal to a continuous function (as occurs on extremally disconnected compact spaces such as $\beta\mathbb{N}$), the module $L_\infty(S, \mu)$ is strictly flat because it is isomorphic to $C_0(\mathrm{supp}(\mu))$, which is flat over $C_0(S)$.
+
+In this paper we give a complete solution to all of these problems, for arbitrary (not necessarily metrizable or $\sigma$-compact) locally compact Hausdorff spaces $S$ and all finite regular Borel measures $\mu$ on $S$:
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+
+\item We characterize strict flatness of $L_\infty(S, \mu)$ over $C_0(S)$ in purely measure-theoretic terms via finiteness of the local essential multiplicity $m_\mu(s)$ at every $s \in S$ together with finiteness of the essential multiplicity at infinity $m_\mu(\infty)$, proving that pointwise finiteness on $S_\infty = S \cup \{\infty\}$ automatically upgrades to a uniform finite bound and coincides with finiteness of the Gelfand spectrum fibers over $S_\infty$ (Theorems 1.3 and 1.4). This answers MathOverflow Question 461210 of Norbert \cite{ref13} and resolves the open topological flatness problem for $L_\infty(S, \mu)$ in N. T. Nemesh \cite[Section~3.3, Table 2]{ref10}.
+
+\item En route, we establish the general bounded-fiber theorem for arbitrary pullback modules $C(\Omega)$ over $C_0(S)$ along any continuous map $\pi : \Omega \to S_\infty$ without any metrizability assumption on $S$ or $\Omega$, with sharp two-sided quantitative bounds on the dual strict injectivity constant in terms of the complex Steinhaus--Rutovitz projection constant $\gamma_{\mathbb{C}}(N)$, and we prove that automatic uniform boundedness fails for general $C(\Omega)$ even for compact metrizable $S$ and $\Omega$ (Theorem~1.2 and Proposition~1.5).
+
+\item We characterize metric flatness of $L_\infty(S, \mu)$ over $C_0(S)$ for $\mu \neq 0$: it holds if and only if $\mathrm{supp}(\mu)$ is compact and $m_\mu(s) \le 1$ for all $s \in S$, equivalently if and only if $\mathrm{supp}(\mu)$ is compact and every element of $L_\infty(S, \mu)$ admits a norm-preserving continuous lift in $C_0(S)$ (Theorem~1.6). This resolves the open metric flatness problem for $L_\infty(S, \mu)$ in N. T. Nemesh \cite[Section~3.3, Table 1]{ref10}.
+
+\item We refute the necessity of compact support asserted in Observation 1 of Norbert \cite{ref13} and presumed in N. T. Nemesh \cite[Section~3.3]{ref10}: for every integer $r \ge 1$, the punctured Stone--\v{C}ech space $S_r = \beta\mathbb{N} \setminus \{\omega_1, \dots, \omega_r\}$ (with distinct free ultrafilters $\omega_1, \dots, \omega_r$) carries a full-support regular Borel probability measure $\mu_r$ with non-compact support $\mathrm{supp}(\mu_r) = S_r$ for which $L_\infty(S_r, \mu_r)$ is strictly flat over $C_0(S_r)$ with $m_{\mu_r}(s) = 1$ for all $s \in S_r$ and $m_{\mu_r}(\infty) = r$ (Theorem~1.7(a)). The precise topological reason is that the Stone--\v{C}ech compactification of $S_r$ adds only $r$ points at infinity, unlike $C_b(\mathbb{N}) \cong C(\beta\mathbb{N})$ over $C_0(\mathbb{N})$, where the fiber over $\infty$ is $\beta\mathbb{N} \setminus \mathbb{N}$ and is infinite. Conversely, we prove that compactness of $\mathrm{supp}(\mu)$ is restored whenever $\mathrm{supp}(\mu)$ is $\sigma$-compact (Theorem~1.7(b)).
+
+\item We prove that strict flatness of $L_\infty(S, \mu)$ with compact support goes strictly beyond Observation 2 of Norbert \cite{ref13}: for every integer $N \ge 2$, collapsing $N$ distinct free ultrafilters in $\beta\mathbb{N}$ to a single point $s_0$ produces a compact Hausdorff space $K_N$ with a full-support regular Borel probability measure $\nu_N$ such that $m_{\nu_N}(s_0) = N$, $m_{\nu_N}(s) = 1$ for $s \neq s_0$, $m_{\nu_N}(\infty) = 0$, $L_\infty(K_N, \nu_N)$ is strictly flat (and not metrically flat) over $C_0(K_N)$ with $\gamma_{\mathbb{C}}(N) \le \mathrm{inj}_{C_0(K_N)^{\mathrm{op}}}(L_\infty(K_N, \nu_N)^*) \le N$, $K_N$ is not extremally disconnected, and no complex algebra isomorphism exists between $C_0(K_N)$ and $L_\infty(K_N, \nu_N)$ (Theorem~1.7(c)).
+
+\item When $S$ is first-countable (in particular, when $S$ is metrizable), we prove that strict flatness of $L_\infty(S, \mu)$, metric flatness of $L_\infty(S, \mu)$, and finiteness of $\mathrm{supp}(\mu)$ are mutually equivalent, yielding immediate non-flatness for Lebesgue measure on $[0, 1]$ and countable atomic probability measures on $\mathbb{N}$ and $\mathbb{N} \cup \{\infty\}$ (Theorem~1.8).
+
+\end{enumerate}
+
+\subsection{Definitions and notation}
+
+All vector spaces, Banach spaces, and Banach algebras are over $\mathbb{C}$. A (not necessarily unital) complex Banach algebra is a complete normed complex algebra $A$ satisfying $\|ab\| \le \|a\| \|b\|$ for all $a, b \in A$. A left Banach $A$-module (in the contractive normalization used in \cite{ref10,ref13}) is a complex Banach space $F$ equipped with a bilinear action $A \times F \to F$, $(a, z) \mapsto a \cdot z$, satisfying $(ab) \cdot z = a \cdot (b \cdot z)$ and $\|a \cdot z\| \le \|a\| \|z\|$ for all $a, b \in A$ and $z \in F$. Right Banach $A$-modules $(X, (x, a) \mapsto x \cdot a)$ are defined symmetrically. More generally, a bounded right Banach $A$-module is a complete normed space $X$ with a bilinear associative right action satisfying $\|x \cdot a\| \le K \|x\| \|a\|$ for some constant $K \ge 0$. A morphism of right Banach $A$-modules is a bounded linear operator $\varphi : X \to Y$ satisfying $\varphi(x \cdot a) = \varphi(x) \cdot a$ for all $x \in X$ and $a \in A$.
+
+Given a right Banach $A$-module $X$ and a left Banach $A$-module $F$, the projective cross-norm on the algebraic tensor product $X \otimes_{\mathbb{C}} F$ is
+\begin{equation}\label{eq:1}
+\|t\|_\pi := \inf \left\{ \sum_{i=1}^m \|x_i\| \|z_i\| : t = \sum_{i=1}^m x_i \otimes z_i \right\},
+\end{equation}
+and the balancing subspace $\mathcal{N}_A(X, F) \subseteq X \otimes_{\mathbb{C}} F$ is the complex linear span of all elements $x \cdot a \otimes z - x \otimes a \cdot z$ ($x \in X$, $a \in A$, $z \in F$). The $A$-module projective tensor seminorm on $X \otimes_{\mathbb{C}} F$ is
+\begin{equation}\label{eq:2}
+\|t\|_{\pi, A} := \inf \{ \|t - b\|_\pi : b \in \mathcal{N}_A(X, F) \}.
+\end{equation}
+
+The completed module projective tensor product $X \mathbin{\widehat{\otimes}}_A F$ is the Hausdorff completion of $(X \otimes_{\mathbb{C}} F, \|\cdot\|_{\pi, A})$; it is characterized up to unique isometric isomorphism by a complex Banach space $T$ and a linear map $\iota : X \otimes_{\mathbb{C}} F \to T$ with dense range such that $\|\iota(t)\| = \|t\|_{\pi, A}$ for all $t \in X \otimes_{\mathbb{C}} F$. For every morphism $\xi : X \to Y$ of bounded right Banach $A$-modules, there is a unique bounded linear operator $\xi \mathbin{\widehat{\otimes}}_A \mathrm{id}_F : X \mathbin{\widehat{\otimes}}_A F \to Y \mathbin{\widehat{\otimes}}_A F$ with $(\xi \mathbin{\widehat{\otimes}}_A \mathrm{id}_F)(\iota_X(x \otimes z)) = \iota_Y(\xi(x) \otimes z)$, and it satisfies $\|\xi \mathbin{\widehat{\otimes}}_A \mathrm{id}_F\| \le \|\xi\|$.
+
+\begin{definition}\label{def:1.1}
+
+Let $A$ be a complex Banach algebra and let $F$ be a contractive left Banach $A$-module.
+
+(i) The module $F$ is strictly flat if for every isometric morphism $\xi : X \to Y$ of contractive right Banach $A$-modules there exists $c > 0$ such that $\|(\xi \mathbin{\widehat{\otimes}}_A \mathrm{id}_F)(u)\| \ge c \|u\|$ for all $u \in X \mathbin{\widehat{\otimes}}_A F$. It is strictly flat on bounded modules if the same property holds for all isometric morphisms $\xi : X \to Y$ of bounded right Banach $A$-modules.
+
+(ii) The module $F$ is metrically flat if for every isometric morphism $\xi : X \to Y$ of contractive right Banach $A$-modules the induced operator $\xi \mathbin{\widehat{\otimes}}_A \mathrm{id}_F$ is an isometry.
+
+(iii) A contractive right Banach $A$-module $J$ is strictly injective with constant $C \ge 0$ if for every isometric morphism $\xi : X \to Y$ of contractive right Banach $A$-modules and every morphism $\varphi : X \to J$ there exists a morphism $\psi : Y \to J$ satisfying $\psi \circ \xi = \varphi$ and $\|\psi\| \le C \|\varphi\|$. We call $J$ strictly injective if for every such $\xi$ and $\varphi$ there exists a morphism $\psi : Y \to J$ with $\psi \circ \xi = \varphi$, and metrically injective if $J$ is strictly injective with constant $C = 1$. The strict injectivity constant is
+\begin{equation}\label{eq:3}
+\mathrm{inj}_{A^{\mathrm{op}}}(J) := \inf \{ C \ge 0 : J \text{ is strictly injective with constant } C \},
+\end{equation}
+when this set is nonempty (and $0$ otherwise by convention). The topological dual $F^*$ carries the canonical contractive right Banach $A$-module action $(\lambda \cdot a)(z) := \lambda(a \cdot z)$ for $\lambda \in F^*$, $a \in A$, and $z \in F$.
+
+\end{definition}
+
+Let $S$ be a locally compact Hausdorff space, with Alexandroff one-point compactification $S_\infty = S \cup \{\infty\}$ (so that open neighborhoods of $\infty$ in $S_\infty$ have the form $\{\infty\} \cup (S \setminus L)$ with $L \subseteq S$ compact; when $S$ is already compact, $\infty$ is an isolated point of $S_\infty$). Every $f \in C_0(S)$ extends uniquely to a continuous function $\widetilde{f} \in C(S_\infty)$ by setting $\widetilde{f}(\infty) = 0$. Given a compact Hausdorff space $\Omega$ and a continuous map $\pi : \Omega \to S_\infty$, the supremum-norm Banach space $C(\Omega)$ is a contractive left Banach $C_0(S)$-module under $(f \cdot h)(\omega) := \widetilde{f}(\pi(\omega)) h(\omega)$.
+
+Let $\mu$ be a finite regular Borel measure on $S$ (meaning that $\mu(S) < \infty$, $\mu$ is outer regular on all Borel sets, and $\mu$ is inner regular with respect to compact subsets on all open sets, and hence automatically on all Borel sets since $S$ is Hausdorff and $\mu$ is finite). Its topological support is
+\begin{equation}\label{eq:4}
+\mathrm{supp}(\mu) := \{ s \in S : \mu(U) > 0 \text{ for every open neighborhood } U \text{ of } s \},
+\end{equation}
+which is closed in $S$ and satisfies $\mu(S \setminus \mathrm{supp}(\mu)) = 0$ by regularity. The complex Banach space $L_\infty(S, \mu)$ of $\mu$-equivalence classes of essentially bounded Borel functions $g : S \to \mathbb{C}$, equipped with the essential supremum norm $\|g\|_\infty$, is a contractive left Banach $C_0(S)$-module under pointwise multiplication $(f \cdot g)(s) := f(s) g(s)$ for $\mu$-almost every $s \in S$.
+
+\begin{definition}\label{def:1.2}
+
+Let $S$ be a locally compact Hausdorff space and let $\mu$ be a Borel measure on $S$.
+
+(i) For $s \in S$ and $n \in \mathbb{N}$, we say that $\mu$ has local essential multiplicity at least $n$ at $s$ if there exist pairwise disjoint Borel sets $E_1, \dots, E_n \subseteq S$ such that $\mu(E_j \cap U) > 0$ for every $j \in \{1, \dots, n\}$ and every open set $U \subseteq S$ containing $s$. The local essential multiplicity of $\mu$ at $s$ is
+\begin{equation}\label{eq:5}
+m_\mu(s) := \sup \{ n \in \mathbb{N} : \mu \text{ has local essential multiplicity at least } n \text{ at } s \} \in \mathbb{N} \cup \{\infty\}.
+\end{equation}
+
+(ii) For $n \in \mathbb{N}$, we say that $\mu$ has essential multiplicity at least $n$ at infinity if there exist pairwise disjoint Borel sets $E_1, \dots, E_n \subseteq S$ such that $\mu(E_j \setminus L) > 0$ for every $j \in \{1, \dots, n\}$ and every compact set $L \subseteq S$. The essential multiplicity of $\mu$ at infinity is
+\begin{equation}\label{eq:6}
+m_\mu(\infty) := \sup \{ n \in \mathbb{N} : \mu \text{ has essential multiplicity at least } n \text{ at infinity} \} \in \mathbb{N} \cup \{\infty\}.
+\end{equation}
+
+(iii) The Gelfand spectrum $\Omega_\mu$ of $L_\infty(S, \mu)$ is the set of nonzero bounded multiplicative linear functionals $\omega \in L_\infty(S, \mu)^*$ satisfying $\omega(g_1 g_2) = \omega(g_1) \omega(g_2)$ for all $g_1, g_2 \in L_\infty(S, \mu)$. For each $p \in S_\infty$, the Gelfand fiber over $p$ is
+\begin{equation}\label{eq:7}
+\mathcal{F}_\mu(p) := \bigl\{ \omega \in \Omega_\mu : \omega(f \cdot g) = \widetilde{f}(p)\, \omega(g) \text{ for all } f \in C_0(S),\; g \in L_\infty(S, \mu) \bigr\}.
+\end{equation}
+
+(iv) For each integer $n \ge 0$, the complex Steinhaus--Rutovitz constant is defined by $\gamma_{\mathbb{C}}(0) := 0$ and, for $n \ge 1$,
+\begin{equation}\label{eq:8}
+\gamma_{\mathbb{C}}(n) := \frac{1}{(2\pi)^n} \int_{[0, 2\pi]^n} \left| \sum_{k=1}^n e^{i \theta_k} \right| d\theta_1 \cdots d\theta_n.
+\end{equation}
+
+\end{definition}
+
+As shown by Gr\"unbaum \cite{ref02} and Rutovitz \cite{ref15} (see also K\"onig, Sch\"utt, and Tomczak-Jaegermann \cite{ref04}), for $n \ge 1$ the number $\gamma_{\mathbb{C}}(n)$ is the exact complex projection constant of $\ell_1^n(\mathbb{C})$ and satisfies $\gamma_{\mathbb{C}}(n) / \sqrt{n} \to \sqrt{\pi} / 2$ as $n \to \infty$.
+
+\subsection{Summary of main theorems}
+
+We begin with the foundational duality and projection-constant results needed throughout, in a form requiring neither unitality nor bounded approximate identities on $A$.
+
+\begin{theorem}[Quantitative flatness--injectivity duality and properties of $\gamma_{\mathbb{C}}(n)$]\label{the:1.1}
+
+Let $A$ be a complex Banach algebra and let $F$ be a contractive left Banach $A$-module.
+
+\textup{(a)} For every right Banach $A$-module $X$ (more generally, any normed right $A$-module) the completed tensor product $X \mathbin{\widehat{\otimes}}_A F$ exists, and every morphism $\xi : X \to Y$ induces a unique continuous linear operator $\xi \mathbin{\widehat{\otimes}}_A \mathrm{id}_F$ of norm at most $\|\xi\|$.
+
+\textup{(b)} The module $F$ is strictly flat if and only if $F^*$ is strictly injective, and in that case there exists $C \ge 0$ such that $F^*$ is strictly injective with constant $C$ and $\|t\|_{\pi, A} \le C \|(\xi \otimes \mathrm{id}_F)(t)\|_{\pi, A}$ for every isometric morphism $\xi : X \to Y$ of contractive right Banach $A$-modules and every $t \in X \otimes_{\mathbb{C}} F$.
+
+\textup{(c)} The module $F$ is metrically flat if and only if $F^*$ is metrically injective.
+
+\textup{(d)} One has $\gamma_{\mathbb{C}}(0) = 0$, $\gamma_{\mathbb{C}}(1) = 1$, $\gamma_{\mathbb{C}}(2) = 4 / \pi > 1$, and for every integer $n \ge 1$,
+\begin{equation}\label{eq:9}
+\sqrt{\frac{n^2}{2n - 1}} \le \gamma_{\mathbb{C}}(n) \le \sqrt{n}, \qquad \gamma_{\mathbb{C}}(n) > \sqrt{\frac{n}{2}}.
+\end{equation}
+
+\end{theorem}
+
+Our second main theorem establishes the bounded-fiber criterion and quantitative dual injectivity bounds for arbitrary compact Hausdorff spaces $\Omega$ mapping continuously to $S_\infty$, with no metrizability hypothesis on either $S$ or $\Omega$.
+
+\begin{theorem}[General bounded-fiber theorem for $C(\Omega)$ over $C_0(S)$]\label{the:1.2}
+
+Let $S$ be a locally compact Hausdorff space, let $\Omega$ be a compact Hausdorff space, and let $\pi : \Omega \to S_\infty$ be continuous. Endow $C(\Omega)$ with the pullback left $C_0(S)$-module action along $\pi$. The following four conditions are equivalent:
+
+\textup{(1)} $C(\Omega)$ is strictly flat over $C_0(S)$.
+
+\textup{(2)} $C(\Omega)$ is strictly flat on bounded modules over $C_0(S)$.
+
+\textup{(3)} $C(\Omega)^*$ is strictly injective as a right $C_0(S)$-module.
+
+\textup{(4)} There exists $N \in \mathbb{N}$ such that $|\pi^{-1}(\{p\})| \le N$ for every $p \in S_\infty$.
+
+Moreover:
+
+\textup{(i)} For every $n \in \mathbb{N}$, if $|\pi^{-1}(\{p\})| \ge n$ for some $p \in S_\infty$ and $C(\Omega)$ is strictly flat, then $\mathrm{inj}_{C_0(S)^{\mathrm{op}}}(C(\Omega)^*) \ge \gamma_{\mathbb{C}}(n)$.
+
+\textup{(ii)} For every $N \in \mathbb{N}$, if $|\pi^{-1}(\{p\})| \le N$ for all $p \in S_\infty$, then $\mathrm{inj}_{C_0(S)^{\mathrm{op}}}(C(\Omega)^*) \le 3N$, and if in addition $\infty \notin \pi(\Omega)$, then $\mathrm{inj}_{C_0(S)^{\mathrm{op}}}(C(\Omega)^*) \le N$.
+
+\textup{(iii)} If $S$ is nonempty, $\infty \in \pi(\Omega)$, and $C(\Omega)$ is strictly flat, then $\mathrm{inj}_{C_0(S)^{\mathrm{op}}}(C(\Omega)^*) \ge 2$.
+
+\end{theorem}
+
+In contrast, pointwise finiteness of the fibers of $\pi$ does not suffice for general $C(\Omega)$, as Proposition~1.5 below records. Our third main theorem identifies the Gelfand fibers of $L_\infty(S, \mu)$ with the measure-theoretic multiplicities $m_\mu(s)$ and $m_\mu(\infty)$ and proves that for $L_\infty(S, \mu)$ pointwise finiteness automatically upgrades to a uniform bound.
+
+\begin{theorem}[Gelfand-fiber identity and automatic uniform boundedness]\label{the:1.3}
+
+Let $S$ be a locally compact Hausdorff space and let $\mu$ be a finite regular Borel measure on $S$.
+
+\textup{(a)} For every $s \in S$, $m_\mu(s) = |\mathcal{F}_\mu(s)|$, and $m_\mu(\infty) = |\mathcal{F}_\mu(\infty)|$. Furthermore, $m_\mu(s) = 0$ if and only if $s \notin \mathrm{supp}(\mu)$, and $m_\mu(\infty) = 0$ if and only if $\mathrm{supp}(\mu)$ is compact.
+
+\textup{(b)} The following three conditions are equivalent:
+
+\textup{(1)} $m_\mu(s) < \infty$ for every $s \in S$, and $m_\mu(\infty) < \infty$.
+
+\textup{(2)} There exists $N \in \mathbb{N}$ such that $m_\mu(s) \le N$ for every $s \in S$ and $m_\mu(\infty) \le N$.
+
+\textup{(3)} There does not exist an infinite sequence $(D_k)_{k=0}^\infty$ of pairwise disjoint Borel subsets of $S$ such that either there exists $s \in S$ with $\mu(D_k \cap U) > 0$ for every $k \ge 0$ and every open neighborhood $U$ of $s$, or $\mu(D_k \setminus L) > 0$ for every $k \ge 0$ and every compact set $L \subseteq S$.
+
+\end{theorem}
+
+Combining Theorems 1.1, 1.2, and 1.3 with the Gelfand star-isomorphism of the commutative unital $C^*$-algebra $L_\infty(S, \mu)$ yields our complete characterization of strict flatness of $L_\infty(S, \mu)$ over $C_0(S)$ together with two-sided quantitative bounds on the dual strict injectivity constant.
+
+\begin{theorem}[Complete characterization and quantitative bounds for strict flatness of $L_\infty(S, \mu)$]\label{the:1.4}
+
+Let $S$ be a locally compact Hausdorff space and let $\mu$ be a finite regular Borel measure on $S$. The following seven conditions are equivalent:
+
+\textup{(1)} $L_\infty(S, \mu)$ is strictly flat as a left Banach $C_0(S)$-module.
+
+\textup{(2)} $L_\infty(S, \mu)$ is strictly flat on bounded modules over $C_0(S)$.
+
+\textup{(3)} $L_\infty(S, \mu)^*$ is strictly injective as a right Banach $C_0(S)$-module.
+
+\textup{(4)} $m_\mu(s) < \infty$ for every $s \in S$, and $m_\mu(\infty) < \infty$.
+
+\textup{(5)} There exists $N \in \mathbb{N}$ such that $m_\mu(s) \le N$ for every $s \in S$ and $m_\mu(\infty) \le N$.
+
+\textup{(6)} The fiber $\mathcal{F}_\mu(p)$ is finite for every $p \in S_\infty$.
+
+\textup{(7)} There exists $N \in \mathbb{N}$ such that $|\mathcal{F}_\mu(p)| \le N$ for every $p \in S_\infty$.
+
+In particular, $L_\infty(S, \mu)$ is strictly flat over $C_0(S)$ if and only if $m_\mu(s) < \infty$ for all $s \in S$ and $m_\mu(\infty) < \infty$. Moreover, if an integer $N \ge 1$ equals the exact maximum multiplicity on $S_\infty$, meaning that $m_\mu(s) \le N$ for all $s \in S$, $m_\mu(\infty) \le N$, and either $m_\mu(s_0) \ge N$ for some $s_0 \in S$ or $m_\mu(\infty) \ge N$, then
+\begin{equation}\label{eq:10}
+\sqrt{\frac{N}{2}} < \sqrt{\frac{N^2}{2N - 1}} \le \gamma_{\mathbb{C}}(N) \le \mathrm{inj}_{C_0(S)^{\mathrm{op}}}(L_\infty(S, \mu)^*) \le 3N.
+\end{equation}
+
+If in addition $\mathrm{supp}(\mu)$ is compact, then $\mathrm{inj}_{C_0(S)^{\mathrm{op}}}(L_\infty(S, \mu)^*) \le N$, whereas if $\mathrm{supp}(\mu)$ is not compact, then $\max(2, \gamma_{\mathbb{C}}(N)) \le \mathrm{inj}_{C_0(S)^{\mathrm{op}}}(L_\infty(S, \mu)^*) \le 3N$.
+
+\end{theorem}
+
+Note that the upper bound $\mathrm{inj}_{C_0(S)^{\mathrm{op}}}(L_\infty(S, \mu)^*) \le N$ for compact $\mathrm{supp}(\mu)$ is attained at $N = 1$ (since $\gamma_{\mathbb{C}}(1) = 1$), while for non-compact $\mathrm{supp}(\mu)$ with $N = 1$ (realized in Theorem~1.7(a) for $r = 1$) the constant is trapped in $[2, 3]$ and is strictly larger than $1$.
+
+\begin{proposition}[Failure of automatic uniform boundedness for general $C(\Omega)$]\label{pro:1.5}
+
+There exist compact metrizable spaces $S$ and $\Omega$ and a continuous map $\pi : \Omega \to S_\infty$ such that $\pi^{-1}(\{p\})$ is finite for every $p \in S_\infty$, yet $C(\Omega)$ is not strictly flat as a left Banach $C_0(S)$-module.
+
+\end{proposition}
+
+The exact projection constant $\gamma_{\mathbb{C}}(2) = 4 / \pi > 1$ for finite fibers and the lower bound $2 > 1$ at infinity determine metric flatness completely.
+
+\begin{theorem}[Complete characterization of metric flatness of $L_\infty(S, \mu)$]\label{the:1.6}
+
+Let $S$ be a locally compact Hausdorff space and let $\mu$ be a nonzero finite regular Borel measure on $S$. The following four conditions are equivalent:
+
+\textup{(1)} $L_\infty(S, \mu)$ is metrically flat as a left Banach $C_0(S)$-module.
+
+\textup{(2)} $L_\infty(S, \mu)^*$ is metrically injective as a right Banach $C_0(S)$-module.
+
+\textup{(3)} $\mathrm{supp}(\mu)$ is compact and $m_\mu(s) \le 1$ for every $s \in S$.
+
+\textup{(4)} $\mathrm{supp}(\mu)$ is compact and for every $g \in L_\infty(S, \mu)$ there exists $f \in C_0(S)$ such that $\|f\|_\infty = \|g\|_\infty$ and $f = g$ $\mu$-almost everywhere.
+
+(When $\mu = 0$, $L_\infty(S, \mu) = \{0\}$ is trivially metrically flat with $\mathrm{supp}(\mu) = \emptyset$ compact and $m_\mu \equiv 0$.)
+
+\end{theorem}
+
+Note that in Theorem~1.6(3) the bound $m_\mu(s) \le 1$ is strictly local: it asserts that $\mathrm{supp}(\mu)$ is compact and that for every $s \in \mathrm{supp}(\mu)$ one cannot split a neighborhood of $s$ into two disjoint Borel sets that both carry positive $\mu$-measure inside every open neighborhood of $s$ (so $m_\mu(s) = 1$ on $\mathrm{supp}(\mu)$ and $m_\mu(s) = 0$ outside $\mathrm{supp}(\mu)$). On $\beta\mathbb{N}$ equipped with an atomic probability measure supported on $\mathbb{N}$, this condition holds everywhere and forces $\Omega_\mu \cong \mathrm{supp}(\mu)$ homeomorphically.
+
+Our final two theorems establish the topological phenomena that separate strict flatness from compact support, from continuous representability, and from metric flatness.
+
+\begin{theorem}[Stone--\v{C}ech counterexamples and restoration under $\sigma$-compactness]\label{the:1.7}
+
+\textup{(a)} \textup{(Non-compact support counterexamples.)} For every integer $r \ge 1$, there exist a locally compact Hausdorff space $S_r$ and a regular Borel probability measure $\mu_r$ on $S_r$ such that $\mathrm{supp}(\mu_r) = S_r$ is not compact, $m_{\mu_r}(s) = 1$ for all $s \in S_r$, $m_{\mu_r}(\infty) = r$, $L_\infty(S_r, \mu_r)$ is strictly flat over $C_0(S_r)$, $L_\infty(S_r, \mu_r)$ is not metrically flat over $C_0(S_r)$, and $\max(2, \gamma_{\mathbb{C}}(r)) \le \mathrm{inj}_{C_0(S_r)^{\mathrm{op}}}(L_\infty(S_r, \mu_r)^*) \le 3r$.
+
+\textup{(b)} \textup{(Compact support under $\sigma$-compactness.)} Let $S$ be a locally compact Hausdorff space and let $\mu$ be a finite regular Borel measure on $S$. If $\mathrm{supp}(\mu)$ is $\sigma$-compact (in particular, if $S$ is $\sigma$-compact) and $L_\infty(S, \mu)$ is strictly flat over $C_0(S)$, then $\mathrm{supp}(\mu)$ is compact.
+
+\textup{(c)} \textup{(Strictly flat compact examples not isomorphic to $C_0(K)$.)} For every integer $N \ge 2$, there exist a compact Hausdorff space $K_N$, a point $s_0 \in K_N$, and a regular Borel probability measure $\nu_N$ on $K_N$ such that $\mathrm{supp}(\nu_N) = K_N$, $m_{\nu_N}(s_0) = N$, $m_{\nu_N}(s) = 1$ for all $s \in K_N \setminus \{s_0\}$, $m_{\nu_N}(\infty) = 0$, $L_\infty(K_N, \nu_N)$ is strictly flat but not metrically flat over $C_0(K_N)$, $\gamma_{\mathbb{C}}(N) \le \mathrm{inj}_{C_0(K_N)^{\mathrm{op}}}(L_\infty(K_N, \nu_N)^*) \le N$, $K_N$ is not extremally disconnected, and there does not exist any complex-linear bijection $\Phi : C_0(K_N) \to L_\infty(K_N, \nu_N)$ satisfying $\Phi(f_1 f_2) = \Phi(f_1) \Phi(f_2)$ for all $f_1, f_2 \in C_0(K_N)$.
+
+\end{theorem}
+
+\begin{theorem}[Collapse on first-countable spaces and classical non-examples]\label{the:1.8}
+
+\textup{(a)} If $S$ is a first-countable locally compact Hausdorff space and $\mu$ is a finite regular Borel measure on $S$, then the following are equivalent: (1) $L_\infty(S, \mu)$ is strictly flat over $C_0(S)$; (2) $L_\infty(S, \mu)$ is metrically flat over $C_0(S)$; (3) $\mathrm{supp}(\mu)$ is finite.
+
+\textup{(b)} In particular, $L_\infty(S, \mu)$ fails to be strictly flat over $C_0(S)$ for: (i) $S = [0, 1]$ equipped with restricted Lebesgue probability measure; (ii) the one-point compactification $S = \mathbb{N} \cup \{\infty\}$ equipped with the regular Borel probability measure $\sum_{n=0}^\infty 2^{-(n+1)} \delta_n$; and (iii) discrete $S = \mathbb{N}$ equipped with $\sum_{n=0}^\infty 2^{-(n+1)} \delta_n$.
+
+\end{theorem}
+
+Note that in Theorem~1.8(b)(iii), every local multiplicity satisfies $m_\mu(n) = 1$ ($n \in \mathbb{N}$), while $m_\mu(\infty) = \infty$; this illustrates that the infinity condition $m_\mu(\infty) < \infty$ in Theorem~1.4 cannot be omitted when $S$ is non-compact.
+
+\section{Module Projective Tensor Products and Quantitative Duality}\label{sec:2}
+
+In this section we prove Parts (a), (b), and (c) of Theorem~1.1. The arguments follow the classical Banach-homological framework of Helemskii \cite[Chapters II and VII]{ref03} and N. T. Nemesh \cite{ref06,ref07}, refined so as to keep track of exact constants and to establish automatic uniformity of the dual extension constant without assuming that $A$ is unital.
+
+\subsection{Completion and functoriality}
+
+Let $X$ and $F$ be complex normed spaces with a right action of $A$ on $X$ and a left action of $A$ on $F$. From (1) and (2), one verifies directly that $\|\cdot\|_\pi$ and $\|\cdot\|_{\pi, A}$ are seminorms on $X \otimes_{\mathbb{C}} F$ satisfying $\|x \otimes z\|_{\pi, A} \le \|x \otimes z\|_\pi \le \|x\| \|z\|$ and $\|x \cdot a \otimes z\|_{\pi, A} = \|x \otimes a \cdot z\|_{\pi, A}$. Let $Z := \{ t \in X \otimes_{\mathbb{C}} F : \|t\|_{\pi, A} = 0 \}$; this is a complex subspace on which $\|\cdot\|_{\pi, A}$ descends to a genuine norm on the quotient $Q = (X \otimes_{\mathbb{C}} F) / Z$. Taking $T = \widehat{Q}$ to be the uniform completion of $Q$ and $\iota : X \otimes_{\mathbb{C}} F \to T$ the composition of the quotient map with the dense isometric inclusion $Q \hookrightarrow \widehat{Q}$, we obtain a complex Banach space with dense image $\iota(X \otimes_{\mathbb{C}} F)$ and $\|\iota(t)\| = \|t\|_{\pi, A}$ for all $t \in X \otimes_{\mathbb{C}} F$.
+
+If $\xi : X \to Y$ is a bounded linear map satisfying $\xi(x \cdot a) = \xi(x) \cdot a$ for all $x \in X$ and $a \in A$, then $\xi \otimes \mathrm{id}_F$ maps $\mathcal{N}_A(X, F)$ into $\mathcal{N}_A(Y, F)$. For any $t \in X \otimes_{\mathbb{C}} F$, $b \in \mathcal{N}_A(X, F)$, and representation $t - b = \sum_{i=1}^m x_i \otimes z_i$, we have $(\xi \otimes \mathrm{id}_F)(t) - (\xi \otimes \mathrm{id}_F)(b) = \sum_{i=1}^m \xi(x_i) \otimes z_i$, so
+\[
+\|(\xi \otimes \mathrm{id}_F)(t)\|_{\pi, A} \le \sum_{i=1}^m \|\xi(x_i)\| \|z_i\| \le \|\xi\| \sum_{i=1}^m \|x_i\| \|z_i\|.
+\]
+
+Taking the infimum over representations and over $b \in \mathcal{N}_A(X, F)$ yields $\|(\xi \otimes \mathrm{id}_F)(t)\|_{\pi, A} \le \|\xi\| \|t\|_{\pi, A}$. Given any realizations $(T_X, \iota_X)$ and $(T_Y, \iota_Y)$ of $X \mathbin{\widehat{\otimes}}_A F$ and $Y \mathbin{\widehat{\otimes}}_A F$, this estimate ensures that $\iota_X(t) \mapsto \iota_Y((\xi \otimes \mathrm{id}_F)(t))$ is well-defined and $\|\xi\|$-Lipschitz on the dense subspace $\iota_X(X \otimes_{\mathbb{C}} F)$, hence extends uniquely to a continuous linear operator $\xi \mathbin{\widehat{\otimes}}_A \mathrm{id}_F : T_X \to T_Y$ of norm at most $\|\xi\|$. This proves Theorem~1.1(a).
+
+\subsection{Dual description of the module projective tensor seminorm}
+
+\begin{lemma}\label{lem:2.1}
+
+Let $F$ be a contractive left Banach $A$-module and let $X$ be a normed space with a right $A$-action such that $x \mapsto x \cdot a$ is bounded linear for each $a \in A$. There is an isometric isomorphism between $(X \mathbin{\widehat{\otimes}}_A F)^*$ and the Banach space $\mathrm{Hom}_{A^{\mathrm{op}}}(X, F^*)$ of bounded right $A$-module morphisms $\varphi : X \to F^*$, associating to $\Lambda \in (X \mathbin{\widehat{\otimes}}_A F)^*$ the operator $\varphi_\Lambda(x)(z) := \Lambda(\iota_X(x \otimes z))$. Consequently, for every $t \in X \otimes_{\mathbb{C}} F$,
+\begin{equation}\label{eq:11}
+\|t\|_{\pi, A} = \sup \bigl\{ |\langle \varphi, t \rangle| : \varphi \in \mathrm{Hom}_{A^{\mathrm{op}}}(X, F^*),\; \|\varphi\| \le 1 \bigr\},
+\end{equation}
+where $\langle \varphi, \sum_{i=1}^m x_i \otimes z_i \rangle := \sum_{i=1}^m \varphi(x_i)(z_i)$.
+
+\end{lemma}
+
+\begin{proof}
+If $\Lambda \in (X \mathbin{\widehat{\otimes}}_A F)^*$, then $|\varphi_\Lambda(x)(z)| \le \|\Lambda\| \|\iota_X(x \otimes z)\| \le \|\Lambda\| \|x\| \|z\|$, so $\|\varphi_\Lambda\| \le \|\Lambda\|$, and $\varphi_\Lambda(x \cdot a)(z) = \Lambda(\iota_X(x \cdot a \otimes z)) = \Lambda(\iota_X(x \otimes a \cdot z)) = (\varphi_\Lambda(x) \cdot a)(z)$ because $\mathcal{N}_A(X, F) \subseteq \ker \iota_X$. Conversely, if $\varphi \in \mathrm{Hom}_{A^{\mathrm{op}}}(X, F^*)$, the linear functional $\ell_\varphi(t) := \langle \varphi, t \rangle$ vanishes on $\mathcal{N}_A(X, F)$ and satisfies $|\ell_\varphi(t)| = |\ell_\varphi(t - b)| \le \|\varphi\| \sum_{i=1}^m \|x_i\| \|z_i\|$ whenever $t - b = \sum_{i=1}^m x_i \otimes z_i$, whence $|\ell_\varphi(t)| \le \|\varphi\| \|t\|_{\pi, A}$. By density of $\iota_X(X \otimes_{\mathbb{C}} F)$, $\ell_\varphi$ factors through a unique $\Lambda_\varphi \in (X \mathbin{\widehat{\otimes}}_A F)^*$ with $\|\Lambda_\varphi\| \le \|\varphi\|$, inverse to $\Lambda \mapsto \varphi_\Lambda$. Finally, (11) follows from $\|\iota_X(t)\| = \sup \{ |\Lambda(\iota_X(t))| : \|\Lambda\| \le 1 \}$ by the Hahn--Banach theorem.
+\end{proof}
+
+\subsection{Automatic uniform constant and proof of Theorem~1.1(b)--(c)}
+
+\begin{lemma}\label{lem:2.2}
+
+If $J$ is a strictly injective contractive right Banach $A$-module, then there exists $C \ge 0$ such that $J$ is strictly injective with constant $C$.
+
+\end{lemma}
+
+\begin{proof}
+Form the $\ell_1$-unitization $A_+ := A \oplus_1 \mathbb{C}$ with norm $\|(a, \alpha)\| := \|a\| + |\alpha|$. For each $a \in A$, the left multiplication operator $L_a : A_+ \to A_+$ given by $L_a(b, \beta) := (ab + \beta a, 0)$ is bounded linear with $\|L_a\| \le \|a\|$, and satisfies $L_{ab} = L_a \circ L_b$. Let $I := \{ f \in J^* : \|f\| \le 1 \}$ be the closed dual unit ball of $J$, let $L := \ell_\infty(I)$ be the complex Banach space of bounded functions on $I$, and let $j_0 : J \to L$, $j_0(z)(f) := f(z)$, be the canonical linear isometry (using Hahn--Banach to attain $\|z\|$). Define the cofree contractive right Banach $A$-module $W := \mathcal{B}(A_+, L)$ with action $(w \cdot a) := w \circ L_a$, so $\|w \cdot a\| \le \|w\| \|L_a\| \le \|w\| \|a\|$.
+
+For any contractive right Banach $A$-module $Y$ and any bounded linear map $T : Y \to L$, the cofree lift $\Theta(T) : Y \to W$ defined by
+\[
+\Theta(T)(y)(b, \beta) := T(y \cdot b) + \beta T(y) \qquad (y \in Y,\; (b, \beta) \in A_+)
+\]
+is a contractive right $A$-module morphism: indeed,
+\[
+\Theta(T)(y \cdot a)(b, \beta) = T(y \cdot (ab)) + \beta T(y \cdot a) = T(y \cdot (ab + \beta a)) = \Theta(T)(y)(L_a(b, \beta)),
+\]
+and $\|\Theta(T)(y)(b, \beta)\| \le \|T\| \|y\| \|b\| + |\beta| \|T\| \|y\| = \|T\| \|y\| \|(b, \beta)\|$, so $\|\Theta(T)\| \le \|T\|$. Applying this to $Y = J$ and $T = j_0$ gives a right $A$-module morphism $\eta := \Theta(j_0) : J \to W$ with $\|\eta\| \le \|j_0\| \le 1$; evaluating at $(0, 1) \in A_+$ (which has norm $1$) gives $\eta(z)(0, 1) = j_0(z)$, so $\|\eta(z)\| \ge \|j_0(z)\| = \|z\|$ and therefore $\eta : J \to W$ is an isometric right $A$-module embedding.
+
+Since $J$ is strictly injective, there exists a right $A$-module retraction $\rho : W \to J$ with $\rho \circ \eta = \mathrm{id}_J$. Set $C := \|\rho\| \ge 0$. Now let $\xi : X \to Y$ be any isometric morphism of contractive right Banach $A$-modules and $\varphi : X \to J$ any morphism. Applying the complex Hahn--Banach theorem coordinatewise in $L = \ell_\infty(I)$ to the bounded linear operator $j_0 \circ \varphi : X \to L$ along the isometry $\xi : X \to Y$, we obtain a bounded linear map $T : Y \to L$ with $T \circ \xi = j_0 \circ \varphi$ and $\|T\| \le \|j_0 \circ \varphi\| \le \|\varphi\|$. For every $x \in X$ and $(b, \beta) \in A_+$,
+\begin{align*}
+\Theta(T)(\xi(x))(b, \beta) &= T(\xi(x) \cdot b) + \beta T(\xi(x)) = T(\xi(x \cdot b)) + \beta j_0(\varphi(x)) \\
+&= j_0(\varphi(x) \cdot b + \beta \varphi(x)) = \eta(\varphi(x))(b, \beta),
+\end{align*}
+so $\Theta(T) \circ \xi = \eta \circ \varphi$. Thus $\psi := \rho \circ \Theta(T) : Y \to J$ is a right $A$-module morphism with $\psi \circ \xi = \rho \circ \eta \circ \varphi = \varphi$ and $\|\psi\| \le \|\rho\| \|\Theta(T)\| \le C \|\varphi\|$.
+\end{proof}
+
+\begin{lemma}\label{lem:2.3}
+
+For every $C \ge 0$, the dual module $F^*$ is strictly injective with constant $C$ if and only if for every isometric morphism $\xi : X \to Y$ of contractive right Banach $A$-modules and every $t \in X \otimes_{\mathbb{C}} F$, one has $\|t\|_{\pi, A} \le C \|(\xi \otimes \mathrm{id}_F)(t)\|_{\pi, A}$.
+
+\end{lemma}
+
+\begin{proof}
+Suppose $F^*$ is strictly injective with constant $C$, and let $\varphi \in \mathrm{Hom}_{A^{\mathrm{op}}}(X, F^*)$ satisfy $\|\varphi\| \le 1$. Choose $\psi \in \mathrm{Hom}_{A^{\mathrm{op}}}(Y, F^*)$ with $\psi \circ \xi = \varphi$ and $\|\psi\| \le C$. Then $|\langle \varphi, t \rangle| = |\langle \psi, (\xi \otimes \mathrm{id}_F)(t) \rangle| \le \|\psi\| \|(\xi \otimes \mathrm{id}_F)(t)\|_{\pi, A} \le C \|(\xi \otimes \mathrm{id}_F)(t)\|_{\pi, A}$ by Lemma~2.1; taking the supremum over $\varphi$ yields $\|t\|_{\pi, A} \le C \|(\xi \otimes \mathrm{id}_F)(t)\|_{\pi, A}$.
+
+Conversely, assume the tensor lower bound holds with constant $C$, and let $\xi : X \to Y$ be an isometric morphism and $\varphi \in \mathrm{Hom}_{A^{\mathrm{op}}}(X, F^*)$. Let $\Lambda_\varphi \in (X \mathbin{\widehat{\otimes}}_A F)^*$ be the corresponding functional from Lemma~2.1, with $\|\Lambda_\varphi\| \le \|\varphi\|$, and let $\Xi := \xi \mathbin{\widehat{\otimes}}_A \mathrm{id}_F : X \mathbin{\widehat{\otimes}}_A F \to Y \mathbin{\widehat{\otimes}}_A F$. By density of $\iota_X(X \otimes_{\mathbb{C}} F)$ and the assumed inequality, $\|u\| \le C \|\Xi(u)\|$ for all $u \in X \mathbin{\widehat{\otimes}}_A F$. Hence $|\Lambda_\varphi(u)| \le C \|\varphi\| \|\Xi(u)\|$ for all $u$, so $\Xi(u) \mapsto \Lambda_\varphi(u)$ is a well-defined bounded linear functional of norm at most $C \|\varphi\|$ on the subspace $\mathrm{im}(\Xi) \subseteq Y \mathbin{\widehat{\otimes}}_A F$. By the complex Hahn--Banach theorem it extends to $\widetilde{\Lambda} \in (Y \mathbin{\widehat{\otimes}}_A F)^*$ with $\|\widetilde{\Lambda}\| \le C \|\varphi\|$ and $\widetilde{\Lambda} \circ \Xi = \Lambda_\varphi$. By Lemma~2.1, $\psi := \varphi_{\widetilde{\Lambda}} \in \mathrm{Hom}_{A^{\mathrm{op}}}(Y, F^*)$ satisfies $\|\psi\| \le C \|\varphi\|$ and $\psi(\xi(x))(z) = \widetilde{\Lambda}(\iota_Y(\xi(x) \otimes z)) = \Lambda_\varphi(\iota_X(x \otimes z)) = \varphi(x)(z)$, so $\psi \circ \xi = \varphi$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~1.1(b)--(c)]
+In (b), if $F$ is strictly flat, then for any isometric morphism $\xi : X \to Y$ there exists $c > 0$ with $c \|u\| \le \|(\xi \mathbin{\widehat{\otimes}}_A \mathrm{id}_F)(u)\|$, so the Hahn--Banach argument in the converse of Lemma~2.3 (with $C = c^{-1}$) produces an extension $\psi$ of any $\varphi \in \mathrm{Hom}_{A^{\mathrm{op}}}(X, F^*)$; hence $F^*$ is strictly injective. By Lemma~2.2, $F^*$ is strictly injective with some uniform constant $C \ge 0$, and Lemma~2.3 gives $\|t\|_{\pi, A} \le C \|(\xi \otimes \mathrm{id}_F)(t)\|_{\pi, A}$. Replacing $C$ by $C' = \max(C, 1) > 0$ and setting $c = (C')^{-1} > 0$, density of $\iota_X(X \otimes_{\mathbb{C}} F)$ yields $c \|u\| \le \|(\xi \mathbin{\widehat{\otimes}}_A \mathrm{id}_F)(u)\|$ for all $u$, so $F$ is strictly flat. For (c), take $C = 1$ in Lemma~2.3 and combine with the contractive upper bound $\|(\xi \mathbin{\widehat{\otimes}}_A \mathrm{id}_F)(u)\| \le \|\xi\| \|u\| = \|u\|$.
+\end{proof}
+
+\section{Riesz--Markov--Kakutani Extension and Projection-Constant Lower Bounds}\label{sec:3}
+
+\subsection{Canonical bounded Borel extension of functionals on \texorpdfstring{$C(\Omega)$}{C(Omega)}}
+
+Let $\Omega$ be a compact Hausdorff space equipped with its Borel $\sigma$-algebra, and let $\mathcal{B}_b(\Omega)$ denote the space of bounded Borel-measurable functions $g : \Omega \to \mathbb{C}$. We record the standard complex Riesz--Markov--Kakutani extension in the exact operator-theoretic form required for both the lower and upper bounds in Theorem~1.2.
+
+\begin{lemma}\label{lem:3.1}
+
+For every compact Hausdorff space $\Omega$, there exists a map $C(\Omega)^* \times \mathcal{B}_b(\Omega) \to \mathbb{C}$, $(\lambda, g) \mapsto \widetilde{\lambda}(g)$, with the following properties:
+
+\textup{(i)} $\widetilde{\lambda}(h) = \lambda(h)$ for all $\lambda \in C(\Omega)^*$ and $h \in C(\Omega)$.
+
+\textup{(ii)} For each $\lambda \in C(\Omega)^*$, $g \mapsto \widetilde{\lambda}(g)$ is complex-linear on $\mathcal{B}_b(\Omega)$; for each $g \in \mathcal{B}_b(\Omega)$, $\lambda \mapsto \widetilde{\lambda}(g)$ is complex-linear on $C(\Omega)^*$.
+
+\textup{(iii)} \textup{(Norm bound.)} If $g \in \mathcal{B}_b(\Omega)$ satisfies $|g(\omega)| \le M$ for all $\omega \in \Omega$ (with $M \ge 0$), then $|\widetilde{\lambda}(g)| \le M \|\lambda\|$.
+
+\textup{(iv)} \textup{(Partition-of-unity bound.)} For any $g_1, \dots, g_m \in \mathcal{B}_b(\Omega)$ satisfying $|g_k(\omega)| \le 1$ and $\sum_{k=1}^m |g_k(\omega)| \le 1$ for all $\omega \in \Omega$, then $\sum_{k=1}^m |\widetilde{\lambda}(g_k)| \le \|\lambda\|$.
+
+\textup{(v)} \textup{(Multiplication by continuous functions.)} For all $\lambda \in C(\Omega)^*$, $a \in C(\Omega)$, and $g \in \mathcal{B}_b(\Omega)$, denoting by $M_a : C(\Omega) \to C(\Omega)$ multiplication by $a$, one has $\widetilde{(\lambda \circ M_a)}(g) = \widetilde{\lambda}(a g)$.
+
+\textup{(vi)} \textup{(Point evaluations.)} For the evaluation functional $\delta_{\omega_0} \in C(\Omega)^*$ at $\omega_0 \in \Omega$ and every $g \in \mathcal{B}_b(\Omega)$, $\widetilde{\delta_{\omega_0}}(g) = g(\omega_0)$.
+
+\end{lemma}
+
+\begin{proof}
+Decompose any $\lambda \in C(\Omega)^*$ by restricting $\mathrm{Re}\,\lambda$ and $\mathrm{Im}\,\lambda$ to $C(\Omega, \mathbb{R})$ and splitting each bounded real functional $\ell \in C(\Omega, \mathbb{R})^*$ via its Riesz--Kantorovich positive and negative parts $\ell^+(f) := \sup \{ \ell(u) : 0 \le u \le f \}$ (for $f \ge 0$) and $\ell^- := \ell^+ - \ell$. By the real Riesz--Markov--Kakutani theorem, each positive linear functional on $C(\Omega, \mathbb{R})$ is represented by a unique finite regular Borel measure on $\Omega$; writing $\nu_{\ell^+}, \nu_{\ell^-}$ for the measures representing $(\mathrm{Re}\,\lambda)^\pm$ and $\tau^+, \tau^-$ for those representing $(\mathrm{Im}\,\lambda)^\pm$, set
+\begin{equation}\label{eq:12}
+\widetilde{\lambda}(g) := \int_\Omega g\, d\nu_{\ell^+} - \int_\Omega g\, d\nu_{\ell^-} + i \left( \int_\Omega g\, d\tau^+ - \int_\Omega g\, d\tau^- \right).
+\end{equation}
+
+This satisfies $\widetilde{\lambda}(h) = \lambda(h)$ for all $h \in C(\Omega)$ and complex-linearity in $g$. Notice that $\sigma_\lambda := \nu_{\ell^+} + \nu_{\ell^-} + \tau^+ + \tau^-$ is a finite regular Borel measure on $\Omega$ dominating every term of (12).
+
+For the sharp norm bound (iii), choose a phase $\zeta \in \mathbb{C}$ with $|\zeta| = 1$ and $\zeta \widetilde{\lambda}(g) = |\widetilde{\lambda}(g)|$. By Lusin's density theorem ($C(\Omega)$ is dense in $L_1(\Omega, \sigma_\lambda)$), given $\varepsilon > 0$ we choose a sequence $h_r \in C(\Omega)$ converging to $g$ in $L_1(\Omega, \sigma_\lambda)$; passing to the radially clamped continuous functions $\widehat{h}_r(\omega) := \min(1, M / |h_r(\omega)|) h_r(\omega)$ (which equal $0$ when $h_r(\omega) = 0$, satisfy $\|\widehat{h}_r\|_\infty \le M$, and satisfy $|\widehat{h}_r(\omega) - g(\omega)| \le |h_r(\omega) - g(\omega)|$ since $|g(\omega)| \le M$ and radial projection onto the closed disk of radius $M$ in $\mathbb{C}$ is non-expansive), we obtain $|\widetilde{\lambda}(g) - \lambda(\widehat{h}_r)| \le 2 \int_\Omega |g - \widehat{h}_r|\, d\sigma_\lambda \to 0$ while $|\lambda(\widehat{h}_r)| \le \|\lambda\| M$, proving $|\widetilde{\lambda}(g)| \le M \|\lambda\|$.
+
+Linearity in $\lambda$ follows in the same way: for $\lambda_1, \lambda_2 \in C(\Omega)^*$ and $c \in \mathbb{C}$, put $\sigma := \sigma_{\lambda_1} + \sigma_{\lambda_2} + \sigma_{\lambda_1 + \lambda_2} + \sigma_{c \lambda_1}$ and approximate $g$ in $L_1(\Omega, \sigma)$ by $h_r \in C(\Omega)$, using (i) on each $h_r$. Likewise, in (v), approximating $g$ in $L_1(\Omega, \sigma_{\lambda \circ M_a} + (1 + \|a\|_\infty) \sigma_\lambda)$ by $h_r \in C(\Omega)$ and using $(\lambda \circ M_a)(h_r) = \lambda(a h_r)$ gives $\widetilde{(\lambda \circ M_a)}(g) = \widetilde{\lambda}(a g)$. In (iv), choose phases $\zeta_k \in \mathbb{C}$ with $|\zeta_k| = 1$ and $|\widetilde{\lambda}(g_k)| = \zeta_k \widetilde{\lambda}(g_k)$; then $g := \sum_{k=1}^m \zeta_k g_k$ satisfies $|g(\omega)| \le \sum_{k=1}^m |g_k(\omega)| \le 1$, so $\sum_{k=1}^m |\widetilde{\lambda}(g_k)| = \widetilde{\lambda}(g) \le \|\lambda\|$ by (ii) and (iii). Finally, for $\lambda = \delta_{\omega_0}$, one has $(\mathrm{Re}\,\delta_{\omega_0})^+ = \delta_{\omega_0}$ on $C(\Omega, \mathbb{R})$ while the other three positive parts vanish, so the unique representing regular Borel measure is the Dirac measure at $\omega_0$ and $\widetilde{\delta_{\omega_0}}(g) = g(\omega_0)$.
+\end{proof}
+
+\subsection{Evaluation and Khintchine bounds for \texorpdfstring{$\gamma_{\mathbb{C}}(n)$}{gamma(n)}}
+
+\begin{proof}[Proof of Theorem~1.1(d)]
+Set $\mathbb{P}_n := (2\pi)^{-n} (\mathrm{Leb}|_{[0, 2\pi]})^{\otimes n}$, which is a probability measure on $[0, 2\pi]^n$, and write $Z_n(\theta) := \sum_{k=1}^n e^{i \theta_k}$, so that $\gamma_{\mathbb{C}}(n) = \mathbb{E}_n[|Z_n|]$ for $n \ge 1$. For $n = 0$, $\gamma_{\mathbb{C}}(0) = 0$ by definition; for $n = 1$, $|e^{i \theta_1}| = 1$ everywhere, so $\gamma_{\mathbb{C}}(1) = 1$.
+
+For $n = 2$, factor $1 + e^{i \varphi} = e^{i \varphi / 2} (e^{-i \varphi / 2} + e^{i \varphi / 2}) = 2 e^{i \varphi / 2} \cos(\varphi / 2)$, so $|e^{i \theta_1} + e^{i \theta_2}| = |1 + e^{i(\theta_2 - \theta_1)}| = 2 |\cos((\theta_2 - \theta_1) / 2)|$. By $2\pi$-periodicity of $\varphi \mapsto |\cos(\varphi / 2)|$ and Fubini's theorem, for every fixed $\theta_1 \in [0, 2\pi]$,
+\begin{align*}
+\frac{1}{2\pi} \int_0^{2\pi} 2 \left| \cos\frac{\theta_2 - \theta_1}{2} \right| d\theta_2
+&= \frac{1}{\pi} \int_0^{2\pi} \left| \cos\frac{\varphi}{2} \right| d\varphi \\
+&= \frac{1}{\pi} \left( \int_0^\pi \cos\frac{\varphi}{2}\, d\varphi - \int_\pi^{2\pi} \cos\frac{\varphi}{2}\, d\varphi \right) = \frac{2 + 2}{\pi} = \frac{4}{\pi}.
+\end{align*}
+
+Integrating in $\theta_1$ gives $\gamma_{\mathbb{C}}(2) = 4 / \pi > 1$ (since $\pi < 4$).
+
+For general $n \ge 1$, the characters $e^{i(\theta_j - \theta_k)}$ have mean $0$ whenever $j \neq k$ because $\int_0^{2\pi} e^{i \theta}\, d\theta = 0$. Expanding $|Z_n|^2 = \sum_{j, k = 1}^n e^{i(\theta_j - \theta_k)}$ gives
+\begin{equation}\label{eq:13}
+\mathbb{E}_n[|Z_n|^2] = n.
+\end{equation}
+
+Similarly, expanding $|Z_n|^4 = \sum_{j_1, j_2, k_1, k_2 = 1}^n e^{i(\theta_{j_1} + \theta_{j_2} - \theta_{k_1} - \theta_{k_2})}$, a quadruple $(j_1, j_2, k_1, k_2)$ has nonzero expectation if and only if the multisets $\{j_1, j_2\}$ and $\{k_1, k_2\}$ coincide (when its expectation is $1$): there are $n$ diagonal quadruples with $j_1 = j_2 = k_1 = k_2$ and $2 n(n - 1)$ off-diagonal quadruples with $j_1 \neq j_2$ and $(k_1, k_2) \in \{(j_1, j_2), (j_2, j_1)\}$, giving
+\begin{equation}\label{eq:14}
+\mathbb{E}_n[|Z_n|^4] = n + 2n(n - 1) = n(2n - 1).
+\end{equation}
+
+By Cauchy--Schwarz and (13), $\gamma_{\mathbb{C}}(n) = \mathbb{E}_n[|Z_n|] \le (\mathbb{E}_n[|Z_n|^2])^{1/2} = \sqrt{n}$. For the lower bound, write $|Z_n|^2 = |Z_n|^{2/3} \cdot |Z_n|^{4/3}$ and apply Holder's inequality with conjugate exponents $3$ and $3/2$ (equivalently, Cauchy--Schwarz twice):
+\begin{equation}\label{eq:15}
+n = \mathbb{E}_n[|Z_n|^2] \le \bigl(\mathbb{E}_n[|Z_n|]\bigr)^{2/3} \bigl(\mathbb{E}_n[|Z_n|^4]\bigr)^{1/3} = \gamma_{\mathbb{C}}(n)^{2/3} \bigl(n(2n - 1)\bigr)^{1/3}.
+\end{equation}
+
+Cubing (15) gives $n^3 \le \gamma_{\mathbb{C}}(n)^2 n(2n - 1)$, whence $\gamma_{\mathbb{C}}(n)^2 \ge n^2 / (2n - 1) > n / 2$ (as $2n^2 > n(2n - 1)$ for all $n \ge 1$). Taking square roots yields (9).
+\end{proof}
+
+\subsection{Fiber projection-constant lower bound and the lower bound \texorpdfstring{$2$}{2} at infinity}
+
+\begin{lemma}[Rutovitz lower bound on fibers]\label{lem:3.2}
+
+Let $S$ be a locally compact Hausdorff space, let $\Omega$ be a compact Hausdorff space, and let $\pi : \Omega \to S_\infty$ be continuous. If $C(\Omega)^*$ is strictly injective with constant $C \ge 0$ and $|\pi^{-1}(\{p\})| \ge n$ for some $p \in S_\infty$ and $n \in \mathbb{N}$, then $C \ge \gamma_{\mathbb{C}}(n)$.
+
+\end{lemma}
+
+\begin{proof}
+The case $n = 0$ is trivial since $\gamma_{\mathbb{C}}(0) = 0 \le C$. Assume $n \ge 1$, and select $n$ distinct points $\omega_1, \dots, \omega_n \in \Omega$ with $\pi(\omega_k) = p$. Let $X := \ell_1^n(\mathbb{C})$ with standard basis $e_1, \dots, e_n$, let $I_n := [0, 2\pi]^n$, and let $Y := \ell_\infty(I_n)$ be the Banach space of bounded functions $I_n \to \mathbb{C}$, with isometric linear embedding $\xi : X \to Y$ defined by
+\[
+\xi(x)(\theta) := \sum_{k=1}^n x_k e^{-i \theta_k} \qquad (x \in \ell_1^n(\mathbb{C}),\; \theta \in I_n).
+\]
+
+Equip both $X$ and $Y$ with the contractive right $C_0(S)$-module action $v \cdot a := \widetilde{a}(p) v$ ($a \in C_0(S)$); clearly $\xi$ is an isometric right $C_0(S)$-module morphism. Define $\varphi : X \to C(\Omega)^*$ by $\varphi(x) := \sum_{k=1}^n x_k \delta_{\omega_k}$. Then $\|\varphi\| \le 1$, and for $a \in C_0(S)$ and $h \in C(\Omega)$, $(\delta_{\omega_k} \cdot a)(h) = \widetilde{a}(\pi(\omega_k)) h(\omega_k) = \widetilde{a}(p) \delta_{\omega_k}(h)$, so $\varphi$ is a right $C_0(S)$-module morphism.
+
+By hypothesis, there exists a right $C_0(S)$-module morphism $\psi : Y \to C(\Omega)^*$ with $\psi \circ \xi = \varphi$ and $\|\psi\| \le C$. For each $k \in \{1, \dots, n\}$, the singleton indicator $g_k := \mathbf{1}_{\{\omega_k\}}$ belongs to $\mathcal{B}_b(\Omega)$ (as $\{\omega_k\}$ is closed in $\Omega$), and the functional $P_k \in C(\Omega)^{**}$ defined by $P_k(\lambda) := \widetilde{\lambda}(g_k)$ is bounded linear by Lemma~3.1(ii)--(iii). Since $\omega_1, \dots, \omega_n$ are pairwise distinct, Lemma~3.1(vi) gives the biorthogonality $P_i(\delta_{\omega_j}) = \delta_{ij}$, and Lemma~3.1(iv) gives
+\begin{equation}\label{eq:16}
+\sum_{k=1}^n |P_k(\lambda)| \le \|\lambda\| \qquad (\lambda \in C(\Omega)^*).
+\end{equation}
+
+Let us realize the Steinhaus test embedding on $Y := L_\infty(I_n, \mathbb{P}_n)$ (where $\mathbb{P}_n = (2\pi)^{-n} (\mathrm{Leb}|_{[0, 2\pi]})^{\otimes n}$ is the normalized Haar probability measure on the torus $I_n = [0, 2\pi]^n$), with $X = \ell_1^n(\mathbb{C})$ embedded via $\xi(x)(\theta) := \sum_{k=1}^n x_k e^{i \theta_k}$. Clearly $\|\xi(x)\|_\infty \le \sum_{k=1}^n |x_k| = \|x\|_1$; conversely, for any $x \in \ell_1^n(\mathbb{C})$ and $\varepsilon > 0$, choosing $\theta_k \in [0, 2\pi]$ with $x_k e^{i \theta_k} = |x_k|$ and using continuity on a small subcube of positive $\mathbb{P}_n$-measure shows $\|\xi(x)\|_\infty \ge \|x\|_1 - \varepsilon$, so $\xi : X \to Y$ is a linear isometry (intertwining the scalar action $v \cdot a := \widetilde{a}(p) v$ on both spaces). With $\psi : Y \to C(\Omega)^*$ extending $\varphi(x) = \sum_{k=1}^n x_k \delta_{\omega_k}$ and $\|\psi\| \le C$, compose to obtain $\alpha_k := P_k \circ \psi \in Y^*$, satisfying $\alpha_k(\xi(e_j)) = \delta_{kj}$ and $\sum_{k=1}^n |\alpha_k(y)| \le C \|y\|_\infty$ for all $y \in Y$ by (16).
+
+For each shift $\phi \in I_n$, let $T_\phi : Y \to Y$ be the isometric translation operator $(T_\phi y)(\theta) := y(\theta + \phi \bmod 2\pi)$ (which preserves $\mathbb{P}_n$), and notice that $T_\phi(\xi(e_k)) = e^{i \phi_k} \xi(e_k)$. Consider the unit-norm element $u_* \in Y$ given by the conjugate phase of $Z_n(\theta) = \sum_{k=1}^n e^{i \theta_k}$:
+\[
+u_*(\theta) := \begin{cases} \overline{Z_n(\theta)} / |Z_n(\theta)| & \text{if } Z_n(\theta) \neq 0, \\ 0 & \text{if } Z_n(\theta) = 0, \end{cases}
+\]
+so $\|u_*\|_\infty \le 1$ and $u_*(\theta) Z_n(\theta) = |Z_n(\theta)|$ for all $\theta \in I_n$. Expanding $|Z_n(\theta + \phi)| = u_*(\theta + \phi) \sum_{k=1}^n e^{i \phi_k} e^{i \theta_k}$ at every $\theta, \phi \in I_n$, approximate the bounded measurable function $u_*$ by simple functions on uniform $m$-adic subcubes of $I_n$ to verify measurability and integrate against $\mathbb{P}_n(d\phi)$: for every fixed $\phi \in I_n$, (16) and $\|T_\phi u_*\|_\infty \le 1$ give
+\begin{equation}\label{eq:17}
+\left| \sum_{k=1}^n e^{-i \phi_k} \alpha_k(T_\phi u_*) \right| \le \sum_{k=1}^n |\alpha_k(T_\phi u_*)| \le C.
+\end{equation}
+
+On the other hand, letting $f_k(\theta) := e^{-i \theta_k} \overline{u_*(\theta)}$ and decomposing $u_*$ along the Fourier character $e^{i \theta_k}$, translation invariance of $\mathbb{P}_n$ gives $\int_{I_n} e^{-i \phi_k} (T_\phi u_*)(\theta)\, d\mathbb{P}_n(\phi) = c_k e^{i \theta_k}$ with Fourier coefficient
+\begin{align*}
+c_k &:= \int_{I_n} e^{-i \psi_k} u_*(\psi)\, d\mathbb{P}_n(\psi), \\
+\sum_{k=1}^n \overline{c_k} &= \int_{I_n} Z_n(\psi) u_*(\psi)\, d\mathbb{P}_n(\psi) = \int_{I_n} |Z_n(\psi)|\, d\mathbb{P}_n(\psi) = \gamma_{\mathbb{C}}(n),
+\end{align*}
+and indeed $\overline{c_k} = c_k = \gamma_{\mathbb{C}}(n) / n$ for every $k$ by coordinate symmetry and $\psi \mapsto -\psi$. Approximating this Bochner--Riemann integral in $Y = L_\infty(I_n, \mathbb{P}_n)$ on the continuous regularizations $u_{*,\delta}(\theta) := \overline{Z_n(\theta)} / \sqrt{|Z_n(\theta)|^2 + \delta^2}$ ($\delta > 0$), which satisfy $\|u_{*,\delta}\|_\infty \le 1$ and uniform continuity on $I_n$ (so that the Riemann sums $m^{-n} \sum_{\phi \in G_m^n} e^{-i \phi_k} T_\phi u_{*,\delta}$ converge in $L_\infty$-norm to $c_{k,\delta} \xi(e_k)$ as $m \to \infty$), applying the bounded linear functional $\alpha_k$ and using $\alpha_k(\xi(e_k)) = 1$ together with (17) yields
+\begin{equation}\label{eq:18}
+\begin{split}
+\int_{I_n} \frac{|Z_n(\psi)|^2}{\sqrt{|Z_n(\psi)|^2 + \delta^2}}\, d\mathbb{P}_n(\psi)
+&= \sum_{k=1}^n c_{k,\delta} = \sum_{k=1}^n \alpha_k\bigl(c_{k,\delta} \xi(e_k)\bigr) \\
+&= \int_{I_n} \sum_{k=1}^n e^{-i \phi_k} \alpha_k(T_\phi u_{*,\delta})\, d\mathbb{P}_n(\phi) \le C.
+\end{split}
+\end{equation}
+
+Since $|Z_n(\psi)|^2 / \sqrt{|Z_n(\psi)|^2 + \delta^2} \ge |Z_n(\psi)| - \delta$ pointwise on $I_n$, letting $\delta \downarrow 0$ in (18) yields $\gamma_{\mathbb{C}}(n) \le C$.
+\end{proof}
+
+\begin{lemma}[Lower bound $2$ when $\infty \in \pi(\Omega)$ and $S \neq \emptyset$]\label{lem:3.3}
+
+Let $S$ be a nonempty locally compact Hausdorff space, let $\Omega$ be a compact Hausdorff space, and let $\pi : \Omega \to S_\infty$ be continuous with $\pi(\omega_0) = \infty$ for some $\omega_0 \in \Omega$. If $C(\Omega)^*$ is strictly injective with constant $C \ge 0$, then $C \ge 2$.
+
+\end{lemma}
+
+\begin{proof}
+Fix any point $s_0 \in S$. By local compactness and Urysohn's lemma, there exists $a_0 \in C_0(S)$ with $0 \le a_0 \le 1$ and $a_0(s_0) = 1$. Let $Y := \ell_\infty^2(\mathbb{C}) = \mathbb{C}^2$ with norm $\|(y_0, y_1)\|_\infty = \max(|y_0|, |y_1|)$, endowed with the right $C_0(S)$-module action
+\begin{equation}\label{eq:19}
+(y_0, y_1) \cdot a := \bigl(a(s_0) y_0,\; a(s_0) y_0\bigr) \qquad (a \in C_0(S)).
+\end{equation}
+
+Associativity follows from $\bigl((y_0, y_1) \cdot a\bigr) \cdot b = (b(s_0) a(s_0) y_0, b(s_0) a(s_0) y_0) = (y_0, y_1) \cdot (ab)$, and contractivity from $|a(s_0) y_0| \le \|a\|_\infty |y_0| \le \|a\|_\infty \|y\|_\infty$. Let $e_0 := (0, 1) \in Y$ and $e_1 := (1, 1) \in Y$. The one-dimensional subspace $X := \mathbb{C} e_0 \subseteq Y$ is a submodule carrying the zero right $C_0(S)$-action (since $(0, c) \cdot a = (0, 0)$), and the inclusion $\xi : X \hookrightarrow Y$ is an isometric right $C_0(S)$-module morphism.
+
+Consider the point evaluation $\delta_{\omega_0} \in C(\Omega)^*$, which has $\|\delta_{\omega_0}\| \le 1$ and is annihilated by $C_0(S)$ because $(\delta_{\omega_0} \cdot a)(h) = \widetilde{a}(\pi(\omega_0)) h(\omega_0) = \widetilde{a}(\infty) h(\omega_0) = 0$. Hence $\varphi : X \to C(\Omega)^*$, $\varphi(c e_0) := c \delta_{\omega_0}$, is a contractive right $C_0(S)$-module morphism. By strict injectivity with constant $C$, there exists a right $C_0(S)$-module morphism $\psi : Y \to C(\Omega)^*$ with $\psi(e_0) = \delta_{\omega_0}$ and $\|\psi\| \le C$.
+
+Because $a_0(s_0) = 1$, (19) gives $e_1 \cdot a_0 = (1, 1) = e_1$, and therefore $\psi(e_1) = \psi(e_1) \cdot a_0 = \psi(e_1) \circ M_{\widetilde{a_0} \circ \pi}$. Let $\mathbf{1}_{\{\omega_0\}} \in \mathcal{B}_b(\Omega)$ be the indicator of the closed singleton $\{\omega_0\}$. By Lemma~3.1(v),
+\[
+\widetilde{\psi(e_1)}(\mathbf{1}_{\{\omega_0\}}) = \widetilde{(\psi(e_1) \circ M_{\widetilde{a_0} \circ \pi})}(\mathbf{1}_{\{\omega_0\}}) = \widetilde{\psi(e_1)}\bigl((\widetilde{a_0} \circ \pi) \mathbf{1}_{\{\omega_0\}}\bigr) = \widetilde{\psi(e_1)}(0) = 0,
+\]
+since $\widetilde{a_0}(\pi(\omega_0)) = \widetilde{a_0}(\infty) = 0$. On the other hand, $\widetilde{\psi(e_0)}(\mathbf{1}_{\{\omega_0\}}) = \widetilde{\delta_{\omega_0}}(\mathbf{1}_{\{\omega_0\}}) = 1$ by Lemma~3.1(vi). Evaluate at the vector $y_* := (-1, 1) = 2 e_0 - e_1 \in Y$, which satisfies $\|y_*\|_\infty = 1$: by Lemma~3.1(ii) and (iii),
+\[
+2 = \bigl|2 \cdot 1 - 0\bigr| = \bigl|\widetilde{\psi(y_*)}(\mathbf{1}_{\{\omega_0\}})\bigr| \le \|\psi(y_*)\| \le \|\psi\| \|y_*\|_\infty \le C.
+\]
+
+\end{proof}
+
+\section{Strict Flatness of General Pullback Modules \texorpdfstring{$C(\Omega)$}{C(Omega)} Without Metrizability}\label{sec:4}
+
+In this section we complete the proof of Theorem~1.2 and prove Proposition~1.5. When $S$ and $\Omega$ are compact metrizable (or second-countable locally compact), a selection argument for $C_0(\Omega)$ over $C_0(S)$ goes back to N. T. Nemesh \cite{ref06}. For $L_\infty(S, \mu) \cong C(\Omega_\mu)$, however, the Gelfand spectrum $\Omega_\mu$ is almost never metrizable (for instance $\Omega_\mu = \beta\mathbb{N}$ is non-metrizable of cardinality $2^{2^{\aleph_0}}$), and $S$ itself is non-metrizable in all nontrivial strictly flat examples by Theorem~1.8. Furthermore, $\pi : \Omega \to S_\infty$ may hit the point at infinity $\infty$, where $C_0(S)$ vanishes. We overcome both obstacles in three steps: (1) one-point unitization of bounded right $C_0(S)$-modules with factor $2 K + 1$; (2) Borel fiber stratification with continuous sections on compact metrizable quotients; and (3) finite-dimensional tensor reduction from an arbitrary compact Hausdorff $\Omega$ to a separable $C^*$-subalgebra quotient $\Omega_0$.
+
+\subsection{One-point dual extension for bounded right \texorpdfstring{$C_0(S)$}{C0(S)}-modules}
+
+Every continuous function $F \in C(S_\infty)$ splits canonically as
+\begin{equation}\label{eq:20}
+F = \widetilde{F_0} + F(\infty) \mathbf{1}, \qquad F_0 \in C_0(S),\quad F_0(s) := F(s) - F(\infty),
+\end{equation}
+with $\|F_0\|_\infty \le 2 \|F\|_\infty$ and $|F(\infty)| \le \|F\|_\infty$. Indeed, for any $\varepsilon > 0$, openness of $\{ q \in S_\infty : |F(q) - F(\infty)| < \varepsilon \}$ yields a compact set $L \subseteq S$ outside which $|F_0(s)| < \varepsilon$, so $F_0 \in C_0(S)$, and $|F(s) - F(\infty)| \le 2 \|F\|_\infty$.
+
+\begin{lemma}\label{lem:4.1}
+
+Regard $C(S_\infty)$ as a contractive left $C_0(S)$-module via $(a \cdot F)(p) := \widetilde{a}(p) F(p)$. Let $\xi : X \to Y$ be an isometric morphism of bounded right Banach $C_0(S)$-modules, where $\|y \cdot a\| \le K_Y \|y\| \|a\|_\infty$ ($K_Y \ge 0$), and let $\tau : X \to C(S_\infty)^*$ be a bounded right $C_0(S)$-module morphism.
+
+\textup{(i)} There exists a bounded right $C_0(S)$-module morphism $\tau' : Y \to C(S_\infty)^*$ satisfying $\tau' \circ \xi = \tau$ and $\|\tau'\| \le (2 K_Y + 1) \|\tau\|$.
+
+\textup{(ii)} If there exists a compact set $K_0 \subseteq S$ such that $\tau(x)(F) = 0$ whenever $x \in X$ and $F \in C(S_\infty)$ vanishes on $K_0$, then there exists a bounded right $C_0(S)$-module morphism $\tau' : Y \to C(S_\infty)^*$ satisfying $\tau' \circ \xi = \tau$ and $\|\tau'\| \le K_Y \|\tau\|$.
+
+\end{lemma}
+
+\begin{proof}
+Define $\ell \in X^*$ by $\ell(x) := \tau(x)(\mathbf{1})$, so $\|\ell\| \le \|\tau\|$. By the complex Hahn--Banach theorem along the isometry $\xi : X \to Y$, extend $\ell$ to $\ell' \in Y^*$ with $\ell' \circ \xi = \ell$ and $\|\ell'\| \le \|\tau\|$. Note that for every $x \in X$ and $a \in C_0(S)$,
+\begin{equation}\label{eq:21}
+\tau(x)(\widetilde{a}) = \tau(x)(\widetilde{a} \cdot \mathbf{1}) = (\tau(x) \cdot a)(\mathbf{1}) = \tau(x \cdot a)(\mathbf{1}) = \ell(x \cdot a).
+\end{equation}
+
+For (i), define $\tau' : Y \to C(S_\infty)^*$ by $\tau'(y)(F) := \ell'(y \cdot F_0) + F(\infty) \ell'(y)$. Then $|\tau'(y)(F)| \le \|\ell'\| (K_Y \|y\| \cdot 2 \|F\|_\infty + \|F\|_\infty \|y\|) \le (2 K_Y + 1) \|\tau\| \|y\| \|F\|_\infty$, so $\|\tau'\| \le (2 K_Y + 1) \|\tau\|$. For $a \in C_0(S)$ and $F \in C(S_\infty)$, $(\widetilde{a} F)(\infty) = 0$ and $(\widetilde{a} F)_0 = a F_0 + F(\infty) a$ in $C_0(S)$, so $\tau'(y)(\widetilde{a} F) = \ell'(y \cdot (a F_0) + F(\infty)(y \cdot a)) = \ell'((y \cdot a) \cdot F_0) + F(\infty) \ell'(y \cdot a) = \tau'(y \cdot a)(F)$; thus $\tau'$ is a right $C_0(S)$-module morphism. For $x \in X$, (20) and (21) give $\tau'(\xi(x))(F) = \ell'(\xi(x \cdot F_0)) + F(\infty) \ell'(\xi(x)) = \tau(x)(\widetilde{F_0}) + F(\infty) \tau(x)(\mathbf{1}) = \tau(x)(F)$, so $\tau' \circ \xi = \tau$.
+
+For (ii), since $S$ is locally compact Hausdorff and $K_0 \subseteq S$ is compact, apply Urysohn's lemma to obtain a compactly supported continuous function $\chi \in C_0(S)$ satisfying $0 \le \chi \le 1$ and $\chi(s) = 1$ for all $s \in K_0$. For each $F \in C(S_\infty)$, the product $\chi F|_S$ belongs to $C_0(S)$ (since $\chi \in C_0(S)$ and $F|_S$ is bounded continuous) with $\|\chi F|_S\|_\infty \le \|F\|_\infty$. Define $\tau'(y)(F) := \ell'(y \cdot (\chi F|_S))$. Then $|\tau'(y)(F)| \le \|\ell'\| K_Y \|y\| \|F\|_\infty \le K_Y \|\tau\| \|y\| \|F\|_\infty$, and for every $a \in C_0(S)$ we have $(y \cdot a) \cdot (\chi F|_S) = y \cdot (a \chi F|_S) = y \cdot (\chi (\widetilde{a} F)|_S)$, so $\tau'(y \cdot a)(F) = \tau'(y)(\widetilde{a} F)$. Finally, for every $x \in X$ and $F \in C(S_\infty)$, the difference $F - \widetilde{\chi F|_S} \in C(S_\infty)$ vanishes identically on $K_0$ (as $\chi = 1$ on $K_0$), so $\tau(x)(F) = \tau(x)(\widetilde{\chi F|_S}) = \ell(x \cdot (\chi F|_S)) = \tau'(\xi(x))(F)$ by (21).
+\end{proof}
+
+\subsection{Elementary Borel fiber stratification and measurable lifts in \texorpdfstring{$K \times \mathbb{C}^d$}{K x Cd}}
+
+\begin{lemma}\label{lem:4.2}
+
+Let $K$ be a compact Hausdorff space with its Borel $\sigma$-algebra, let $d \ge 0$ and $N \ge 1$ be integers, and let $\Omega_0 \subseteq K \times \mathbb{C}^d$ be a compact subset such that $|\{ z \in \mathbb{C}^d : (p, z) \in \Omega_0 \}| \le N$ for every $p \in K$. Write $\pi_0 : \Omega_0 \to K$ for the first-coordinate projection $\pi_0(p, z) := p$. Then there exist pairwise disjoint Borel sets $B_1, \dots, B_N \subseteq \Omega_0$ with $\Omega_0 = \bigcup_{j=1}^N B_j$ and, for each $j \in \{1, \dots, N\}$, a linear map $L_j : C(\Omega_0) \to \mathcal{B}_b(K)$ such that for all $H \in C(\Omega_0)$, $F \in C(K)$, and $p \in K$:
+
+\textup{(i)} $L_j(H)$ is Borel-measurable on $K$ and $|L_j(H)(p)| \le \|H\|_\infty$;
+
+\textup{(ii)} $L_j(H)(\pi_0(u)) = H(u)$ for every $u \in B_j$;
+
+\textup{(iii)} $L_j((F \circ \pi_0) H)(p) = F(p) L_j(H)(p)$.
+
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{Q}$ denote the countable family of closed rational boxes $Q(q) := \prod_{l=1}^d ([a_l, b_l] + i [c_l, e_l]) \subseteq \mathbb{C}^d$ indexed by $q = (a_l, b_l, c_l, e_l)_{l=1}^d \in (\mathbb{Q}^4)^d$. For each $r \in \{1, \dots, N\}$, let $\mathcal{T}_r$ be the countable set of $r$-tuples $t = (q_1, \dots, q_r) \in \mathcal{Q}^r$ whose boxes $Q(q_1), \dots, Q(q_r)$ are pairwise disjoint. For every $q \in \mathcal{Q}$, the set $\Omega_0 \cap (K \times Q(q))$ is closed in $\Omega_0$, hence compact, so its first-coordinate projection
+\begin{equation}\label{eq:22}
+P(q) := \pi_0\bigl(\Omega_0 \cap (K \times Q(q))\bigr) \subseteq K
+\end{equation}
+is compact and therefore closed and Borel in $K$. For each $t = (q_1, \dots, q_r) \in \mathcal{T}_r$, the intersection $C_r(t) := \bigcap_{j=1}^r P(q_j)$ is closed (hence Borel) in $K$, and the countable union $G_r := \bigcup_{t \in \mathcal{T}_r} C_r(t)$ is an $F_\sigma$ (hence Borel) subset of $K$. By density of $\mathbb{Q}$ in $\mathbb{R}$, any $r$ distinct points of $\mathbb{C}^d$ can be separated by pairwise disjoint closed rational boxes in $\mathcal{Q}$; consequently, $p \in G_r$ if and only if $|\{ z \in \mathbb{C}^d : (p, z) \in \Omega_0 \}| \ge r$.
+
+For each $r \in \{1, \dots, N\}$, define the exact-cardinality stratum $S_r := G_r \setminus G_{r+1}$ (with $G_{N+1} := \emptyset$), which is Borel in $K$ and consists of all $p \in K$ with $|\pi_0^{-1}(\{p\})| = r$. Enumerate $\mathcal{T}_r = \{ t_{r, 0}, t_{r, 1}, \dots \}$ and partition $S_r$ into the countably many pairwise disjoint Borel cells
+\begin{equation}\label{eq:23}
+D_{r, m} := (S_r \cap C_r(t_{r, m})) \setminus \bigcup_{l < m} C_r(t_{r, l}) \qquad (m \in \mathbb{N}).
+\end{equation}
+
+Write $t_{r, m} = (q_{r, m, 1}, \dots, q_{r, m, r})$. For every $p \in D_{r, m}$, the fiber $\pi_0^{-1}(\{p\})$ has exact size $r$ and intersects each of the $r$ pairwise disjoint boxes $Q(q_{r, m, 1}), \dots, Q(q_{r, m, r})$, so it intersects each $Q(q_{r, m, j})$ ($1 \le j \le r$) in a single point $(p, z_{r, m, j}(p)) \in \Omega_0$. Moreover, $p \mapsto (p, z_{r, m, j}(p))$ is continuous on $D_{r, m}$: the compact slice $\Omega_{r, m, j} := \Omega_0 \cap (C_r(t_{r, m}) \times Q(q_{r, m, j}))$ restricts over $D_{r, m}$ to a single-valued graph whose projection to $K$ is closed (for any closed $E \subseteq \Omega_{r, m, j}$, $\pi_0(E)$ is compact and hence closed in $K$, and $(p \mapsto (p, z_{r, m, j}(p)))^{-1}(E) = D_{r, m} \cap \pi_0(E)$ is relatively closed in $D_{r, m}$). In particular, $p \mapsto (p, z_{r, m, j}(p))$ is Borel-measurable from $D_{r, m}$ to $\Omega_0$.
+
+Now define, for each $j \in \{1, \dots, N\}$,
+\begin{equation}\label{eq:24}
+B_j := \bigcup_{r = j}^N \bigcup_{m = 0}^\infty \bigl(\pi_0^{-1}(D_{r, m}) \cap (K \times Q(q_{r, m, j}))\bigr) \subseteq \Omega_0,
+\end{equation}
+and, for each $H \in C(\Omega_0)$ and $p \in K$,
+\begin{equation}\label{eq:25}
+L_j(H)(p) := \begin{cases} H(p, z_{r, m, j}(p)) & \text{if } p \in D_{r, m} \text{ with } j \le r \le N \text{ and } m \in \mathbb{N}, \\ 0 & \text{otherwise.} \end{cases}
+\end{equation}
+
+Because the cells $\{ D_{r, m} : 1 \le r \le N,\; m \in \mathbb{N} \}$ are pairwise disjoint Borel sets covering $\pi_0(\Omega_0)$ and the boxes $Q(q_{r, m, 1}), \dots, Q(q_{r, m, r})$ are pairwise disjoint and contain every point of $\pi_0^{-1}(\{p\})$ for $p \in D_{r, m}$, the sets $B_1, \dots, B_N$ are pairwise disjoint Borel sets covering $\Omega_0$. On each Borel cell $D_{r, m}$ ($r \ge j$), $L_j(H)$ is the composition of $H \in C(\Omega_0)$ with the continuous map $p \mapsto (p, z_{r, m, j}(p))$, so $L_j(H)$ is Borel-measurable on $K$ with $|L_j(H)(p)| \le \|H\|_\infty$. If $u = (p, z) \in B_j$, then $p \in D_{r, m}$ for unique $r \ge j$ and $m \in \mathbb{N}$ with $z \in Q(q_{r, m, j})$, hence $z = z_{r, m, j}(p)$ and $L_j(H)(p) = H(u)$. Linearity in $H$ and the $C(K)$-linearity identity (iii) are immediate from (25).
+\end{proof}
+
+\subsection{Finite-coordinate tensor reduction and proof of Theorem~1.2}
+
+\begin{lemma}[Uniform lower bound on module projective tensors]\label{lem:4.3}
+
+Let $S$ be a locally compact Hausdorff space, let $\Omega$ be a compact Hausdorff space, and let $\pi : \Omega \to S_\infty$ be continuous with $|\pi^{-1}(\{p\})| \le N$ for all $p \in S_\infty$ ($N \in \mathbb{N}$). Let $\xi : X \to Y$ be an isometric morphism of bounded right Banach $C_0(S)$-modules, where $Y$ has module constant $K_Y \ge 0$, and put $M := (2 K_Y + 1) N$ if $\infty \in \pi(\Omega)$ and $M := K_Y N$ if $\infty \notin \pi(\Omega)$. Then for every $t \in X \otimes_{\mathbb{C}} C(\Omega)$,
+\begin{equation}\label{eq:26}
+\|t\|_{\pi, C_0(S)} \le M \|(\xi \otimes \mathrm{id}_{C(\Omega)})(t)\|_{\pi, C_0(S)}.
+\end{equation}
+
+\end{lemma}
+
+\begin{proof}
+If $N = 0$, then $\Omega = \emptyset$, $C(\Omega) = \{0\}$, $t = 0$, and (26) is trivial. Assume $N \ge 1$, fix $t = \sum_{i=1}^{m_1} x_i \otimes h_i \in X \otimes_{\mathbb{C}} C(\Omega)$, and fix any balancing element $b = \sum_{l=1}^{m_2} (y'_l \cdot a_l \otimes w'_l - y'_l \otimes a_l \cdot w'_l) \in \mathcal{N}_{C0(S)}(Y, C(\Omega))$ and any tensor representation
+\begin{equation}\label{eq:27}
+(\xi \otimes \mathrm{id}_{C(\Omega)})(t) - b = \sum_{s=1}^{m_3} y_s \otimes w_s \quad \text{in } Y \otimes_{\mathbb{C}} C(\Omega).
+\end{equation}
+
+It suffices to show that $\|t\|_{\pi, C_0(S)} \le M \sum_{s=1}^{m_3} \|y_s\| \|w_s\|$.
+
+Assemble all finitely many functions $h_1, \dots, h_{m_1}, w'_1, \dots, w'_{m_2}, w_1, \dots, w_{m_3} \in C(\Omega)$ into a single continuous map $\Phi = (f_1, \dots, f_d) : \Omega \to \mathbb{C}^d$ (with $d := m_1 + m_2 + m_3$), and define the continuous map $q : \Omega \to S_\infty \times \mathbb{C}^d$ by $q(\omega) := (\pi(\omega), \Phi(\omega))$. Its image $\Omega_0 := q(\Omega) \subseteq S_\infty \times \mathbb{C}^d$ is compact, with first-coordinate projection $\pi_0 : \Omega_0 \to S_\infty$ satisfying $\pi_0 \circ q = \pi$. For every $p \in S_\infty$, if $(p, z_1), \dots, (p, z_r) \in \Omega_0$ are distinct, choosing preimages $\omega_k \in \Omega$ with $q(\omega_k) = (p, z_k)$ gives $r$ distinct elements of $\pi^{-1}(\{p\})$, so $|\{ z \in \mathbb{C}^d : (p, z) \in \Omega_0 \}| \le N$. Each coordinate function $f_k$ factors as $f_k = H_k \circ q$, where $H_k(p, z) := z_k$ satisfies $\|H_k\|_{C(\Omega_0)} = \|f_k\|_{C(\Omega)}$ (as $q : \Omega \to \Omega_0$ is surjective). Moreover, pullback $q^* : C(\Omega_0) \to C(\Omega)$, $q^*(H) := H \circ q$, is a linear isometry and a left $C_0(S)$-module morphism. Writing $t_0 := \sum_{i=1}^{m_1} x_i \otimes H_i \in X \otimes_{\mathbb{C}} C(\Omega_0)$ and $b_0 := \sum_{l=1}^{m_2} (y'_l \cdot a_l \otimes H_{m_1 + l} - y'_l \otimes a_l \cdot H_{m_1 + l}) \in \mathcal{N}_{C0(S)}(Y, C(\Omega_0))$, we have $(\mathrm{id}_X \otimes q^*)(t_0) = t$, so $\|t\|_{\pi, C_0(S)} \le \|t_0\|_{\pi, C_0(S)}$. In fact, let $\varphi \in \mathrm{Hom}_{C_0(S)^{\mathrm{op}}}(X, C(\Omega_0)^*)$ satisfy $\|\varphi\| \le 1$; we show $|\langle \varphi, t_0 \rangle| \le M \sum_{s=1}^{m_3} \|y_s\| \|w_s\|$ directly. (Note that $(\mathrm{id}_Y \otimes q^*)\bigl((\xi \otimes \mathrm{id}_{C(\Omega_0)})(t_0) - b_0 - \sum_{s=1}^{m_3} y_s \otimes H_{m_1 + m_2 + s}\bigr) = 0$ by (27), and since $q^* : C(\Omega_0) \to C(\Omega)$ is injective, $\mathrm{id}_Y \otimes q^*$ is injective on $Y \otimes_{\mathbb{C}} C(\Omega_0)$, giving the exact identity $(\xi \otimes \mathrm{id}_{C(\Omega_0)})(t_0) - b_0 = \sum_{s=1}^{m_3} y_s \otimes H_{m_1 + m_2 + s}$.)
+
+Apply Lemma~4.2 to $\Omega_0 \subseteq S_\infty \times \mathbb{C}^d$ (with $K = S_\infty$) to obtain the Borel partition $\Omega_0 = \bigsqcup_{j=1}^N B_j$ and the linear Borel lifts $L_j : C(\Omega_0) \to \mathcal{B}_b(S_\infty)$. For each $j \in \{1, \dots, N\}$, define the restricted pushforward morphism $\tau_j : X \to C(S_\infty)^*$ by
+\begin{equation}\label{eq:28}
+\tau_j(x)(F) := \widetilde{\varphi(x)}\bigl(\mathbf{1}_{B_j} \cdot (F \circ \pi_0)\bigr) \qquad (x \in X,\; F \in C(S_\infty)),
+\end{equation}
+where $\widetilde{\varphi(x)}$ denotes the Riesz--Markov--Kakutani extension on $\Omega_0$ given by Lemma~3.1. By parts (ii)--(iii) of Lemma~3.1, $\|\tau_j\| \le \|\varphi\| \le 1$, and by Lemma~3.1(v), for every $a \in C_0(S)$,
+\[
+\tau_j(x \cdot a)(F) = \widetilde{(\varphi(x) \cdot a)}\bigl(\mathbf{1}_{B_j} (F \circ \pi_0)\bigr) = \widetilde{\varphi(x)}\bigl(\mathbf{1}_{B_j} ((\widetilde{a} F) \circ \pi_0)\bigr) = \tau_j(x)(\widetilde{a} F),
+\]
+so $\tau_j$ is a right $C_0(S)$-module morphism. Write $C_1 := 2 K_Y + 1$ if $\infty \in \pi(\Omega)$ and $C_1 := K_Y$ if $\infty \notin \pi(\Omega)$, so $M = C_1 N$. Applying Lemma~4.1(i) when $\infty \in \pi(\Omega)$, and Lemma~4.1(ii) with the compact set $K_0 := \pi(\Omega) \subseteq S$ when $\infty \notin \pi(\Omega)$ (if $F \in C(S_\infty)$ vanishes on $K_0$, then $\mathbf{1}_{B_j} (F \circ \pi_0) \equiv 0$ since $\pi_0(\Omega_0) = \pi(\Omega) = K_0$, so $\tau_j(x)(F) = 0$), we obtain for each $j \in \{1, \dots, N\}$ a right $C_0(S)$-module morphism $\tau'_j : Y \to C(S_\infty)^*$ with $\tau'_j \circ \xi = \tau_j$ and $\|\tau'_j\| \le C_1$.
+
+Now assemble $\psi : Y \to C(\Omega_0)^*$ using the Riesz--Markov--Kakutani extension on $S_\infty$ and the Borel lifts $L_j$:
+\begin{equation}\label{eq:29}
+\psi(y)(H) := \sum_{j=1}^N \widetilde{\tau'_j(y)}\bigl(L_j(H)\bigr) \qquad (y \in Y,\; H \in C(\Omega_0)).
+\end{equation}
+
+By Lemma~3.1(ii)--(iii) and Lemma~4.2(i), $\psi$ is bounded linear with
+\begin{equation}\label{eq:30}
+|\psi(y)(H)| \le \sum_{j=1}^N \|\tau'_j(y)\| \|H\|_\infty \le N C_1 \|y\| \|H\|_\infty = M \|y\| \|H\|_\infty,
+\end{equation}
+so $\|\psi\| \le M$. For $a \in C_0(S)$, Lemma~3.1(v) and Lemma~4.2(iii) yield
+\begin{align*}
+\psi(y \cdot a)(H) &= \sum_{j=1}^N \widetilde{(\tau'_j(y) \cdot a)}(L_j(H)) = \sum_{j=1}^N \widetilde{\tau'_j(y)}\bigl(\widetilde{a} L_j(H)\bigr) \\
+&= \sum_{j=1}^N \widetilde{\tau'_j(y)}\bigl(L_j((\widetilde{a} \circ \pi_0) H)\bigr) = (\psi(y) \cdot a)(H),
+\end{align*}
+so $\psi \in \mathrm{Hom}_{C_0(S)^{\mathrm{op}}}(Y, C(\Omega_0)^*)$. Finally, for every $x \in X$, the bounded Borel extension $\widetilde{\tau_j(x)}$ of (28) satisfies $\widetilde{\tau_j(x)}(G) = \widetilde{\varphi(x)}(\mathbf{1}_{B_j} (G \circ \pi_0))$ for all $G \in \mathcal{B}_b(S_\infty)$ (as verified directly from pushforward of the four representing regular Borel measures in (12), since restricted pushforward preserves regularity on compact Hausdorff spaces). Applying this to $G = L_j(H)$ and using $\mathbf{1}_{B_j} (L_j(H) \circ \pi_0) = \mathbf{1}_{B_j} H$ (by Lemma~4.2(ii)) and $\sum_{j=1}^N \mathbf{1}_{B_j} = \mathbf{1}_{\Omega_0}$, we obtain
+\begin{equation}\label{eq:31}
+\psi(\xi(x))(H) = \sum_{j=1}^N \widetilde{\tau_j(x)}(L_j(H)) = \sum_{j=1}^N \widetilde{\varphi(x)}(\mathbf{1}_{B_j} H) = \widetilde{\varphi(x)}(H) = \varphi(x)(H).
+\end{equation}
+
+Thus $\psi \circ \xi = \varphi$. Since $\langle \psi, b_0 \rangle = 0$ (as $\psi$ is a right $C_0(S)$-module morphism), (30) and (31) yield
+\[
+|\langle \varphi, t_0 \rangle| = |\langle \psi, (\xi \otimes \mathrm{id}_{C(\Omega_0)})(t_0) - b_0 \rangle| = \left| \sum_{s=1}^{m_3} \psi(y_s)(H_{m_1 + m_2 + s}) \right| \le M \sum_{s=1}^{m_3} \|y_s\| \|w_s\|.
+\]
+
+Taking the supremum over $\|\varphi\| \le 1$ (Lemma~2.1) gives $\|t\|_{\pi, C_0(S)} \le \|t_0\|_{\pi, C_0(S)} \le M \sum_{s=1}^{m_3} \|y_s\| \|w_s\|$, and taking the infimum over $b$ and all representations (27) proves (26).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~1.2]
+The equivalence $(1) \Leftrightarrow (3)$ holds by Theorem~1.1(b), and $(2) \Rightarrow (1)$ is immediate because every contractive right Banach $C_0(S)$-module is a bounded right Banach $C_0(S)$-module with $K = 1$. If $(3)$ holds, then by Lemma~2.2 there exists $C \ge 0$ such that $C(\Omega)^*$ is strictly injective with constant $C$. By Lemma~3.2 and Theorem~1.1(d), every finite $n \le |\pi^{-1}(\{p\})|$ satisfies $\sqrt{n / 2} \le \gamma_{\mathbb{C}}(n) \le C$, so $n \le \lfloor 2 C^2 \rfloor$; hence $|\pi^{-1}(\{p\})| \le N := \lfloor 2 C^2 \rfloor$ for all $p \in S_\infty$, proving $(3) \Rightarrow (4)$, while taking the infimum over $C$ gives assertion (i). Conversely, if $(4)$ holds with bound $N \in \mathbb{N}$, Lemma~4.3 yields (2) directly (setting $c = (\max(M, 1))^{-1} > 0$), and taking $K_Y = 1$ in Lemma~4.3 together with Lemma~2.3 shows that $C(\Omega)^*$ is strictly injective with constant $3N$ in general and with constant $N$ when $\infty \notin \pi(\Omega)$, giving assertion (ii). Finally, assertion (iii) follows by taking the infimum over $C$ in Lemma~3.3.
+\end{proof}
+
+\subsection{Proof of Proposition~1.5}
+
+\begin{proof}[Proof of Proposition~1.5]
+Let $S := \{ 0 \} \cup \{ 1 / m : m \ge 1 \} \subseteq \mathbb{R}$ and let
+\[
+\Omega := \{ (0, 0) \} \cup \left\{ \left(\frac{1}{m},\; \frac{k}{m^2}\right) : m \ge 1,\; 1 \le k \le m \right\} \subseteq \mathbb{R}^2,
+\]
+equipped with their subspace Euclidean topologies. Both $S$ and $\Omega$ are closed and bounded subsets of $\mathbb{R}$ and $\mathbb{R}^2$ (for $\Omega$, every point with $m \ge 1$ lies in the ball of radius $\sqrt{2}$ and any sequence with $m_r \to \infty$ satisfies $0 < k_r / m_r^2 \le 1 / m_r \to 0$, so converges to $(0, 0) \in \Omega$), hence compact metrizable. Define $\pi : \Omega \to S_\infty$ by $\pi(x, y) := x \in S \subseteq S_\infty$, which is continuous. Its fibers are: $\pi^{-1}(\{\infty\}) = \emptyset$, $\pi^{-1}(\{0\}) = \{(0, 0)\}$ of size $1$, and $\pi^{-1}(\{1 / m\}) = \{ (1 / m, k / m^2) : 1 \le k \le m \}$ of finite size $m$ for every $m \ge 1$. Thus every fiber of $\pi$ is finite, yet $\sup_{p \in S_\infty} |\pi^{-1}(\{p\})| = \infty$, so $C(\Omega)$ is not strictly flat over $C_0(S)$ by Theorem~1.2.
+\end{proof}
+
+\section{Gelfand Fibers, Automatic Uniform Boundedness, and Metric Flatness for \texorpdfstring{$L_\infty(S, \mu)$}{L-infty(S, mu)}}\label{sec:5}
+
+\subsection{Gelfand representation of \texorpdfstring{$L_\infty(S, \mu)$}{L-infty(S, mu)} and identification of fiber cardinalities}
+
+Assume $\mu \neq 0$. Equipped with almost-everywhere pointwise multiplication, complex conjugation $g^*(s) := \overline{g(s)}$, constant unit $\mathbf{1}$, and the essential supremum norm $\|\cdot\|_\infty$, the space $A_\mu := L_\infty(S, \mu)$ is a commutative unital complex $C^*$-algebra (the $C^*$-identity $\|g^* g\|_\infty = \|g\|_\infty^2$ holds since $|g(s)|^2 \le \|g^* g\|_\infty$ almost everywhere and, whenever $0 < r < \|g\|_\infty$, the set $\{ |g| > r \}$ has positive $\mu$-measure with $|g^*(s) g(s)| > r^2$ thereon). By commutative Gelfand--Naimark duality, the Gelfand transform $\mathcal{G} : A_\mu \to C(\Omega_\mu)$, $\mathcal{G}(g)(\omega) := \omega(g)$, is a unital isometric star-isomorphism onto $C(\Omega_\mu)$, where the character space $\Omega_\mu$ carries the compact Hausdorff weak$^*$ topology.
+
+Restriction to $S$ defines a unital star-homomorphism $\rho_\mu : C(S_\infty) \to A_\mu$, sending $F \in C(S_\infty)$ to the $\mu$-equivalence class of $F|_S$. For each $\omega \in \Omega_\mu$, the composition $\omega \circ \rho_\mu$ is a character of $C(S_\infty)$, hence equals point evaluation at a unique point $\pi_\mu(\omega) \in S_\infty$; that is,
+\begin{equation}\label{eq:32}
+\omega(\rho_\mu(F)) = F(\pi_\mu(\omega)) \qquad (\omega \in \Omega_\mu,\; F \in C(S_\infty)).
+\end{equation}
+
+The resulting map $\pi_\mu : \Omega_\mu \to S_\infty$ is continuous (since the functions $F \circ \pi_\mu = \mathcal{G}(\rho_\mu(F))$ are continuous on $\Omega_\mu$ for all $F \in C(S_\infty)$ and separate points of the compact Hausdorff space $S_\infty$). For all $f \in C_0(S)$ and $g \in L_\infty(S, \mu)$, we have $f \cdot g = \rho_\mu(\widetilde{f}) g$ in $A_\mu$, so
+\begin{equation}\label{eq:33}
+\mathcal{G}(f \cdot g)(\omega) = \omega(\rho_\mu(\widetilde{f}))\, \omega(g) = \widetilde{f}(\pi_\mu(\omega))\, \mathcal{G}(g)(\omega).
+\end{equation}
+
+Thus $\mathcal{G} : L_\infty(S, \mu) \to C(\Omega_\mu)$ is a surjective linear isometry intertwining the left $C_0(S)$-module action on $L_\infty(S, \mu)$ with the pullback action along $\pi_\mu$ on $C(\Omega_\mu)$. In particular, all module-homological properties (strict flatness, strict flatness on bounded modules, metric flatness, dual strict/metric injectivity, and $\mathrm{inj}_{C_0(S)^{\mathrm{op}}}$) coincide for $L_\infty(S, \mu)$ and $(C(\Omega_\mu), \pi_\mu)$. Moreover, by (20), (32), and (33), a character $\omega \in \Omega_\mu$ satisfies $\pi_\mu(\omega) = p$ if and only if $\omega \in \mathcal{F}_\mu(p)$ in (7), so $\pi_\mu^{-1}(\{p\}) = \mathcal{F}_\mu(p)$ for every $p \in S_\infty$.
+
+It is convenient to unify Definition~1.2(i) and (ii) on $S_\infty$: for any $p \in S_\infty$ and $n \in \mathbb{N}$, define the unified multiplicity condition $\mathcal{M}_\mu(p, n)$ to mean that there exist pairwise disjoint Borel sets $E_1, \dots, E_n \subseteq S$ such that $\mu(E_j \cap (W \cap S)) > 0$ for every $j \in \{1, \dots, n\}$ and every open neighborhood $W$ of $p$ in $S_\infty$. For $p = s \in S$ this agrees with Definition~1.2(i) (as $U$ is open in $S$ whenever $U = W \cap S$ with $W$ open in $S_\infty$, and conversely every open $U \subseteq S$ is open in $S_\infty$); for $p = \infty$ this agrees with Definition~1.2(ii) because open neighborhoods of $\infty$ in $S_\infty$ are precisely $\{\infty\} \cup (S \setminus L)$ with $L \subseteq S$ compact (as $S$ is Hausdorff), for which $E_j \cap (W \cap S) = E_j \setminus L$. Thus we may write $m_\mu(p) \in \mathbb{N} \cup \{\infty\}$ uniformly for all $p \in S_\infty$. Note that $\mathcal{M}_\mu(p, n)$ is downward monotone in $n$, so $m_\mu(p) \ge n$ if and only if $\mathcal{M}_\mu(p, n)$ holds.
+
+\begin{proof}[Proof of Theorem~1.3(a)]
+If $\mu = 0$, then $L_\infty(S, \mu) = \{0\}$, so $\Omega_\mu = \emptyset$, $\mathcal{F}_\mu(p) = \emptyset$, $m_\mu(p) = 0$ for all $p \in S_\infty$, and $\mathrm{supp}(\mu) = \emptyset$ is compact; all four assertions hold trivially. Assume henceforth that $\mu \neq 0$, and fix $p \in S_\infty$. We show that $\mathcal{M}_\mu(p, n) \Leftrightarrow |\pi_\mu^{-1}(\{p\})| \ge n$ for every $n \in \mathbb{N}$.
+
+($\Rightarrow$) Suppose $E_1, \dots, E_n \subseteq S$ are pairwise disjoint Borel sets with $\mu(E_j \cap (W \cap S)) > 0$ for every $1 \le j \le n$ and every open neighborhood $W$ of $p$ in $S_\infty$. For each $j \in \{1, \dots, n\}$, consider the vanishing-germ set
+\begin{equation}\label{eq:34}
+\begin{split}
+Z_j := \bigl\{ g \in A_\mu :{} &\text{there exists an open } W \subseteq S_\infty \text{ with } p \in W \\
+&\text{and } g(s) = 0 \text{ for } \mu\text{-a.e. } s \in E_j \cap (W \cap S) \bigr\}.
+\end{split}
+\end{equation}
+
+The set $Z_j$ is an ideal of $A_\mu$ (closed under addition by intersecting two open neighborhoods $W_1 \cap W_2$ of $p$, and under multiplication by arbitrary $h \in A_\mu$), and $Z_j$ is proper because $\mathbf{1} \in Z_j$ would give an open neighborhood $W$ of $p$ with $\mu(E_j \cap (W \cap S)) = 0$, a contradiction. By Krull's theorem (Zorn's lemma), choose a maximal ideal $M_j$ of $A_\mu$ with $Z_j \subseteq M_j$, and let $\omega_j \in \Omega_\mu$ be the corresponding character with $\ker \omega_j = M_j$ (by the Gelfand--Mazur theorem).
+
+For each $j$, the complementary indicator $\mathbf{1}_{S \setminus E_j}$ lies in $Z_j$ (taking $W = S_\infty$), so $0 = \omega_j(\mathbf{1}_{S \setminus E_j}) = 1 - \omega_j(\mathbf{1}_{E_j})$ and hence $\omega_j(\mathbf{1}_{E_j}) = 1$. If $i \neq j$, then $E_i \cap E_j = \emptyset$, so $\mathbf{1}_{E_i} \mathbf{1}_{E_j} = 0$ and $\omega_j(\mathbf{1}_{E_i}) \omega_j(\mathbf{1}_{E_j}) = 0$, forcing $\omega_j(\mathbf{1}_{E_i}) = 0 \neq 1 = \omega_i(\mathbf{1}_{E_i})$; thus $\omega_1, \dots, \omega_n$ are pairwise distinct. To verify $\pi_\mu(\omega_j) = p$, suppose to the contrary that $q := \pi_\mu(\omega_j) \neq p$. Separate $p$ and $q$ in the compact Hausdorff space $S_\infty$ by disjoint open sets $V_1 \ni p$ and $V_2 \ni q$, and by Urysohn's lemma select $F \in C(S_\infty)$ with $F = 0$ on $S_\infty \setminus V_2$ (hence on $V_1$) and $F(q) = 1$. Then $\rho_\mu(F) \in Z_j$ (using $W = V_1$), so $0 = \omega_j(\rho_\mu(F)) = F(q) = 1$ by (32), a contradiction. Therefore $\omega_1, \dots, \omega_n$ are $n$ distinct elements of $\pi_\mu^{-1}(\{p\})$.
+
+($\Leftarrow$) Conversely, let $\omega_1, \dots, \omega_n \in \pi_\mu^{-1}(\{p\})$ be $n$ distinct characters ($n \ge 1$). For each ordered pair $(i, j)$ with $i \neq j$, choose $b_{ij} \in A_\mu$ with $\omega_i(b_{ij}) \neq \omega_j(b_{ij})$ and normalize $a_{ij} := (\omega_i(b_{ij}) - \omega_j(b_{ij}))^{-1}(b_{ij} - \omega_j(b_{ij}) \mathbf{1}) \in A_\mu$, so that $\omega_i(a_{ij}) = 1$ and $\omega_j(a_{ij}) = 0$. Fix a Borel representative $f_{ij} : S \to \mathbb{C}$ of $a_{ij}$, and set
+\[
+A_{ij} := \bigl\{ s \in S : |f_{ij}(s) - 1| < \tfrac{1}{2} \bigr\}.
+\]
+
+Each $A_{ij}$ is Borel. On $S \setminus A_{ij}$ we have $|f_{ij}(s) - 1| \ge 1 / 2$, so $u_{ij} := (f_{ij} - 1)^{-1} \mathbf{1}_{S \setminus A_{ij}}$ is essentially bounded (by $2$) and satisfies $u_{ij} \cdot \mathbf{1}_{S \setminus A_{ij}} (a_{ij} - \mathbf{1}) = \mathbf{1}_{S \setminus A_{ij}}$ in $A_\mu$. Applying $\omega_i$ and using $\omega_i(a_{ij} - \mathbf{1}) = 0$ yields $\omega_i(\mathbf{1}_{S \setminus A_{ij}}) = 0$, hence $\omega_i(\mathbf{1}_{A_{ij}}) = 1$. On $A_{ij}$, by the reverse triangle inequality $|f_{ij}(s)| \ge 1 - |f_{ij}(s) - 1| > 1 / 2$, so $v_{ij} := f_{ij}^{-1} \mathbf{1}_{A_{ij}}$ is essentially bounded (by $2$) and satisfies $v_{ij} \cdot \mathbf{1}_{A_{ij}} a_{ij} = \mathbf{1}_{A_{ij}}$ in $A_\mu$; applying $\omega_j$ and using $\omega_j(a_{ij}) = 0$ yields $\omega_j(\mathbf{1}_{A_{ij}}) = 0$, hence $\omega_j(\mathbf{1}_{S \setminus A_{ij}}) = 1$.
+
+Now define, for each $i \in \{1, \dots, n\}$,
+\begin{equation}\label{eq:35}
+P_{ij} := \begin{cases} A_{ij} & \text{if } i < j, \\ S \setminus A_{ji} & \text{if } j < i, \\ S & \text{if } i = j, \end{cases} \qquad E_i := \bigcap_{j=1}^n P_{ij}.
+\end{equation}
+
+Each $E_i$ is Borel. If $i < k$, then $E_i \subseteq P_{ik} = A_{ik}$ while $E_k \subseteq P_{ki} = S \setminus A_{ik}$, so $E_1, \dots, E_n$ are pairwise disjoint. By construction $\omega_i(\mathbf{1}_{P_{ij}}) = 1$ for all $j$, so by multiplicativity $\omega_i(\mathbf{1}_{E_i}) = \prod_{j=1}^n \omega_i(\mathbf{1}_{P_{ij}}) = 1$. Finally, let $W \subseteq S_\infty$ be any open neighborhood of $p$. If $\mu(E_i \cap (W \cap S)) = 0$, choose by Urysohn's lemma on $S_\infty$ a function $F \in C(S_\infty)$ with $F = 0$ on $S_\infty \setminus W$ and $F(p) = 1$; then $\mathbf{1}_{E_i} \rho_\mu(F) = 0$ $\mu$-almost everywhere, yet $\omega_i(\mathbf{1}_{E_i} \rho_\mu(F)) = \omega_i(\mathbf{1}_{E_i}) F(\pi_\mu(\omega_i)) = 1 \cdot F(p) = 1$, a contradiction. Thus $\mu(E_i \cap (W \cap S)) > 0$, establishing $\mathcal{M}_\mu(p, n)$ and therefore $m_\mu(p) = |\pi_\mu^{-1}(\{p\})| = |\mathcal{F}_\mu(p)|$.
+
+For the two vanishing characterizations: $m_\mu(s) = 0 \iff \neg \mathcal{M}_\mu(s, 1)$, which says there exists an open neighborhood $U$ of $s$ with $\mu(U) = 0$ (since for $n = 1$ the maximal choice is $E_1 = S$), i.e., $s \notin \mathrm{supp}(\mu)$. Likewise, $m_\mu(\infty) = 0 \iff \neg \mathcal{M}_\mu(\infty, 1)$, which says there exists a compact set $L \subseteq S$ with $\mu(S \setminus L) = 0$. If such a compact $L$ exists, then $\mathrm{supp}(\mu) \subseteq L$ (as $S \setminus L$ is an open set of measure $0$), so $\mathrm{supp}(\mu)$ is a closed subset of $L$ and hence compact; conversely, if $L := \mathrm{supp}(\mu)$ is compact, then $\mu(S \setminus L) = 0$ by regularity.
+\end{proof}
+
+\subsection{Automatic uniform boundedness of essential multiplicity}
+
+\begin{proof}[Proof of Theorem~1.3(b)]
+The implication $(2) \Rightarrow (1)$ is immediate. For $(1) \Rightarrow (3)$, suppose $(D_k)_{k=0}^\infty$ is a pairwise disjoint sequence of Borel subsets of $S$ witnessing the negation of $(3)$: either there is $s \in S$ with $\mu(D_k \cap U) > 0$ for all $k$ and all open $U \ni s$ (giving $m_\mu(s) \ge n$ for every $n \in \mathbb{N}$ via $D_0, \dots, D_{n-1}$, so $m_\mu(s) = \infty$), or $\mu(D_k \setminus L) > 0$ for all $k$ and all compact $L \subseteq S$ (giving $m_\mu(\infty) \ge n$ for every $n \in \mathbb{N}$, so $m_\mu(\infty) = \infty$), contradicting $(1)$ in both cases. We establish $(3) \Rightarrow (1)$ by recursive measure splitting and $(1) \Rightarrow (2)$ by compactness and diagonalization on $S_\infty$.
+
+\emph{Proof of $(3) \Rightarrow (1)$.} We prove the contrapositive: assume $m_\mu(p) = \infty$ for some $p \in S_\infty$. We construct inductively a sequence of Borel sets $(D_k)_{k=0}^\infty$ and shrinking Borel remainders $(R_k)_{k=0}^\infty$ (with $R_0 = S$) such that at every step $k \ge 0$: (i) $D_k \subseteq R_k$, (ii) $R_{k+1} = R_k \setminus D_k$, (iii) $\mu(D_k \cap (W \cap S)) > 0$ for every open $W \ni p$, and (iv) the restricted measure $\mu|_{R_{k+1}}$ still satisfies $m_{\mu|_{R_{k+1}}}(p) = \infty$. Indeed, given $R_k$ with $m_{\mu|_{R_k}}(p) = \infty$, we claim there exists a Borel set $D \subseteq R_k$ with $\mu(D \cap (W \cap S)) > 0$ for all open $W \ni p$ and $m_{\mu|_{R_k \setminus D}}(p) = \infty$. If not, then for every Borel $D \subseteq R_k$ accumulating at $p$ we have $m_{\mu|_{R_k \setminus D}}(p) < \infty$. Since $m_{\mu|_{R_k}}(p) \ge 2$, choose disjoint Borel sets $A, B \subseteq R_k$ both accumulating at $p$. Because $A \subseteq R_k \setminus B$ and $B \subseteq R_k \setminus A$, the assumption gives finite numbers $m_1 := m_{\mu|_{R_k \setminus B}}(p) < \infty$ and $m_2 := m_{\mu|_{R_k \setminus A}}(p) < \infty$. Yet $R_k = (R_k \setminus B) \cup (R_k \setminus A)$, so if $E_1, \dots, E_n \subseteq R_k$ are pairwise disjoint Borel sets accumulating at $p$ with $n := m_1 + m_2 + 1$, each $E_j$ must accumulate at $p$ inside either $R_k \setminus B$ or $R_k \setminus A$ (if $\mu((E_j \setminus B) \cap (W_1 \cap S)) = 0$ and $\mu((E_j \setminus A) \cap (W_2 \cap S)) = 0$ for open $W_1, W_2 \ni p$, then $\mu(E_j \cap (W_1 \cap W_2 \cap S)) = 0$, a contradiction). By the pigeonhole principle, either at least $m_1 + 1$ of the sets $E_j \setminus B$ accumulate at $p$ in $R_k \setminus B$ or at least $m_2 + 1$ of the sets $E_j \setminus A$ accumulate at $p$ in $R_k \setminus A$, contradicting the definitions of $m_1$ and $m_2$. Thus the recursion proceeds for all $k \ge 0$, producing pairwise disjoint Borel sets $(D_k)_{k=0}^\infty$ accumulating at $p$ (which means accumulating at $s \in S$ if $p = s$, or escaping every compact set if $p = \infty$), violating $(3)$.
+
+\emph{Proof of $(1) \Rightarrow (2)$.} Assume $(1)$ holds (so $m_\mu(p) < \infty$ for every $p \in S_\infty$), and suppose for contradiction that $(2)$ fails, so $\sup_{p \in S_\infty} m_\mu(p) = \infty$. Call an open subset $V \subseteq S_\infty$ unbounded if $\sup_{p \in V} m_\mu(p) = \infty$. Observe the subadditivity of unboundedness: for any point $q \in S_\infty$ and any unbounded open set $V \subseteq S_\infty$, there exist a point $p \in V \setminus \{q\}$ with arbitrarily large $m_\mu(p)$, and in fact for every integer $r \ge 1$ and every unbounded open set $V \subseteq S_\infty$ we can find $p \in V$ and disjoint open sets $U, V' \subseteq V$ such that $p \in U$, $m_\mu(p) \ge r$, and $V'$ is still unbounded. Indeed, test whether there exists a point $q \in V$ such that every open neighborhood $W \subseteq V$ of $q$ is unbounded:
+
+\emph{Case 1:} Such a point $q \in V$ exists. Since $m_\mu(q) < \infty$ while $V$ is unbounded, pick $p \in V$ with $m_\mu(p) \ge \max(r, m_\mu(q) + 1)$, so necessarily $p \neq q$. By Hausdorffness of $S_\infty$, choose disjoint open sets $U_0, W_0 \subseteq S_\infty$ with $p \in U_0$ and $q \in W_0$, and set $U := V \cap U_0$ and $V' := V \cap W_0$; by choice of $q$, $V'$ is unbounded.
+
+\emph{Case 2:} No such $q \in V$ exists, meaning every $q \in V$ admits an open neighborhood $W_q \subseteq V$ with $M_q := \sup_{x \in W_q} m_\mu(x) < \infty$. Choose any $p \in V$ with $m_\mu(p) \ge r$, apply regularity of the compact Hausdorff space $S_\infty$ to pick an open neighborhood $U$ of $p$ with $\overline{U} \subseteq W_p \subseteq V$, and set $V' := V \setminus \overline{U} \subseteq V$. Since $\overline{U} \subseteq W_p$, every $x \in \overline{U}$ has $m_\mu(x) \le M_p < \infty$, whereas $\sup_{x \in V} m_\mu(x) = \infty$; therefore $\sup_{x \in V'} m_\mu(x) = \infty$, so $V'$ is unbounded.
+
+Iterating this dichotomy starting from $V_0 := S_\infty$ yields a sequence of points $(p_r)_{r=0}^\infty$ in $S_\infty$ and pairwise disjoint open sets $(U_r)_{r=0}^\infty$ in $S_\infty$ such that $p_r \in U_r$ and $m_\mu(p_r) \ge r + 1$ for every $r \ge 0$. For each $r \ge 0$, pick pairwise disjoint Borel sets $F_{r, 0}, \dots, F_{r, r} \subseteq S$ witnessing $\mathcal{M}_\mu(p_r, r + 1)$, and paste them across the disjoint open cylinders $U_r \cap S$:
+\begin{equation}\label{eq:36}
+D_k := \bigcup_{r = k}^\infty \bigl(F_{r, k} \cap (U_r \cap S)\bigr) \qquad (k \in \mathbb{N}).
+\end{equation}
+
+Each $D_k$ is Borel, and $D_i \cap D_j = \emptyset$ for $i \neq j$ because $(U_r \cap S)_{r=0}^\infty$ are pairwise disjoint and $F_{r, i} \cap F_{r, j} = \emptyset$ for every $r \ge \max(i, j)$. By compactness of $S_\infty$, the sequence $(p_r)_{r=0}^\infty$ admits a cluster point $p_* \in S_\infty$. For every $k \in \mathbb{N}$ and every open neighborhood $W$ of $p_*$ in $S_\infty$, the sequence $(p_r)$ visits $W$ frequently, so there exists $r \ge k$ with $p_r \in W$; then $U_r \cap W$ is an open neighborhood of $p_r$ in $S_\infty$, whence
+\[
+\mu(D_k \cap (W \cap S)) \ge \mu\bigl(F_{r, k} \cap ((U_r \cap W) \cap S)\bigr) > 0.
+\]
+
+Thus for every $n \in \mathbb{N}$, the sets $D_0, \dots, D_{n-1}$ witness $\mathcal{M}_\mu(p_*, n)$, forcing $m_\mu(p_*) = \infty$ and contradicting $(1)$. This completes the proof of Theorem~1.3(b).
+\end{proof}
+
+It is instructive to compare (36) with Proposition~1.5: in Proposition~1.5, the fibers over $1 / m$ have cardinality $m \to \infty$ as $1 / m \to 0$, yet each point of $\Omega \setminus \{(0, 0)\}$ is simply copied without carrying positive measure on disjoint open tubes in $S$, so the limit fiber $\pi^{-1}(\{0\})$ has size $1$; for $L_\infty(S, \mu)$, by contrast, distinct points of $\pi_\mu^{-1}(\{p_r\})$ correspond to disjoint positive-measure Borel sets inside $U_r \cap S$ (equivalently, $\Omega_\mu$ is extremally disconnected, so the closures of the disjoint diagonal sets in $\Omega_\mu$ remain pairwise disjoint and stay inside $\pi_\mu^{-1}(\{p_*\})$).
+
+\subsection{Proof of Theorems 1.4 and 1.6}
+
+\begin{proof}[Proof of Theorem~1.4]
+When $\mu = 0$, $L_\infty(S, \mu) = \{0\}$ and $L_\infty(S, \mu)^* = \{0\}$, so all seven statements $(1)$--$(7)$ hold trivially (taking $N = 0$). Assume $\mu \neq 0$. By (33), the Gelfand isomorphism $\mathcal{G} : L_\infty(S, \mu) \to C(\Omega_\mu)$ transfers $(1)$, $(2)$, $(3)$, and $\mathrm{inj}_{C_0(S)^{\mathrm{op}}}(L_\infty(S, \mu)^*)$ to $(C(\Omega_\mu), \pi_\mu)$, and $\pi_\mu^{-1}(\{p\}) = \mathcal{F}_\mu(p)$. By Theorem~1.2, $(1) \Leftrightarrow (2) \Leftrightarrow (3) \Leftrightarrow (7)$. By Theorem~1.3(a), $(4) \Leftrightarrow (6)$ and $(5) \Leftrightarrow (7)$. By Theorem~1.3(b), $(4) \Leftrightarrow (5)$. Thus all seven conditions are equivalent, and in particular $(1) \Leftrightarrow (4)$.
+
+For the quantitative bounds (10), let $N \ge 1$ satisfy $m_\mu(p) \le N$ for all $p \in S_\infty$ and $m_\mu(p_0) \ge N$ for some $p_0 \in S_\infty$. Then $\mu \neq 0$ (since $m_\mu(p_0) \ge 1$), $|\pi_\mu^{-1}(\{p\})| \le N$ for all $p \in S_\infty$, and $|\pi_\mu^{-1}(\{p_0\})| \ge N$ by Theorem~1.3(a). Theorem~1.1(d) and Theorem~1.2(i)--(ii) immediately yield $\sqrt{N / 2} < \sqrt{N^2 / (2N - 1)} \le \gamma_{\mathbb{C}}(N) \le \mathrm{inj}_{C_0(S)^{\mathrm{op}}}(L_\infty(S, \mu)^*) \le 3N$. If $\mathrm{supp}(\mu)$ is compact, then $m_\mu(\infty) = 0$ by Theorem~1.3(a), so $\pi_\mu^{-1}(\{\infty\}) = \emptyset$, i.e., $\infty \notin \pi_\mu(\Omega_\mu)$, and Theorem~1.2(ii) gives $\mathrm{inj}_{C_0(S)^{\mathrm{op}}}(L_\infty(S, \mu)^*) \le N$. If $\mathrm{supp}(\mu)$ is not compact, then $S$ is nonempty (since the empty set is compact) and $|\pi_\mu^{-1}(\{\infty\})| = m_\mu(\infty) \ge 1$ by Theorem~1.3(a), so $\infty \in \pi_\mu(\Omega_\mu)$ and Theorem~1.2(iii) gives $\mathrm{inj}_{C_0(S)^{\mathrm{op}}}(L_\infty(S, \mu)^*) \ge 2$, hence $\mathrm{inj}_{C_0(S)^{\mathrm{op}}}(L_\infty(S, \mu)^*) \ge \max(2, \gamma_{\mathbb{C}}(N))$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~1.6]
+Let $\mu \neq 0$ (which implies $S$ is nonempty). The equivalence $(1) \Leftrightarrow (2)$ is Theorem~1.1(c), and by the Gelfand intertwining (33), $(2)$ is equivalent to metric injectivity of $C(\Omega_\mu)^*$ (i.e., strict injectivity with constant $C = 1$).
+
+\emph{$(2) \Rightarrow (3)$.} Suppose $C(\Omega_\mu)^*$ is strictly injective with constant $1$. Then $\mathrm{inj}_{C_0(S)^{\mathrm{op}}}(C(\Omega_\mu)^*) \le 1$. If $\mathrm{supp}(\mu)$ were not compact, then $|\pi_\mu^{-1}(\{\infty\})| = m_\mu(\infty) \ge 1$ by Theorem~1.3(a), so $\infty \in \pi_\mu(\Omega_\mu)$ and Theorem~1.2(iii) would give $2 \le \mathrm{inj}_{C_0(S)^{\mathrm{op}}}(C(\Omega_\mu)^*) \le 1$, impossible. Thus $\mathrm{supp}(\mu)$ is compact. If $m_\mu(s) \ge 2$ for some $s \in S$, then $|\pi_\mu^{-1}(\{s\})| \ge 2$ by Theorem~1.3(a), so Theorem~1.2(i) and Theorem~1.1(d) would give $4 / \pi = \gamma_{\mathbb{C}}(2) \le \mathrm{inj}_{C_0(S)^{\mathrm{op}}}(C(\Omega_\mu)^*) \le 1$, contradicting $\pi < 4$. Hence $m_\mu(s) \le 1$ for all $s \in S$.
+
+\emph{$(3) \Rightarrow (2)$.} Assume $\mathrm{supp}(\mu)$ is compact and $m_\mu(s) \le 1$ for all $s \in S$. By Theorem~1.3(a), $|\pi_\mu^{-1}(\{\infty\})| = m_\mu(\infty) = 0$ (so $\infty \notin \pi_\mu(\Omega_\mu)$) and $|\pi_\mu^{-1}(\{s\})| = m_\mu(s) \le 1$ for all $s \in S$. Thus $|\pi_\mu^{-1}(\{p\})| \le 1$ for all $p \in S_\infty$ and $\infty \notin \pi_\mu(\Omega_\mu)$. By Lemma~4.3 with $N = 1$ and $K_Y = 1$ (so $M = 1$) and Lemma~2.3, $C(\Omega_\mu)^*$ is strictly injective with constant $1$, i.e., metrically injective.
+
+\emph{$(3) \Rightarrow (4)$.} Assume $\mathrm{supp}(\mu)$ is compact and $m_\mu(s) \le 1$ for all $s \in S$, and put $K := \mathrm{supp}(\mu) \subseteq S$. By Theorem~1.3(a), $\pi_\mu(\Omega_\mu)$ consists of those $p \in S_\infty$ with $m_\mu(p) \ge 1$, which is precisely the image of $K$ in $S_\infty$ (since $m_\mu(\infty) = 0$, $m_\mu(s) = 0$ for $s \notin K$, and $m_\mu(s) = 1$ for $s \in K$), and for every $s \in K$ the fiber $\pi_\mu^{-1}(\{s\})$ has cardinality $1$. Thus $\pi_\mu : \Omega_\mu \to K$ is a continuous bijection from the compact space $\Omega_\mu$ onto the Hausdorff space $K$, hence a homeomorphism. Now let $g \in L_\infty(S, \mu)$. If $g = 0$, take $f = 0 \in C_0(S)$. Otherwise $R := \|g\|_\infty > 0$; let $h := \mathcal{G}(g) \in C(\Omega_\mu)$, so $\|h\|_\infty = R$, and define a function $f_Z$ on the closed subset $Z := K \cup \{\infty\} \subseteq S_\infty$ by $f_Z(s) := h(\pi_\mu^{-1}(s))$ for $s \in K$ and $f_Z(\infty) := 0$. Since $K$ and $\{\infty\}$ are disjoint compact (hence clopen in $Z$) subsets of $S_\infty$, $f_Z : Z \to \mathbb{C}$ is continuous with $|f_Z(z)| \le R$ for all $z \in Z$. Applying the Tietze extension theorem separately to $\mathrm{Re}\, f_Z$ and $\mathrm{Im}\, f_Z$ on the compact Hausdorff (hence normal) space $S_\infty$ yields $F_1 \in C(S_\infty)$ extending $f_Z$, and applying the continuous radial clamping map $\kappa_R : \mathbb{C} \to \mathbb{C}$, $\kappa_R(w) := \min(1, R / |w|) w$ (with $\kappa_R(0) = 0$), produces $F := \kappa_R \circ F_1 \in C(S_\infty)$ satisfying $F|_Z = f_Z$ (since $|f_Z| \le R$) and $\|F\|_\infty \le R$. Because $F(\infty) = f_Z(\infty) = 0$, the restriction $f := F|_S$ belongs to $C_0(S)$ with $\|f\|_\infty \le R$. Finally, in $A_\mu$, the Gelfand transform of $\rho_\mu(F)$ at any $\omega \in \Omega_\mu$ is $\omega(\rho_\mu(F)) = F(\pi_\mu(\omega)) = f_Z(\pi_\mu(\omega)) = h(\omega) = \mathcal{G}(g)(\omega)$ since $\pi_\mu(\omega) \in K$; by injectivity of $\mathcal{G}$, $f = g$ $\mu$-almost everywhere on $S$. In particular, $R = \|g\|_\infty \le \|f\|_\infty \le R$, so $\|f\|_\infty = \|g\|_\infty$.
+
+\emph{$(4) \Rightarrow (3)$.} Assume $(4)$ holds; we must show $m_\mu(s) \le 1$ for every $s \in S$. Suppose to the contrary that $m_\mu(s) \ge 2$ for some $s \in S$, and let $E_1, E_2 \subseteq S$ be disjoint Borel sets such that $\mu(E_j \cap U) > 0$ for every open neighborhood $U$ of $s$ and $j \in \{1, 2\}$. Applying $(4)$ to the indicator class $g = [\mathbf{1}_{E_1}] \in L_\infty(S, \mu)$ yields $f \in C_0(S)$ with $f = \mathbf{1}_{E_1}$ $\mu$-almost everywhere. Let $N_0 := \{ x \in S : f(x) \neq \mathbf{1}_{E_1}(x) \}$, so $\mu(N_0) = 0$. Since $|f(s) - 1| + |f(s)| \ge 1$, either $f(s) \neq 1$ or $f(s) \neq 0$. If $f(s) \neq 1$, then $U_1 := \{ x \in S : |f(x) - 1| > 0 \}$ is an open neighborhood of $s$ with $E_1 \cap U_1 \subseteq N_0$, contradicting $\mu(E_1 \cap U_1) > 0$; if $f(s) \neq 0$, then $U_2 := \{ x \in S : |f(x)| > 0 \}$ is an open neighborhood of $s$ with $E_2 \cap U_2 \subseteq N_0$ (as $\mathbf{1}_{E_1} = 0$ on $E_2$), contradicting $\mu(E_2 \cap U_2) > 0$. Hence $m_\mu(s) \le 1$ for all $s \in S$.
+\end{proof}
+
+\section{Stone--\texorpdfstring{\v{C}}{C}ech Constructions, Compact-Support Phenomena, and First-Countable Spaces}\label{sec:6}
+
+\subsection{Atomic regular probability measures and residue-class free ultrafilters}
+
+Given any Hausdorff space $X$ and any sequence $x : \mathbb{N} \to X$, define the Borel measure
+\begin{equation}\label{eq:37}
+\mu_x := \sum_{n=0}^\infty 2^{-(n+1)} \delta_{x(n)}.
+\end{equation}
+
+For every Borel set $E \subseteq X$, $\mu_x(E) = \sum_{n : x(n) \in E} 2^{-(n+1)}$, so $\mu_x(X) = \sum_{n=0}^\infty 2^{-(n+1)} = 1$, and $\mu_x(E) > 0$ if and only if $x(n) \in E$ for at least one $n \in \mathbb{N}$. Moreover, $\mu_x$ is automatically a regular Borel measure on $X$: for any Borel set $E \subseteq X$ and any $t < \mu_x(E)$, there exists $M \in \mathbb{N}$ with $\sum_{n < M,\, x(n) \in E} 2^{-(n+1)} > t$, so the finite (hence compact) subset $K := \{ x(n) : n < M,\; x(n) \in E \} \subseteq E$ satisfies $\mu_x(K) > t$; inner regularity with respect to compact sets on all Borel sets of a finite Borel measure on a Hausdorff space implies outer regularity by complementation, so $\mu_x$ is regular. Finally, if $x(\mathbb{N})$ is dense in $X$, then every nonempty open set $U \subseteq X$ contains some $x(n)$ and hence has $\mu_x(U) > 0$, giving $\mathrm{supp}(\mu_x) = X$.
+
+Recall that the Stone--\v{C}ech compactification $\beta\mathbb{N}$ is realized as the space of all ultrafilters on $\mathbb{N}$, with basic clopen sets $\widehat{A} := \{ u \in \beta\mathbb{N} : A \in u \}$ for $A \subseteq \mathbb{N}$ (satisfying $\beta\mathbb{N} \setminus \widehat{A} = \widehat{\mathbb{N} \setminus A}$ and $\widehat{A \cap B} = \widehat{A} \cap \widehat{B}$); $\beta\mathbb{N}$ is compact Hausdorff, and the principal ultrafilters $\{ \mathrm{pure}(n) : n \in \mathbb{N} \}$ form a dense subset of $\beta\mathbb{N}$ satisfying $\mathrm{pure}(n) \in \widehat{A} \iff n \in A$. For any integer $r \ge 1$ and each $k \in \{0, \dots, r - 1\}$, let $C_{r, k} := \{ n \in \mathbb{N} : n \equiv k \pmod r \}$. The sets $C_{r, 0}, \dots, C_{r, r - 1}$ partition $\mathbb{N}$ into $r$ pairwise disjoint infinite subsets. Extending the proper filter generated by $C_{r, k}$ and the cofinite filter on $\mathbb{N}$ by Zorn's lemma yields $r$ free (non-principal) ultrafilters $\omega_0, \dots, \omega_{r-1} \in \beta\mathbb{N} \setminus \mathrm{pure}(\mathbb{N})$ with $C_{r, k} \in \omega_k$; they are pairwise distinct because $C_{r, i} \cap C_{r, j} = \emptyset$ for $i \neq j$.
+
+\subsection{Punctured Stone--\texorpdfstring{\v{C}}{C}ech counterexamples: proof of Theorem~1.7(a)}
+
+\begin{proof}[Proof of Theorem~1.7(a)]
+Fix an integer $r \ge 1$, select free ultrafilters $\omega_0, \dots, \omega_{r-1} \in \beta\mathbb{N}$ with $C_{r, k} \in \omega_k$ as in Section~6.1, put $F := \{\omega_0, \dots, \omega_{r-1}\}$, and define the punctured Stone--\v{C}ech space
+\begin{equation}\label{eq:38}
+S_r := \beta\mathbb{N} \setminus F.
+\end{equation}
+
+Because $F$ is finite and $\beta\mathbb{N}$ is compact Hausdorff, $S_r$ is an open subspace of $\beta\mathbb{N}$, hence a locally compact Hausdorff space. Since no $\omega_k$ is principal, the sequence $x(n) := \mathrm{pure}(n)$ lies in $S_r$ and has dense range in $S_r$ (by openness of $S_r$ and density of $\mathrm{pure}(\mathbb{N})$ in $\beta\mathbb{N}$). Equip $S_r$ with the regular Borel probability measure $\mu_r := \mu_x$ from (37). Then $\mathrm{supp}(\mu_r) = S_r$, and $S_r$ is not compact: if $S_r$ were compact, it would be closed in the Hausdorff space $\beta\mathbb{N}$, and since $S_r$ contains the dense set $\mathrm{pure}(\mathbb{N})$ we would have $S_r = \beta\mathbb{N}$, contradicting $\omega_0 \in F$ (since $r \ge 1$).
+
+\emph{Computation of $m_{\mu_r}(s) = 1$ for all $s \in S_r$.} Fix $s \in S_r$. Since $s \in S_r = \mathrm{supp}(\mu_r)$, $m_{\mu_r}(s) \ge 1$. Suppose for contradiction that $m_{\mu_r}(s) \ge 2$, so there exist disjoint Borel sets $E_1, E_2 \subseteq S_r$ with $\mu_r(E_j \cap U) > 0$ for every open $U \subseteq S_r$ containing $s$ ($j = 1, 2$). Set $A_j := \{ n \in \mathbb{N} : x(n) \in E_j \}$ ($j = 1, 2$), so $A_1 \cap A_2 = \emptyset$. Because $s$ is an ultrafilter on $\mathbb{N}$, it cannot contain both $A_1$ and $A_2$; without loss of generality $A_1 \notin s$, so $\mathbb{N} \setminus A_1 \in s$. Then $U := \widehat{\mathbb{N} \setminus A_1} \cap S_r$ is an open neighborhood of $s$ in $S_r$, so $\mu_r(E_1 \cap U) > 0$, whence there exists $n \in \mathbb{N}$ with $x(n) \in E_1 \cap U$. The first membership gives $n \in A_1$, while the second gives $\mathrm{pure}(n) \in \widehat{\mathbb{N} \setminus A_1}$, i.e., $n \notin A_1$, a contradiction. Thus $m_{\mu_r}(s) = 1$.
+
+\emph{Computation of $m_{\mu_r}(\infty) = r$.} For the lower bound $m_{\mu_r}(\infty) \ge r$, define $E_k := \widehat{C_{r, k}} \cap S_r$ for $k \in \{0, \dots, r - 1\}$. The sets $E_0, \dots, E_{r-1}$ are open (hence Borel) and pairwise disjoint in $S_r$. For any compact set $L \subseteq S_r$, its image in $\beta\mathbb{N}$ is compact (hence closed) and disjoint from $F$, so $W_k := \widehat{C_{r, k}} \setminus L$ is an open neighborhood of $\omega_k$ in $\beta\mathbb{N}$. By density of $\mathrm{pure}(\mathbb{N})$ in $\beta\mathbb{N}$, there exists $n \in \mathbb{N}$ with $\mathrm{pure}(n) \in W_k$; then $x(n) \in E_k \setminus L$, so $\mu_r(E_k \setminus L) \ge 2^{-(n+1)} > 0$. Therefore $m_{\mu_r}(\infty) \ge r$.
+
+For the upper bound $m_{\mu_r}(\infty) \le r$, suppose for contradiction that there exist $r + 1$ pairwise disjoint Borel sets $E_0, \dots, E_r \subseteq S_r$ with $\mu_r(E_j \setminus L) > 0$ for every compact $L \subseteq S_r$ and every $0 \le j \le r$. Set $A_j := \{ n \in \mathbb{N} : x(n) \in E_j \}$ ($0 \le j \le r$), which are pairwise disjoint subsets of $\mathbb{N}$. Hence each ultrafilter $\omega_k$ ($0 \le k < r$) can contain at most one $A_j$; by the pigeonhole principle, some index $j_0 \in \{0, \dots, r\}$ satisfies $A_{j_0} \notin \omega_k$ for all $k \in \{0, \dots, r - 1\}$. Then $\widehat{A_{j_0}}$ is a clopen (hence compact) subset of $\beta\mathbb{N}$ disjoint from $F$, so $L := \widehat{A_{j_0}} \subseteq S_r$ is compact in $S_r$. Consequently $\mu_r(E_{j_0} \setminus L) > 0$, yielding $n \in \mathbb{N}$ with $x(n) \in E_{j_0}$ (so $n \in A_{j_0}$, hence $x(n) \in \widehat{A_{j_0}} = L$) and $x(n) \notin L$, a contradiction. Thus $m_{\mu_r}(\infty) = r$.
+
+By Theorem~1.4, $L_\infty(S_r, \mu_r)$ is strictly flat over $C_0(S_r)$ (as $m_{\mu_r}(s) = 1 < \infty$ and $m_{\mu_r}(\infty) = r < \infty$), and since $r \ge 1$ is the exact maximum multiplicity on $(S_r)_\infty$ with non-compact support, $\max(2, \gamma_{\mathbb{C}}(r)) \le \mathrm{inj}_{C_0(S_r)^{\mathrm{op}}}(L_\infty(S_r, \mu_r)^*) \le 3r$. By Theorem~1.6, $L_\infty(S_r, \mu_r)$ is not metrically flat because $\mathrm{supp}(\mu_r)$ is not compact.
+\end{proof}
+
+\subsection{Restoration of compact support under \texorpdfstring{$\sigma$}{sigma}-compactness: proof of Theorem~1.7(b)}
+
+\begin{proof}[Proof of Theorem~1.7(b)]
+Write $\mathrm{supp}(\mu) = \bigcup_{m=0}^\infty K_m^{(0)}$ with each $K_m^{(0)} \subseteq S$ compact. Since $S$ is locally compact Hausdorff, every compact set $C \subseteq S$ admits a compact superset $C' \subseteq S$ with $C \subseteq \mathrm{int}(C')$. Define inductively compact sets $K_m \subseteq S$ by choosing $K_0$ compact with $K_0^{(0)} \subseteq \mathrm{int}(K_0)$ and $K_{m+1}$ compact with $K_m \cup K_{m+1}^{(0)} \subseteq \mathrm{int}(K_{m+1})$. Then $K_0 \subseteq K_1 \subseteq \dots$ is an increasing chain of compact subsets of $S$ whose open interiors cover $\mathrm{supp}(\mu)$:
+\begin{equation}\label{eq:39}
+\mathrm{supp}(\mu) \subseteq \bigcup_{m=0}^\infty \mathrm{int}(K_m).
+\end{equation}
+
+Suppose for contradiction that $\mathrm{supp}(\mu)$ is not compact. Then for every $m \in \mathbb{N}$, $\mu(\mathrm{supp}(\mu) \setminus K_m) > 0$: otherwise $\mu(S \setminus K_m) \le \mu(\mathrm{supp}(\mu) \setminus K_m) + \mu(S \setminus \mathrm{supp}(\mu)) = 0$, implying $\mathrm{supp}(\mu) \subseteq K_m$ and hence compactness of the closed set $\mathrm{supp}(\mu)$. By (39) and monotonicity of $(K_t)$, we have $\mathrm{supp}(\mu) \setminus K_m = \bigcup_{t > m} ((K_t \setminus K_m) \cap \mathrm{supp}(\mu))$, so continuity of $\mu$ from below yields an index $t > m$ with $\mu((K_t \setminus K_m) \cap \mathrm{supp}(\mu)) > 0$.
+
+Iterating this choice produces a strictly increasing sequence $0 = m_0 < m_1 < m_2 < \dots$ such that the Borel annuli $R_q := (K_{m_{q+1}} \setminus K_{m_q}) \cap \mathrm{supp}(\mu)$ are pairwise disjoint (for $a < b$, $m_{a+1} \le m_b$, so $K_{m_{a+1}} \subseteq K_{m_b}$) and satisfy $\mu(R_q) > 0$ for every $q \in \mathbb{N}$. Fixing a bijection $\langle \cdot, \cdot \rangle : \mathbb{N} \times \mathbb{N} \to \mathbb{N}$ with $\langle j, l \rangle \ge l$ (such as Cantor's pairing function), define
+\begin{equation}\label{eq:40}
+D_j := \bigcup_{l=0}^\infty R_{\langle j, l \rangle} \qquad (j \in \mathbb{N}).
+\end{equation}
+
+The Borel sets $(D_j)_{j=0}^\infty$ are pairwise disjoint. For any $j \in \mathbb{N}$ and any compact set $L \subseteq S$, the intersection $L \cap \mathrm{supp}(\mu)$ is compact and covered by the increasing open family $(\mathrm{int}(K_m))_{m=0}^\infty$ by (39), hence $L \cap \mathrm{supp}(\mu) \subseteq K_M$ for some $M \in \mathbb{N}$. Putting $q := \langle j, M \rangle \ge M$, we have $m_q \ge q \ge M$, so $K_M \subseteq K_{m_q}$ and therefore $R_q \subseteq D_j \setminus L$ (as every $s \in R_q$ lies in $\mathrm{supp}(\mu) \setminus K_{m_q}$, hence cannot lie in $L$). Thus $\mu(D_j \setminus L) \ge \mu(R_q) > 0$, contradicting condition (3) of Theorem~1.3(b) and Theorem~1.4. Hence $\mathrm{supp}(\mu)$ is compact.
+\end{proof}
+
+\subsection{Collapsed Stone--\texorpdfstring{\v{C}}{C}ech quotients: proof of Theorem~1.7(c)}
+
+\begin{proof}[Proof of Theorem~1.7(c)]
+Fix an integer $N \ge 2$, select $N$ pairwise distinct free ultrafilters $\omega_0, \dots, \omega_{N-1}$ in $\beta\mathbb{N}$ with $C_{N, k} \in \omega_k$, set $F := \{\omega_0, \dots, \omega_{N-1}\}$, and define an equivalence relation $\sim_F$ on $\beta\mathbb{N}$ by setting $u \sim_F v$ whenever $u = v$ or both $u, v \in F$. Let $q : \beta\mathbb{N} \to K_N := \beta\mathbb{N} / {\sim_F}$ be the quotient map and set $s_0 := q(\omega_0) \in K_N$. Note that any subset $V \subseteq \beta\mathbb{N}$ is $\sim_F$-saturated, meaning $q^{-1}(q(V)) = V$, whenever either $V \cap F = \emptyset$ or $F \subseteq V$. Because basic clopen sets $\widehat{A}$ separate points of $\beta\mathbb{N}$ and are closed under finite intersections and unions:
+
+\begin{itemize}
+
+\item Given any $u \in \beta\mathbb{N}$, any finite set $T \subseteq \beta\mathbb{N} \setminus \{u\}$, and any open $W \ni u$, there exists $A \in u$ with $\widehat{A} \subseteq W$ and $\widehat{A} \cap T = \emptyset$.
+
+\item Given any open $W \supseteq F$, picking $B_k \in \omega_k$ with $\widehat{B_k} \subseteq W$ and setting $A := \bigcup_{k=0}^{N-1} B_k$ gives $F \subseteq \widehat{A} \subseteq W$ (by the finite-union property of ultrafilters).
+
+\end{itemize}
+
+It follows immediately that $K_N$ is compact (as $q(\beta\mathbb{N})$), Hausdorff (separating $s_0$ from $q(u)$ with $u \notin F$ by $q(\widehat{\mathbb{N} \setminus A})$ and $q(\widehat{A})$ for $\widehat{A} \ni u$ missing $F$, and separating $q(u_1) \neq q(u_2)$ outside $F$ by $q(\widehat{A})$ and $q(\widehat{B})$ both missing $F$), and zero-dimensional: every point $y \in K_N$ has a neighborhood basis of clopen subsets of $K_N$.
+
+Define $x : \mathbb{N} \to K_N$ by $x(n) := q(\mathrm{pure}(n))$. Since no $\omega_k$ is principal, $x$ is injective and has dense range in $K_N$. Set $\nu_N := \mu_x$ as in (37); then $\nu_N$ is a regular Borel probability measure on $K_N$ with compact support $\mathrm{supp}(\nu_N) = K_N$, so $m_{\nu_N}(\infty) = 0$ by Theorem~1.3(a).
+
+\emph{Multiplicity computation.} At $s_0$, the sets $E_k := q(\widehat{C_{N, k}} \setminus F)$ ($0 \le k < N$) are open (since $\widehat{C_{N, k}} \setminus F$ is open and misses $F$) and pairwise disjoint; for every open $U \ni s_0$, $(\widehat{C_{N, k}} \setminus F) \cap q^{-1}(U)$ plus $\omega_k$ contains the open neighborhood $\widehat{C_{N, k}} \cap q^{-1}(U)$ of $\omega_k$, which contains some $\mathrm{pure}(n)$ (automatically $\notin F$), so $x(n) \in E_k \cap U$ and $\nu_N(E_k \cap U) > 0$. Thus $m_{\nu_N}(s_0) \ge N$. If $E_0, \dots, E_N \subseteq K_N$ were $N + 1$ disjoint Borel sets accumulating at $s_0$, the sets $A_j := \{ n \in \mathbb{N} : x(n) \in E_j \}$ would be pairwise disjoint, so some $A_{j_0}$ would miss all of $\omega_0, \dots, \omega_{N-1}$; then $F \subseteq \widehat{\mathbb{N} \setminus A_{j_0}}$, so $U := q(\widehat{\mathbb{N} \setminus A_{j_0}})$ is an open neighborhood of $s_0$ with $E_{j_0} \cap U$ containing no $x(n)$, giving $\nu_N(E_{j_0} \cap U) = 0$, a contradiction. Hence $m_{\nu_N}(s_0) = N$. For any $s = q(u) \neq s_0$ ($u \notin F$), $m_{\nu_N}(s) \ge 1$ as $s \in \mathrm{supp}(\nu_N)$, and if $E_1, E_2$ are disjoint Borel sets with $A_j := \{ n : x(n) \in E_j \}$, assuming $A_1 \notin u$, choose $B \in u$ with $B \subseteq \mathbb{N} \setminus A_1$ and $\widehat{B} \cap F = \emptyset$; then $U := q(\widehat{B})$ is an open neighborhood of $s$ with $\nu_N(E_1 \cap U) = 0$. Hence $m_{\nu_N}(s) = 1$.
+
+By Theorems 1.4 and 1.6 (as $N \ge 2$), $L_\infty(K_N, \nu_N)$ is strictly flat and not metrically flat over $C_0(K_N)$, with $\gamma_{\mathbb{C}}(N) \le \mathrm{inj}_{C_0(K_N)^{\mathrm{op}}}(L_\infty(K_N, \nu_N)^*) \le N$.
+
+\emph{Failure of extremal disconnectedness.} Since $N \ge 2$, the open set $E_0 = q(\widehat{C_{N, 0}} \setminus F)$ satisfies $s_0 \in \overline{E_0}$ (every open $U \ni s_0$ meets $E_0$), yet $s_0 \notin \mathrm{int}(\overline{E_0})$: every open $U \ni s_0$ meets the disjoint open set $E_1$ (at some point $z \in E_1 \cap U$), and $z \notin \overline{E_0}$ because $E_1 \cap E_0 = \emptyset$. Thus $\overline{E_0}$ is not open, so $K_N$ is not extremally disconnected.
+
+\emph{Non-existence of any algebra isomorphism $C_0(K_N) \cong L_\infty(K_N, \nu_N)$.} Suppose for contradiction that $\Phi : C_0(K_N) \to L_\infty(K_N, \nu_N)$ is a complex-linear bijection satisfying $\Phi(f_1 f_2) = \Phi(f_1) \Phi(f_2)$ (no continuity or star-preservation is assumed). Because $\nu_N(\{x(n)\}) = 2^{-(n+1)} > 0$ for every $n$ and $\nu_N(K_N \setminus x(\mathbb{N})) = 0$, every class $h \in L_\infty(K_N, \nu_N)$ has a well-defined pointwise value $h(x(n)) \in \mathbb{C}$, equality in $L_\infty(K_N, \nu_N)$ is pointwise equality on $x(\mathbb{N})$, and $(h_1 h_2)(x(n)) = h_1(x(n)) h_2(x(n))$. Let $V \subseteq K_N$ be any open set, and define
+\begin{equation}\label{eq:41}
+B := \bigl\{ n \in \mathbb{N} : \text{there exists } p \in C_0(K_N) \text{ with } p^2 = p,\; p|_{K_N \setminus V} = 0,\text{ and } \Phi(p)(x(n)) = 1 \bigr\}.
+\end{equation}
+
+Let $E := x(B)$ (countable, hence Borel), let $g := [\mathbf{1}_E] \in L_\infty(K_N, \nu_N)$, and set $f := \Phi^{-1}(g) \in C_0(K_N) = C(K_N)$. Since $g^2 = g$, multiplicativity and injectivity of $\Phi$ give $f^2 = f$, so $f(y) \in \{0, 1\}$ for all $y \in K_N$ and $W := \{ y \in K_N : f(y) = 1 \} = \{ y \in K_N : f(y) \neq 0 \}$ is clopen in $K_N$.
+
+If $y \in V$, choose a clopen neighborhood $C$ of $y$ with $C \subseteq V$, and let $p := \mathbf{1}_C \in C_0(K_N)$; then $p^2 = p$ and $p|_{K_N \setminus V} = 0$. For each $n \in \mathbb{N}$, $\Phi(p)(x(n)) \in \{0, 1\}$ (since $\Phi(p)^2 = \Phi(p)$): if $\Phi(p)(x(n)) = 0$ then $\Phi(pf)(x(n)) = 0 = \Phi(p)(x(n))$, while if $\Phi(p)(x(n)) = 1$ then $n \in B$, so $g(x(n)) = 1$ and $\Phi(pf)(x(n)) = 1 \cdot 1 = \Phi(p)(x(n))$. Hence $pf = p$, and evaluating at $y \in C$ gives $f(y) = 1$, so $V \subseteq W$ and therefore $\overline{V} \subseteq W$. Conversely, if $y \in W \setminus \overline{V}$, choose a clopen neighborhood $C$ of $y$ with $C \subseteq K_N \setminus \overline{V}$, and set $p := \mathbf{1}_C \in C_0(K_N)$. For any $n \in B$, witnessed by an idempotent $r \in C_0(K_N)$ vanishing outside $V$ with $\Phi(r)(x(n)) = 1$, we have $pr = 0$ (since $C \cap V = \emptyset$), hence $0 = \Phi(pr)(x(n)) = \Phi(p)(x(n)) \cdot 1 = \Phi(p)(x(n))$. Thus $\Phi(pf)(x(n)) = \Phi(p)(x(n)) \mathbf{1}_B(n) = 0$ for all $n \in \mathbb{N}$, giving $pf = 0$; evaluating at $y \in C \cap W$ yields $1 \cdot 1 = 0$, a contradiction. Therefore $\overline{V} = W$ is open for every open $V \subseteq K_N$, contradicting that $K_N$ is not extremally disconnected.
+\end{proof}
+
+\subsection{First-countable spaces and classical measures: proof of Theorem~1.8}
+
+\begin{proof}[Proof of Theorem~1.8]
+(a) Metric flatness always implies strict flatness. If $\mathrm{supp}(\mu)$ is finite, then $\mu = 0$ gives metric flatness trivially, while for $\mu \neq 0$ the finite set $\mathrm{supp}(\mu)$ is compact and, for every $s \in S$, the set $U_s := S \setminus (\mathrm{supp}(\mu) \setminus \{s\})$ is an open neighborhood of $s$ with $\mu(U_s \setminus \{s\}) = 0$; if $E_1, E_2$ are disjoint Borel sets, at least one misses $s$ and hence satisfies $\mu(E_j \cap U_s) \le \mu(U_s \setminus \{s\}) = 0$, so $m_\mu(s) \le 1$, and Theorem~1.6 gives metric flatness.
+
+Finally, assume $L_\infty(S, \mu)$ is strictly flat over $C_0(S)$, so condition (3) of Theorem~1.3(b) holds, and suppose for contradiction that $\mathrm{supp}(\mu)$ is infinite.
+
+\emph{Case 1: $\mathrm{supp}(\mu)$ has an accumulation point $s_0 \in \mathrm{supp}(\mu)$.} By first-countability, choose a decreasing open neighborhood basis $V_0 \supseteq V_1 \supseteq \dots$ at $s_0$. For each $k \in \mathbb{N}$, there exists $y \in (\mathrm{supp}(\mu) \cap V_k) \setminus \{s_0\}$; separating $y$ from $s_0$ by disjoint open sets $A_1 \ni y$ and $A_2 \ni s_0$ and selecting $m$ with $V_m \subseteq A_2$, set $k' := \max(k + 1, m) > k$ and $R := A_1 \cap V_k$. Then $R$ is open, $\mu(R) > 0$ (since $y \in R \cap \mathrm{supp}(\mu)$), $R \subseteq V_k$, and $R \cap V_{k'} = \emptyset$. Iterating gives $0 = k_0 < k_1 < \dots$ and pairwise disjoint open sets $R_q \subseteq V_{k_q}$ with $\mu(R_q) > 0$. Setting $D_j := \bigcup_{l=0}^\infty R_{\langle j, l \rangle}$ with a pairing bijection $\langle j, l \rangle \ge l$, the Borel sets $(D_j)_{j=0}^\infty$ are pairwise disjoint, and for every open $U \ni s_0$, choosing $M$ with $V_M \subseteq U$ gives $R_{\langle j, M \rangle} \subseteq V_{k_{\langle j, M \rangle}} \subseteq V_M \subseteq U$, so $\mu(D_j \cap U) \ge \mu(R_{\langle j, M \rangle}) > 0$, contradicting Theorem~1.3(b)(3).
+
+\emph{Case 2: Every $y \in \mathrm{supp}(\mu)$ is isolated in $\mathrm{supp}(\mu)$.} For each $y \in \mathrm{supp}(\mu)$, pick an open set $U_y \ni y$ with $U_y \cap \mathrm{supp}(\mu) = \{y\}$; then $\mu(U_y \setminus \{y\}) = 0$ and $\mu(U_y) > 0$, so $\mu(\{y\}) > 0$. Enumerate an infinite injective sequence $(y_q)_{q=0}^\infty$ in $\mathrm{supp}(\mu)$ and set $D_j := \{ y_{\langle j, l \rangle} : l \in \mathbb{N} \}$ ($j \in \mathbb{N}$), which are pairwise disjoint countable (hence Borel) sets. For any compact $L \subseteq S$, the compact set $L \cap \mathrm{supp}(\mu)$ is covered by $\{ U_y : y \in \mathrm{supp}(\mu) \}$, hence is finite, so the infinite set $D_j$ contains some atom $y_{\langle j, l \rangle} \notin L$, giving $\mu(D_j \setminus L) \ge \mu(\{y_{\langle j, l \rangle}\}) > 0$ and again contradicting Theorem~1.3(b)(3). Thus $\mathrm{supp}(\mu)$ is finite.
+
+(b) For $S = [0, 1]$ with the subspace restriction $\mu_I$ of Lebesgue measure, $\mu_I$ is a regular Borel probability measure (inheriting inner regularity from Lebesgue measure on $\mathbb{R}$) whose support contains the infinite sequence $\{(n + 2)^{-1} : n \in \mathbb{N}\}$ (as every open neighborhood of $(n + 2)^{-1}$ in $[0, 1]$ contains a nontrivial closed subinterval of positive length), so $L_\infty([0, 1], \mu_I)$ is not strictly flat by (a). For $S = \mathbb{N} \cup \{\infty\}$ with $\mu = \sum_{n=0}^\infty 2^{-(n+1)} \delta_n$, the pairwise disjoint Borel sets $D_j := \{ \langle j, l \rangle : l \in \mathbb{N} \}$ ($j \in \mathbb{N}$) are all infinite, and every open neighborhood $U$ of $\infty$ has finite complement in $\mathbb{N}$, so $D_j \cap U \neq \emptyset$ and $\mu(D_j \cap U) > 0$, violating Theorem~1.3(b)(3) and Theorem~1.4. Finally, for discrete $S = \mathbb{N}$ (which is first-countable) with $\mu = \sum_{n=0}^\infty 2^{-(n+1)} \delta_n$, we have $\mathrm{supp}(\mu) = \mathbb{N}$ infinite, so $L_\infty(\mathbb{N}, \mu)$ is not strictly flat by (a).
+\end{proof}
+
+\section{Formal Verification in Lean 4}\label{sec:7}
+
+All definitions, intermediate lemmas, and main theorems in Sections~1--6 have been formalized and
+mechanically verified in Lean~4 against Mathlib in the standalone $8{,}532$-line source file
+\texttt{Mathoverflow461210.lean} (namespace \texttt{Mathoverflow461210}), importing $17$ selective
+Mathlib modules ($8$ public and $9$ private) and containing $29$ tactic-free public definitions,
+$17$ exported universe-polymorphic theorems, and $150$ private helper declarations ($196$
+declarations in total). Every exported theorem compiles with zero unproven assumptions, zero custom
+axioms, zero reflection or native evaluation steps, and zero local resource-limit overrides, and
+depends solely on the standard foundational axioms \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}. Table~\ref{tab:defs} indexes the $29$ public definitions, and
+Table~\ref{tab:thms} records the exact correspondence between the results of this paper and all
+$17$ exported theorems.
+
+\begin{table}[htbp]
+\centering
+\caption{Public definitions in \texttt{Mathoverflow461210.lean}.}\label{tab:defs}
+\footnotesize
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Lean 4 definition & Line & Mathematical meaning \\
+\midrule
+\leandecl{IsLeftBanachModule} & 66 & Contractive left Banach $A$-module \\
+\leandecl{IsRightBanachModule} & 77 & Contractive right Banach $A$-module \\
+\leandecl{IsBoundedRightBanachModule} & 88 & Bounded right Banach $A$-module \\
+\leandecl{IsRightModuleMorphism} & 99 & Continuous right $A$-module morphism \\
+\leandecl{projCrossNorm} & 105 & Projective cross-norm (1) \\
+\leandecl{balancingSubmodule} & 111 & Module balancing subspace $\mathcal{N}_A(X, F)$ \\
+\leandecl{modProjTensorNorm} & 119 & Module projective tensor seminorm (2) \\
+\leandecl{IsModuleProjectiveTensor} & 127 & Completed tensor product $X \mathbin{\widehat{\otimes}}_A F$ \\
+\leandecl{IsStrictlyFlat} & 136 & Strict flatness, Definition~1.1(i) \\
+\leandecl{IsStrictlyFlatBounded} & 153 & Strict flatness on bounded modules \\
+\leandecl{IsMetricallyFlat} & 171 & Metric flatness, Definition~1.1(ii) \\
+\leandecl{IsStrictlyInjectiveWith} & 190 & Strict injectivity with constant $C$ \\
+\leandecl{IsStrictlyInjective} & 204 & Strict injectivity, Definition~1.1(iii) \\
+\leandecl{IsMetricallyInjective} & 216 & Metric injectivity ($C = 1$) \\
+\leandecl{strictInjectivityConst} & 222 & Strict injectivity constant (3) \\
+\leandecl{IsDualRightAction} & 228 & Canonical dual right $A$-action on $F^*$ \\
+\leandecl{IsStrictlyInjectiveDual} & 233 & Dual strict injectivity of $F^*$ \\
+\leandecl{IsMetricallyInjectiveDual} & 239 & Dual metric injectivity of $F^*$ \\
+\leandecl{dualStrictInjectivityConst} & 245 & Dual strict injectivity constant of $F^*$ \\
+\leandecl{onePointEval} & 252 & Extension $\widetilde{f} \in C(S_\infty)$ of $f \in C_0(S)$ \\
+\leandecl{c0LinftyAction} & 257 & Pointwise left $C_0(S)$-action on $L_\infty(S, \mu)$ \\
+\leandecl{c0PullbackAction} & 263 & Pullback left $C_0(S)$-action on $C(\Omega)$ \\
+\leandecl{HasMultiplicityAtLeast} & 271 & Local essential multiplicity $\ge n$ at $s$ \\
+\leandecl{essentialMultiplicity} & 279 & Local essential multiplicity $m_\mu(s)$ (5) \\
+\leandecl{HasInftyMultiplicityAtLeast} & 286 & Essential multiplicity $\ge n$ at $\infty$ \\
+\leandecl{essentialMultiplicityAtInfty} & 294 & Essential multiplicity $m_\mu(\infty)$ (6) \\
+\leandecl{linftySpectrum} & 300 & Gelfand spectrum $\Omega_\mu$ of $L_\infty(S, \mu)$ \\
+\leandecl{linftyGelfandFiber} & 306 & Gelfand fiber $\mathcal{F}_\mu(p)$ over $p \in S_\infty$ (7) \\
+\leandecl{rutovitzConst} & 314 & Steinhaus--Rutovitz constant $\gamma_{\mathbb{C}}(n)$ (8) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Exported theorems in \texttt{Mathoverflow461210.lean}.}\label{tab:thms}
+\footnotesize
+\begin{tabular}{@{}llr@{}}
+\toprule
+Paper result & Lean 4 theorem & Line \\
+\midrule
+Theorem~1.1(a) & \leandecl{exists_moduleProjectiveTensor_and_operator} & 889 \\
+Theorem~1.1(b) & \leandecl{strictlyFlat_iff_dual_strictlyInjective} & 1676 \\
+Theorem~1.1(c) & \leandecl{metricallyFlat_iff_dual_metricallyInjective} & 1831 \\
+Theorem~1.1(d) & \leandecl{rutovitzConst_values_and_bounds} & 2577 \\
+Theorem~1.2 & \leandecl{continuousMap_strictlyFlat_iff_boundedFibers} & 5145 \\
+Proposition~1.5 & \leandecl{continuousMap_pointwiseFinite_not_strictlyFlat} & 5264 \\
+Theorem~1.3(a) & \leandecl{essentialMultiplicity_eq_gelfandFiber_encard} & 6161 \\
+Theorem~1.3(b) & \leandecl{essentialMultiplicity_automatic_uniform_bound} & 6562 \\
+Theorem~1.4 (7-way TFAE) & \leandecl{mathoverflow_461210} & 6873 \\
+Theorem~1.4 (criterion) & \leandecl{linfty_strictlyFlat_iff} & 6975 \\
+Theorem~1.4 (bounds) & \leandecl{linfty_strictInjectivityConst_bounds} & 6986 \\
+Theorem~1.6 & \leandecl{linfty_metricallyFlat_iff} & 7057 \\
+Theorem~1.7(a) & \leandecl{punctured_stoneCech_strictlyFlat_noncompact_support} & 7496 \\
+Theorem~1.7(b) & \leandecl{compact_support_of_strictlyFlat_sigmaCompact} & 7659 \\
+Theorem~1.7(c) & \leandecl{collapsed_stoneCech_strictlyFlat_not_cstarIso} & 7765 \\
+Theorem~1.8(a) & \leandecl{strictlyFlat_iff_finite_support_of_firstCountable} & 8236 \\
+Theorem~1.8(b) & \leandecl{classical_measures_not_strictlyFlat} & 8409 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{ref01}
+H.~G.~Dales and M.~E.~Polyakov, \emph{Homological properties of modules over group algebras},
+Proc.\ London Math.\ Soc.\ (3) \textbf{89} (2004), no.~2, 390--426,
+\href{https://doi.org/10.1112/S0024611504014686}{\nolinkurl{doi:10.1112/S0024611504014686}}.
+
+\bibitem{ref02}
+B.~Gr\"unbaum, \emph{Projection constants}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{95} (1960), no.~3,
+451--465,
+\href{https://doi.org/10.1090/S0002-9947-1960-0114110-9}{\nolinkurl{doi:10.1090/S0002-9947-1960-0114110-9}}.
+
+\bibitem{ref03}
+A.~Ya.~Helemskii, \emph{The Homology of Banach and Topological Algebras}, Mathematics and its
+Applications (Soviet Series), vol.~41, Kluwer Academic Publishers, Dordrecht, 1989,
+\href{https://doi.org/10.1007/978-94-009-2354-6}{\nolinkurl{doi:10.1007/978-94-009-2354-6}}.
+
+\bibitem{ref04}
+H.~K\"onig, C.~Sch\"utt, and N.~Tomczak-Jaegermann, \emph{Projection constants of symmetric spaces
+and variants of Khintchine's inequality}, J.~Reine Angew.\ Math.\ \textbf{511} (1999), 1--42,
+\href{https://doi.org/10.1515/crll.1999.511.1}{\nolinkurl{doi:10.1515/crll.1999.511.1}}.
+
+\bibitem{ref05}
+N.~T.~Nemesh, \emph{Topologically injective $C^*$-algebras}, Funct.\ Anal.\ Appl.\ \textbf{50}
+(2016), no.~2, 157--159,
+\href{https://doi.org/10.1007/s10688-016-0142-3}{\nolinkurl{doi:10.1007/s10688-016-0142-3}}.
+
+\bibitem{ref06}
+N.~T.~Nemesh, \emph{Topologically flat Banach modules}, Funct.\ Anal.\ Appl.\ \textbf{53} (2019),
+no.~2, 102--109,
+\href{https://doi.org/10.1134/S0016266319020035}{\nolinkurl{doi:10.1134/S0016266319020035}}.
+
+\bibitem{ref07}
+N.~T.~Nemesh, \emph{The geometry of projective, injective, and flat Banach modules}, J.~Math.\
+Sci.\ (N.Y.) \textbf{237} (2019), no.~3, 445--459,
+\href{https://doi.org/10.1007/s10958-019-04170-8}{\nolinkurl{doi:10.1007/s10958-019-04170-8}}.
+
+\bibitem{ref08}
+N.~T.~Nemesh, \emph{Topologically projective, injective and flat modules of harmonic analysis},
+Sb.\ Math.\ \textbf{211} (2020), no.~10, 1447--1459,
+\href{https://doi.org/10.1070/SM9342}{\nolinkurl{doi:10.1070/SM9342}}.
+
+\bibitem{ref09}
+N.~T.~Nemesh, \emph{A note on relatively injective $C_0(S)$-modules $C_0(S)$}, Funct.\ Anal.\
+Appl.\ \textbf{55} (2021), no.~4, 298--303,
+\href{https://doi.org/10.1134/S0016266321040043}{\nolinkurl{doi:10.1134/S0016266321040043}}.
+
+\bibitem{ref10}
+N.~T.~Nemesh, \emph{Metric and topological homology. Projectivity, injectivity and flatness},
+preprint, March~18, 2022, \href{https://arxiv.org/abs/2203.09765v1}{\nolinkurl{arXiv:2203.09765v1}}.
+
+\bibitem{ref11}
+N.~T.~Nemesh, \emph{Relative projectivity of the modules $L_p$}, Math.\ Notes \textbf{111} (2022),
+no.~1--2, 103--114,
+\href{https://doi.org/10.1134/S0001434622010114}{\nolinkurl{doi:10.1134/S0001434622010114}}.
+
+\bibitem{ref12}
+N.~T.~Nemesh, \emph{Lack of metric projectivity, injectivity, and flatness for modules $L_p$},
+Funct.\ Anal.\ Appl.\ \textbf{58} (2024), no.~4, 371--383,
+\href{https://doi.org/10.1134/S0016266324040038}{\nolinkurl{doi:10.1134/S0016266324040038}}.
+
+\bibitem{ref13}
+Norbert, \emph{Flatness of $C_0(S)$-module $L_\infty(S,\mu)$}, MathOverflow Question 461210,
+December~28, 2023, \url{https://mathoverflow.net/questions/461210}.
+
+\bibitem{ref14}
+P.~Ramsden, \emph{Homological properties of modules over semigroup algebras}, J.~Funct.\ Anal.\
+\textbf{258} (2010), no.~12, 3988--4009,
+\href{https://doi.org/10.1016/j.jfa.2010.03.007}{\nolinkurl{doi:10.1016/j.jfa.2010.03.007}}.
+
+\bibitem{ref15}
+D.~Rutovitz, \emph{Some parameters associated with finite-dimensional Banach spaces}, J.~London
+Math.\ Soc.\ \textbf{s1-40} (1965), no.~1, 241--255,
+\href{https://doi.org/10.1112/jlms/s1-40.1.241}{\nolinkurl{doi:10.1112/jlms/s1-40.1.241}}.
+
+\bibitem{ref16}
+M.~C.~White, \emph{Injective modules for uniform algebras}, Proc.\ London Math.\ Soc.\ (3)
+\textbf{73} (1996), no.~1, 155--184,
+\href{https://doi.org/10.1112/plms/s3-73.1.155}{\nolinkurl{doi:10.1112/plms/s3-73.1.155}}.
+
+\end{thebibliography}
+
+\end{document}

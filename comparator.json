@@ -1,0 +1,29 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow461210.exists_moduleProjectiveTensor_and_operator",
+    "Mathoverflow461210.strictlyFlat_iff_dual_strictlyInjective",
+    "Mathoverflow461210.metricallyFlat_iff_dual_metricallyInjective",
+    "Mathoverflow461210.rutovitzConst_values_and_bounds",
+    "Mathoverflow461210.continuousMap_strictlyFlat_iff_boundedFibers",
+    "Mathoverflow461210.continuousMap_pointwiseFinite_not_strictlyFlat",
+    "Mathoverflow461210.essentialMultiplicity_eq_gelfandFiber_encard",
+    "Mathoverflow461210.essentialMultiplicity_automatic_uniform_bound",
+    "Mathoverflow461210.mathoverflow_461210",
+    "Mathoverflow461210.linfty_strictlyFlat_iff",
+    "Mathoverflow461210.linfty_strictInjectivityConst_bounds",
+    "Mathoverflow461210.linfty_metricallyFlat_iff",
+    "Mathoverflow461210.punctured_stoneCech_strictlyFlat_noncompact_support",
+    "Mathoverflow461210.compact_support_of_strictlyFlat_sigmaCompact",
+    "Mathoverflow461210.collapsed_stoneCech_strictlyFlat_not_cstarIso",
+    "Mathoverflow461210.strictlyFlat_iff_finite_support_of_firstCountable",
+    "Mathoverflow461210.classical_measures_not_strictlyFlat"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
